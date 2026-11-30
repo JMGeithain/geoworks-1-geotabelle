@@ -1,0 +1,87 @@
+{
+  "status": "inventory complete; enhanced implementation not tested",
+  "viewer_sha256": "3d433a39c455a9cea242763dad0e3f681b4196fb7b1a75a08ca47e1aa8aa4a30",
+  "fixture": "original BUDGET.WQ1",
+  "report": "spreadsheet/runtime/VIEWER-FEATURE-MATRIX.md",
+  "screenshots": [
+    {
+      "path": "spreadsheet/runtime/viewer-inventory21/action-02-viewer-budget-viewport.png",
+      "sha256": "3829c1dfa68fae5279573aa1ebc33043b0ffcf6bdb037d611c9fbc0c172f0c75"
+    },
+    {
+      "path": "spreadsheet/runtime/viewer-inventory21/action-03-cell-borders-cascade-viewport.png",
+      "sha256": "5d7ab42491cbdb4a1dd2e02f97aaed0c97f828bc1a232c65b87b39ef8e2ef1f5"
+    },
+    {
+      "path": "spreadsheet/runtime/viewer-inventory21/action-03-spreadsheet-range-dialog-viewport.png",
+      "sha256": "7fbb6891bcf179252ca0074f8a21dd531873755db2739d019ba319b56a798ff2"
+    },
+    {
+      "path": "spreadsheet/runtime/viewer-inventory21/action-03-toolbar-button-five-viewport.png",
+      "sha256": "72236bd11206a42946590c6a3776c47b5408cfade93bd11f7b2908b4919af51d"
+    },
+    {
+      "path": "spreadsheet/runtime/viewer-inventory21/action-03-toolbar-button-six-viewport.png",
+      "sha256": "60c888680cecac4922845338d44529dca5c1072aededd04de8735a6663b613c8"
+    },
+    {
+      "path": "spreadsheet/runtime/viewer-inventory21/action-04-column-widths-dialog-viewport.png",
+      "sha256": "2f5cb46324c29d21380c77b4f1227aa4bec6549931966bccdae425526f11b26b"
+    },
+    {
+      "path": "spreadsheet/runtime/viewer-inventory21/action-04-file-menu-viewport.png",
+      "sha256": "86b10ee23b9229be82f466baa46d970b85f801daceb3e95619a20eed093ffef4"
+    },
+    {
+      "path": "spreadsheet/runtime/viewer-inventory21/action-04-page-size-dialog-viewport.png",
+      "sha256": "72e0e5676de0c0388df11e9fac2502c6cddc6f7fd962f5773ae34722685a013d"
+    },
+    {
+      "path": "spreadsheet/runtime/viewer-inventory21/action-04-spreadsheet-scaled-18pt-viewport.png",
+      "sha256": "6628381720c1c3ace46d052ac55f747ecaad027bb74e8b49ff7476a5b78c58b3"
+    },
+    {
+      "path": "spreadsheet/runtime/viewer-inventory21/action-07-edit-menu-viewport.png",
+      "sha256": "f0ccb8eae4a5c9fbb2b6ee328a5e04ceff06c2d676426eb4df9909b810b4aa0b"
+    },
+    {
+      "path": "spreadsheet/runtime/viewer-inventory21/action-08-spreadsheet-font-urw-sans-viewport.png",
+      "sha256": "6964db28d31b8403da3a36730e04af5e8ad08f88fe899f39dbd293d67d068ec6"
+    },
+    {
+      "path": "spreadsheet/runtime/viewer-inventory21/action-09-advanced-options-dialog-viewport.png",
+      "sha256": "781edaac4295f1747113639fbc699ea53ca26f482e79dfae0333302e7f807f33"
+    },
+    {
+      "path": "spreadsheet/runtime/viewer-inventory21/action-10-options-menu-viewport.png",
+      "sha256": "58ecf2cc6c07592e3997f815f57166862d7c47777e5ae5584954f35c1a127974"
+    },
+    {
+      "path": "spreadsheet/runtime/viewer-inventory21/action-13-fonts-menu-viewport.png",
+      "sha256": "396a183e17ec6ba764d0b274f18d41aa55e062a119d6b674430c57efc0ea762a"
+    },
+    {
+      "path": "spreadsheet/runtime/viewer-inventory21/action-16-sizes-menu-viewport.png",
+      "sha256": "b3a6746659f32c0d75c77def1e8716efaa1a7c453ecd965d802547737781aa3b"
+    },
+    {
+      "path": "spreadsheet/runtime/viewer-inventory21/action-19-help-menu-viewport.png",
+      "sha256": "0e7a2d1e197abe14eb8e0b555a5d07a17b3e723bfd6f2d48680bfb1b2bb7b317"
+    },
+    {
+      "path": "spreadsheet/runtime/viewer-inventory21/action-22-window-menu-viewport.png",
+      "sha256": "dcffe6becc3281c33a6d99b51e6267a7a6090ca00c18e941dd58614e1b0293bb"
+    },
+    {
+      "path": "spreadsheet/runtime/viewer-inventory21/action-28-range-B1-D10-viewport.png",
+      "sha256": "999eda5c6a13912c26c6e26b3024c753ecaa8c2aed5dc4cdd2b5c96d606f80a0"
+    }
+  ],
+  "unverified": [
+    "clipboard paste",
+    "actual EPS render",
+    "first four toolbar buttons",
+    "printing",
+    "successful range application"
+  ]
+}

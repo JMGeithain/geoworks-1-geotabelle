@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+sheet_tool_root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec "$sheet_tool_root/../../pm-backport/toolchain-research/qemu-i386-static" -L "$sheet_tool_root/sysroot" "$sheet_tool_root/bin/esp" "$@"

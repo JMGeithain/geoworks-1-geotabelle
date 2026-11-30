@@ -1,0 +1,25 @@
+PC/GEOS source and artwork reused by GeoSheet
+===========================================
+
+Repository: https://github.com/bluewaysw/pcgeos
+Pinned revision: caa9b436a7e870ca405c68c0a1ac1091f929f2a1
+
+The unmodified files below originals/ come from that exact revision. Their
+original copyright notices have been retained. The repository distributes
+this source under the Apache License, Version 2.0; the complete upstream
+LICENSE.txt is included at originals/LICENSE.txt. File-specific historical
+copyright notices identify GeoWorks, Geoworks and Berkeley Softworks.
+
+The source-port record describes which routines have executable translations
+and which files are only design references. No trademark license is granted.
+GeoSheet is a separate program for the older PC/GEOS 1.x runtime. It is not a
+binary GeoCalc installation and does not incorporate all GeoCalc features.
+
+Modified or translated code is identified in the destination source comments
+and SOURCE-PORT-PLAN.md. Those portions remain subject to Apache-2.0; the
+separate GeoSheet MIT license applies to independently authored portions and
+does not replace these upstream terms.
+
+Linked source files engine/sheet_edit.c and chart/chart.c are distributed
+under Apache-2.0, as marked in their source headers and PORT-MANIFEST.json.
+The GeoSheet MIT license does not replace those terms.

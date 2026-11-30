@@ -1,0 +1,72 @@
+
+spreadsheet/native/readonly-dialog-audit/kernel-code.bin:     file format binary
+
+
+Disassembly of section .data:
+
+00005477 <.data+0x5477>:
+    5477:	50                   	push   ax
+    5478:	b8 2c 00             	mov    ax,0x2c
+    547b:	e9 94 ca             	jmp    0x1f12
+    547e:	53                   	push   bx
+    547f:	b8 35 00             	mov    ax,0x35
+    5482:	e8 98 ca             	call   0x1f1d
+    5485:	5b                   	pop    bx
+    5486:	cb                   	retf
+
+
+spreadsheet/native/readonly-dialog-audit/klib-r21.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000010f <.data+0x10f>:
+ 10f:	51                   	push   cx
+ 110:	52                   	push   dx
+ 111:	55                   	push   bp
+ 112:	1e                   	push   ds
+ 113:	8b df                	mov    bx,di
+ 115:	9a 05 00 00 00       	call   0x0:0x5
+ 11a:	8e d8                	mov    ds,ax
+ 11c:	8b 1e 12 00          	mov    bx,WORD PTR ds:0x12
+ 120:	c7 06 12 00 00 00    	mov    WORD PTR ds:0x12,0x0
+ 126:	9a 05 00 00 00       	call   0x0:0x5
+ 12b:	8e d8                	mov    ds,ax
+ 12d:	80 fa 00             	cmp    dl,0x0
+ 130:	75 26                	jne    0x158
+ 132:	a0 10 00             	mov    al,ds:0x10
+ 135:	24 03                	and    al,0x3
+ 137:	53                   	push   bx
+ 138:	3c 02                	cmp    al,0x2
+ 13a:	74 37                	je     0x173
+ 13c:	8b 0e 12 00          	mov    cx,WORD PTR ds:0x12
+ 140:	8b 1e 14 00          	mov    bx,WORD PTR ds:0x14
+ 144:	9a 05 00 00 00       	call   0x0:0x5
+ 149:	8e d8                	mov    ds,ax
+ 14b:	8b c1                	mov    ax,cx
+ 14d:	9a 1b 00 00 00       	call   0x0:0x1b
+ 152:	9a 06 00 00 00       	call   0x0:0x6
+ 157:	5b                   	pop    bx
+ 158:	9a 06 00 00 00       	call   0x0:0x6
+ 15d:	9a 02 00 00 00       	call   0x0:0x2
+ 162:	8b df                	mov    bx,di
+ 164:	9a 06 00 00 00       	call   0x0:0x6
+ 169:	9a d4 00 00 00       	call   0x0:0xd4
+ 16e:	1f                   	pop    ds
+ 16f:	5d                   	pop    bp
+ 170:	5a                   	pop    dx
+ 171:	59                   	pop    cx
+ 172:	cb                   	retf
+ 173:	8b 0e 14 00          	mov    cx,WORD PTR ds:0x14
+ 177:	8b 16 22 00          	mov    dx,WORD PTR ds:0x22
+ 17b:	8b d9                	mov    bx,cx
+ 17d:	8b c2                	mov    ax,dx
+ 17f:	9a 86 01 00 00       	call   0x0:0x186
+ 184:	8e d8                	mov    ds,ax
+ 186:	8b c2                	mov    ax,dx
+ 188:	8b 16 00 00          	mov    dx,WORD PTR ds:0x0
+ 18c:	9a 87 01 00 00       	call   0x0:0x187
+ 191:	9a 8a 01 00 00       	call   0x0:0x18a
+ 196:	0b d2                	or     dx,dx
+ 198:	75 e3                	jne    0x17d
+ 19a:	eb bb                	jmp    0x157

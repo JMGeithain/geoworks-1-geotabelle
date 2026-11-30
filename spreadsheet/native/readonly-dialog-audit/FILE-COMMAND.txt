@@ -1,0 +1,23 @@
+Native File command audit
+
+Native toolbar New/Open are direct UI trigger outputs to FileBox R3:002A
+with messages4200/4201 (objects/native_toolbar.py). They do not call the
+process FileCommand assembly wrapper. FileBox and document manager use the
+original native classes, not C-backed dialog implementations.
+
+Transfer Import and process FileOpen wrappers enter FileCommand. It preserves
+AX/BX/CX/DX/SI/DI/BP/DS/ES through SAVE/RESTORE, obtains resource3 handle with
+kernel150, and queues message AX to SI002A with DI0080 through kernel169.
+This wrapper does not open/close a DOS file, release an EPS allocation, change
+the current model binding, or paint the view. Its protocol matches the original
+working baseline wrappers. Native Open supplies a file in the later0124 Read
+callback, which binds CX:DX and seeks BP filehandle to zero before calling C.
+
+The EPS second-Open observation originally combined toolbarOpen and mouse
+picker selection without an intermediate capture. It cannot identify which
+stage failed. No window/model/font changes were made from that observation.
+A keyboard-only native picker regression is needed before localizing a defect
+to Open construction, document replacement, loading or painting.
+
+The separate0128 CF audit finds explicit native save-abort handling and does
+not identify an unconditional Open-dialog initializer using that callback.

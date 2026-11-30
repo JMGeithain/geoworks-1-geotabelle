@@ -1,0 +1,69 @@
+{
+  "status": "PASS: static native resource consistency; runtime behavior is separate",
+  "interface_file": "spreadsheet/native/objects/document-process-scaffold/INTERFACE.bin",
+  "interface_bytes": 15600,
+  "sha256": "00c136c63d32744741358c566562b686939f1b08a9c99af34c7a3cd1a6a90fca",
+  "reachable_objects": 92,
+  "child_links": 91,
+  "native_ui_class_counts": {
+    "44": 1,
+    "68": 68,
+    "75": 1,
+    "80": 17,
+    "84": 1,
+    "85": 2,
+    "86": 1,
+    "88": 1
+  },
+  "toolbar_controls": 16,
+  "toolbar_document_group": 144,
+  "primary_child_chain": [
+    42,
+    136,
+    268,
+    302,
+    372,
+    58,
+    446,
+    140,
+    528,
+    56
+  ],
+  "range_dialog": {
+    "resource": 3,
+    "dialog_chunk": 528,
+    "text_chunk": 530,
+    "ui_text_class": 86,
+    "maximum_characters": 31,
+    "default_text": "A1:D20",
+    "initiate_message": 16791,
+    "dismiss_message": 16795,
+    "apply_message": 3134,
+    "get_text_message": 8708,
+    "get_text_buffer": "CX:DX",
+    "get_text_length": "CX"
+  },
+  "font_evidence": [
+    {
+      "font_file": "ROMAN.FNT",
+      "font_id": 4096,
+      "name": "URW Roman",
+      "header_id_offset": 8,
+      "header_name_offset": 13
+    },
+    {
+      "font_file": "SANS.FNT",
+      "font_id": 4608,
+      "name": "URW Sans",
+      "header_id_offset": 8,
+      "header_name_offset": 13
+    },
+    {
+      "font_file": "MONO.FNT",
+      "font_id": 6656,
+      "name": "URW Mono",
+      "header_id_offset": 8,
+      "header_name_offset": 13
+    }
+  ]
+}

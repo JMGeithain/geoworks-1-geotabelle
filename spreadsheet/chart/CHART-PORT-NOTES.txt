@@ -1,0 +1,40 @@
+GeoSheet charts and GeoCalc source reuse
+======================================
+
+The renderer supports grouped columns, lines, horizontal bars, pie, area,
+scatter and positive/negative stacked columns. It requires no allocation or
+libm and uses the native adapter's fill/line/text and optional font callbacks.
+chart_validate returns0 for usable data,1 for no numeric data and2 for an
+invalid configuration/data set. It performs no drawing or mutation.
+
+Pie uses the first numeric series, named in its legend. Zero/missing values
+have no slice. Negative first-series values are rejected; their absolute
+values are never silently substituted. The total is computed after scaling
+by the largest value, so large positive inputs need not overflow. Cumulative
+angles use the ported GeoCalc fraction-times360 rule. A rotation recurrence
+and one-degree polygon sectors replace native later-version arc objects.
+Category legends are thinned to fit; all slices still participate in the pie.
+
+Scatter follows GeoCalc's first-series-X convention: with two or three data
+series, series0 supplies X and the remaining series supply Y. Both values
+must exist for a point. A single series uses category indices1..N as X.
+Scatter draws markers and independent numeric X/Y axes, rather than linking
+unrelated points. Other charts use the category labels.
+
+Area is unstacked fill to zero, with linearly interpolated segments and gaps
+at missing values. Series can overlap; stacked columns are a separate chart
+kind. Stacked columns accumulate positive and negative totals separately.
+A stack that cannot be represented as a finite double is rejected before
+any drawing callback is invoked. Nonfinite individual inputs are gaps.
+
+Executable source translations in chart.c are attributed to the exact
+GeoCalc Chart routines in upstream/geocalc/SOURCE-PORT-PLAN.md. Full pinned
+originals, Apache-2.0 license, copyright notices and hashes accompany that
+source. The portable adapter replaces incompatible later GrObj/Float/object
+calls; this does not install or link the full later Chart library.
+
+Portable tests cover155 assertions across the seven chart families, extreme
+ranges, coordinate limits, stacked sums, pie validation, XY pairing and optional
+font callbacks. Optimized C89 and ASan/UBSan runs pass. The production Watcom
+C16 compiler also succeeds without libm (chart code segment10567bytes).
+These tests are separate from native runtime interaction/screenshots.

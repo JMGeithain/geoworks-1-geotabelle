@@ -1,0 +1,137 @@
+Portable spreadsheet calculation core
+====================================
+
+This is the C89 calculation/storage component for the native PC/GEOS 1.x
+spreadsheet project. It contains no UI, heap allocation, file I/O or DOS calls.
+Native application integration and runtime tests are separate work.
+
+Storage and addressing
+----------------------
+* Sparse grid: columns A..IV (256), rows 1..8192.
+* At most 256 occupied cells, each with up to 127 input/text bytes.
+* An input beginning '=' is a formula. A leading apostrophe forces literal
+  text and is removed. sheet_set_text imports literal text without a prefix.
+* sheet->count is the number of occupied slots, not the largest slot index.
+  Iterate 0..SHEET_MAX_CELLS-1 using sheet_cell_at, skipping NULL slots.
+* Deleting a cell clears its formatting and leaves a reusable slot. There is
+  no row/column insertion, deletion or relative-reference copy operation yet.
+* Capacity, text and recursion limits are compile-time overrideable macros.
+* sizeof(Sheet) is 43,016 bytes on the tested 64-bit host ABI. The native
+  16-bit large-memory model has smaller pointers/alignment; measure it with
+  the actual compiler and keep Sheet plus application data below its limit.
+* Cache pointers refer to source text owned by the Sheet and are valid only
+  until the next mutation. Do not serialize internal pointers or the struct.
+
+Formula language
+----------------
+Arithmetic: +, -, *, /, ^, parentheses and unary +/-. Power is right
+associative; -2^2 is -4, 2^3^2 is 512 and 2^-2 is 0.25.
+Comparisons: =, <>, <, <=, >, >=. Text comparison is ASCII case-insensitive.
+A1 references accept dollar markers, for example $B$4. Ranges normalize both
+endpoints, so B4:A1 denotes A1:B4. Dollar markers do not imply a copy/fill
+operation; such an operation is not implemented by this core.
+
+Functions: SUM, AVERAGE, MIN, MAX, COUNT, IF, ABS, SQRT, ROUND, INT, MOD,
+AND, OR, NOT and PI(). TRUE and FALSE are numeric Boolean constants.
+Arguments accept commas or semicolons. IF requires three arguments and
+evaluates only the selected branch, although both branches must be syntactically
+valid. Quoted strings allow doubled embedded quotes: "A""B" means A"B.
+
+SUM/AVERAGE/MIN/MAX/COUNT and AND/OR accept ranges. Range scans visit occupied
+cells only; text and blanks are ignored. Errors propagate, including for
+COUNT. AVERAGE with no numeric samples is #DIV/0!; MIN/MAX of no numeric
+samples are 0. AND/OR with no numeric samples are #VALUE!. Arithmetic treats
+blank references as zero and text as #VALUE!; it does not coerce numeric text.
+SUM's text arguments are ignored. This is a documented subset, not a promise
+of identical behavior for every Lotus/Quattro/Excel edge case.
+
+Recalculation recursively evaluates dependencies and detects cycles. All
+cells are invalidated on an edit. The bounds are 48 dependency levels and
+32 parser frames by default. This parser has significant stack frames;
+configure a suitable native application thread stack, or lower those macros.
+The initial native GeoSheet build sets these to 12 dependency levels and 16
+parser frames, with a 16 KiB thread stack. Formulas exceeding those limits
+return #LIMIT! rather than using unlimited recursion.
+Do not silently run this on a tiny default thread stack.
+
+Numbers are software-compatible C doubles, limited to magnitude 1e300.
+Underflow may produce zero. Finite arithmetic overflow, invalid roots and
+invalid powers produce #NUM!. ROUND supports -10..10 decimal positions and
+rounds halves away from zero. INT rounds toward negative infinity. MOD follows
+the divisor's sign. This uses binary floating-point, not exact decimal money.
+
+The optional fractional exponent path uses C89 pow(). Define SHEET_NO_LIBM
+for the initial freestanding/native build: integer exponents remain supported,
+but noninteger exponents return #NUM!. SQRT, ROUND and MOD need no libm.
+
+Unsupported imported formulas
+-----------------------------
+sheet_set_external stores a cached numeric result with warning=1 and an
+explicit external/unevaluated cell kind. Dependent supported formulas can use
+that value, and the warning propagates. Editing the cell replaces it normally.
+The import codec must retain any original formula tokens needed for lossless
+re-export, and must report that the formula was not recalculated. The engine
+does not pretend an unsupported function was evaluated.
+
+Formats and chart samples
+-------------------------
+General display uses 12 significant digits and switches to scientific at
+magnitude >=1e12 or <1e-6. Fixed, percent, dollar currency and scientific modes
+allow 0..10 displayed decimals. Formatting does not change the stored double.
+These are bounded display helpers, not lossless number serialization.
+sheet_series extracts one row or column into caller-provided numeric/gap
+arrays for charts. Text, blanks and errors are gaps; no renderer is included.
+
+Host validation
+---------------
+Run make test, make no_libm and make sanitize in this directory.
+The suite covers live dependency updates, aggregate/range semantics, lazy IF,
+cycle recovery, error handling, precedence, formatting/rounding, capacity and
+atomic input rejection, text limits, cache warnings, chart gaps, address
+bounds, and 3,000 malformed-formula fuzz inputs.
+
+The sanitizer executable disables LeakSanitizer's /proc scanning through a
+test-only hook because the runner does not expose it. AddressSanitizer and
+UndefinedBehaviorSanitizer remain enabled. The core allocates no heap memory.
+
+These host tests do not establish native UI or file compatibility. Those are
+validated by the application's separate compiler, Quattro codec and emulator
+tests.
+
+GeoCalc source port and editing helpers (2026-10-21)
+-------------------------------------------------
+SheetCell now includes the 8-byte SheetAppearance record for font ID, point
+size, style flags, alignment, foreground/background GEOS color indices and
+four border edges. A newly allocated cell uses default font/size, natural
+alignment, black foreground and white background. sizeof(Sheet) on the
+64-bit host is now 45,064 bytes; measure native size with the C16 compiler.
+
+The Apache-2.0 file sheet_edit.c translates actual upstream GeoCalc routines,
+not merely their user-visible behavior: PasteCheckOffEdge and
+PasteCheckShapeCompatibility from spreadsheetPaste.asm, and the independent
+row/column absolute/relative steps of AdjustForRelativeReference and
+FormatCellReference from the Parse library. See upstream/geocalc for exact
+pinned originals, license, hashes and per-routine provenance.
+
+sheet_translate_formula preserves dollar markers and string literals,
+skips numeric exponents and non-reference names, and rejects translated
+coordinates outside the grid. It writes its output only on success.
+sheet_copy_cell preserves source type, numeric format and appearance and
+rebuilds calculation caches. An opaque imported external formula cannot be
+relocated with reference adjustment; its codec-owned original tokens cannot
+safely be edited by this text helper. Range clear, format and appearance
+helpers visit occupied sparse cells without allocating blank cells.
+
+sheet_paste_extent implements the original off-edge test with widened
+arithmetic. sheet_paste_shape implements the original single-cell paste
+anchor and integral repeated-paste selection rules. Clipboard storage,
+transactional multi-cell commit and undo are owned by the application and
+are not allocated inside Sheet. Avoid large 16-bit struct assignments.
+
+Build/edit tests: make edit and make edit_sanitize. The portable edit suite
+passes 107 checks with native recursion settings; the preexisting no-libm
+calculation suite passes 3,520 checks after the appearance layout change.
+
+Appearance validation accepts point size zero or 4..72 and portable style
+flags 0..15. Invalid direct, copied or range appearance is rejected before
+allocating or changing cells.

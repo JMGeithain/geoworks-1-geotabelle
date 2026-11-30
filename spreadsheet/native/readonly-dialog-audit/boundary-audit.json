@@ -1,0 +1,53 @@
+{
+  "scope": "Read-only checks against exact supplied 1.x instruction bodies; no runtime execution.",
+  "kernel_sha256": "c2cc8952cdb01d0f459bf281ee3b78f8ce9464aba0b58c3758f8c73e24fb6eb5",
+  "klib_sha256": "81e4bd6964bd40cb1f4abece2faaa1c17a10ce6d0f0e8d79373064012acfe02e",
+  "motif_sha256": "17e942b2107fa6c3334464d6a255b68a40bf1de9d0cbe4755175b83faa327482",
+  "optional_allocation_flags": {
+    "lock": "CH40 test at738C increments block lockcount",
+    "no_error": "CH20 test at741B retries; clear20 frees the failed handle and returns STC at7429",
+    "result": "4050h optional allocations are locked and fallible in the supplied native implementation."
+  },
+  "recorded_graphics_defaults": {
+    "solid_masks": "QEPS prologue AL19h calls347/356/360; kernel3971 has full-mask fast path",
+    "width": "native349 AX-word width, opcode35 plus word",
+    "copy_mix": "QEPS prologue AL1 calls343; kernel37C4 storesGS64 and records2F",
+    "solid_line_style_audit_only": "QEPS AL0/BL0 calls354; KLIB59 storesGS5B, style0 skips dash data; not added absent an observed dash defect",
+    "result": "Explicit recording defaults preserve opaque fills/borders across target applications."
+  },
+  "text_reference": {
+    "setter": "kernel363/016B entry3A37; AL set/AH reset; always records opcode43",
+    "top": "kernel4A14 skips vertical adjustment when GS90 &0E is zero",
+    "baseline": "GS90 bit08; accent02; bottom04",
+    "result": "AX0E00 explicitly records top-reference while preserving other mode bits."
+  },
+  "font_zero": {
+    "set_font": "kernel366:4266 stores CX/DX/AH literally",
+    "missing_font": "436F lookup; 43DA/44B2 call KLIB123",
+    "default_font": "KLIB R32:0213 calls kernel197:42A0",
+    "result": "System default family AND system point size replace missing font attributes."
+  },
+  "gstring_destroy_279": {
+    "implementation": "kernel5477 dispatches KLIB44 R21:010F",
+    "input": "DI recording GState; DL1 retains VM data",
+    "result": "MOV BX,DI selects GState at0113 and0162; SI is not read on the DL1 path."
+  },
+  "callback_0128": {
+    "callers": [
+      "MOTIF R26:11D1",
+      "MOTIF R26:1285"
+    ],
+    "carry_failure_branches": [
+      "11D7->11F2",
+      "128F->12AB"
+    ],
+    "result": "Both native save callers explicitly accept CF failure."
+  },
+  "callback_read_error": {
+    "callers": [
+      "MOTIF R26:10F6 method0124 viaE4F",
+      "MOTIF R26:1506 method012B viaECC"
+    ],
+    "result": "Callers test CF; E4F restores methodAX after callback and returns the file handle, discarding callbackAX."
+  }
+}

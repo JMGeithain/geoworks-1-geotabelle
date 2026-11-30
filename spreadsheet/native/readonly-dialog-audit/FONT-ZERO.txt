@@ -1,0 +1,26 @@
+Native 1.x font zero audit
+
+Kernel source: pm-backport/target-original/GWSVGA/KERNEL.EXE
+SHA256 c2cc8952cdb01d0f459bf281ee3b78f8ce9464aba0b58c3758f8c73e24fb6eb5
+KLIB source: pm-backport/target-original/GWSVGA/SYSTEM/KLIB.GEO
+SHA256 81e4bd6964bd40cb1f4abece2faaa1c17a10ce6d0f0e8d79373064012acfe02e
+
+Kernel ordinal366/016E entry4266 stores CX, DX and AH literally at GState
+B0/B3/B2. There is no zero-means-unchanged test. Font resolution43C1 reads the
+requested attributes and scans installed font IDs with436F. If the requested
+font is missing,44B2 invokes KLIB export123, resource32 offset01E8. That routine
+rechecks installed IDs at0270; an absent ID takes0213, which calls kernel197.
+Kernel197 entry42A0 returns CX=system default font ID [74C], DX=system default
+point size [74E], AH=0 (and BX=default font handle). The KLIB path returns carry
+clear and the kernel chooses its native default font source.
+
+Thus font zero is tolerated by the general missing-font fallback. It does not
+mean leave the current family unchanged, and the fallback also discards the
+requested point size. The supplied FONT/BERKELEY.FNT has installed ID0202.
+The bridge maps portable chart family zero to0202 before ordinal366, preserving
+the explicitly requested chart title/axis sizes. Explicit Roman1000, Sans1200
+and Mono1A00 are passed through unchanged.
+
+This conclusion uses the supplied native binaries. Current PC/GEOS source
+comments saying CX0 leaves the font unchanged do not describe this native
+1.x implementation. See font-zero-native-disassembly.txt for exact instructions.

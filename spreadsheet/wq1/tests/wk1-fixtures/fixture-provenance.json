@@ -1,0 +1,173 @@
+{
+  "retrieval_date": "2026-10-21",
+  "purpose": "Independent archived Lotus fixtures for a genuine WK1 reader; no WQ1 header substitution or format renaming.",
+  "primary_sources": [
+    {
+      "repository": "https://github.com/openpreserve/format-corpus",
+      "commit": "366f068cec399d0cdfd61fa473de3ab6dc858098",
+      "default_license": "CC0 unless separately stated; corpus README",
+      "license_source": "https://github.com/openpreserve/format-corpus/blob/366f068cec399d0cdfd61fa473de3ab6dc858098/README.md",
+      "folder_license": "All files in office/spreadsheet/wk1 are CC0 Public Domain Dedication by Johan van der Knijff, explicitly stated in folder readme.",
+      "folder_readme_source": "https://github.com/openpreserve/format-corpus/blob/366f068cec399d0cdfd61fa473de3ab6dc858098/office/spreadsheet/wk1/readme.md",
+      "corpus_creator_note": "Maintainer says most files were likely created in Quattro Pro; PF.WK1 was believed to have been created in Lotus 1-2-3, version unknown. This is attributed uncertainty, not independently verified creator identification."
+    },
+    {
+      "repository": "https://github.com/LibreOffice/core",
+      "fixture_commit": "50df87ceddc5f4dbebe9552c07e6c899dc17717c",
+      "path": "sc/qa/unit/data/wks/pass/gnome647171-1.wks",
+      "git_blob_sha1": "b2130f54439c51d95b1ee3d3f64de83b3a0874cd"
+    }
+  ],
+  "files": [
+    {
+      "file": "KSBASE.WK1",
+      "kind": "untouched primary-corpus file",
+      "source_url": "https://github.com/openpreserve/format-corpus/blob/366f068cec399d0cdfd61fa473de3ab6dc858098/office/spreadsheet/wk1/KSBASE.WK1",
+      "bytes": 24291,
+      "sha256": "08280f2d38c48f332a011b59f61c0775c747c6f4175de845c7bde0d3ccec5a6a",
+      "bof_version": "0x406",
+      "raw_active_cells": 1250,
+      "raw_formula_records": 160,
+      "dimensions": {
+        "rows": 84,
+        "columns": 15
+      },
+      "independent_reader_cells": 1250,
+      "independent_reader_formulas": 160
+    },
+    {
+      "file": "PF.WK1",
+      "kind": "untouched primary-corpus file",
+      "source_url": "https://github.com/openpreserve/format-corpus/blob/366f068cec399d0cdfd61fa473de3ab6dc858098/office/spreadsheet/wk1/PF.WK1",
+      "bytes": 23053,
+      "sha256": "0a181a4e7cc1b8f93f6dc8549a544789526d84949a22dbdbf56a346b1c765424",
+      "bof_version": "0x406",
+      "raw_active_cells": 1347,
+      "raw_formula_records": 0,
+      "dimensions": {
+        "rows": 99,
+        "columns": 15
+      },
+      "independent_reader_cells": 1347,
+      "independent_reader_formulas": 0
+    },
+    {
+      "file": "testLotus123.wks",
+      "kind": "untouched primary-corpus file",
+      "source_url": "https://github.com/openpreserve/format-corpus/blob/366f068cec399d0cdfd61fa473de3ab6dc858098/office/spreadsheet/wks/testLotus123.wks",
+      "bytes": 852,
+      "sha256": "e84776961e4ef26fe8935f99917655a7d8c706c4d1a57796092b70422add5f3f",
+      "bof_version": "0x404",
+      "raw_active_cells": 33,
+      "raw_formula_records": 10,
+      "dimensions": {
+        "rows": 11,
+        "columns": 3
+      },
+      "independent_reader_cells": 33,
+      "independent_reader_formulas": 10
+    },
+    {
+      "file": "gnome647171-1.wks",
+      "kind": "untouched primary-corpus file",
+      "source_url": "https://github.com/LibreOffice/core/blob/50df87ceddc5f4dbebe9552c07e6c899dc17717c/sc/qa/unit/data/wks/pass/gnome647171-1.wks",
+      "bytes": 783,
+      "sha256": "d69c904b82746546fab024f13c5732ac0d1decaed604259bce3213a936989314",
+      "bof_version": "0x404",
+      "raw_active_cells": 7,
+      "raw_formula_records": 4,
+      "dimensions": {
+        "rows": 5,
+        "columns": 3
+      },
+      "independent_reader_cells": 7,
+      "independent_reader_formulas": 4
+    },
+    {
+      "file": "KSSUB.WK1",
+      "kind": "explicit derived original-record subset",
+      "source_original": "KSBASE.WK1",
+      "source_sha256": "08280f2d38c48f332a011b59f61c0775c747c6f4175de845c7bde0d3ccec5a6a",
+      "generation_script": "subset_ksbase.py",
+      "transformation": "Keep all original non-cell records unchanged. Keep original cell records only for rows1..6 and C7/D7/J7. Remove1165 other cell records. Do not regenerate or edit any retained record.",
+      "retained_original_cell_records": 85,
+      "removed_original_cell_records": 1165,
+      "bytes": 2442,
+      "sha256": "c2fdc9009d171d749dafc578762fbc865e81957e486833848998e2f9fee0bb33",
+      "bof_version": "0x406",
+      "raw_active_cells": 85,
+      "raw_formula_records": 8,
+      "dimensions": {
+        "rows": 7,
+        "columns": 15
+      },
+      "independent_reader_cells": 85,
+      "independent_reader_formulas": 8
+    }
+  ],
+  "independent_reader": "LibreOffice headless import of each original/derived file, exported to XLSX; inspected cell expressions, types and cached values from OOXML using tests/verify_external.py reader.",
+  "selected_native_fixture": "KSSUB.WK1",
+  "KSSUB_expectations": {
+    "active_cells": 85,
+    "formulas": {
+      "N3": {
+        "type": "b",
+        "value": "1",
+        "formula": "AND(C3=C4,D3=D4)"
+      },
+      "O3": {
+        "type": "n",
+        "value": "0.25153769",
+        "formula": "IF(N3=1,0.5*(J3+J4),FALSE())"
+      },
+      "N4": {
+        "type": "b",
+        "value": "0",
+        "formula": "AND(C4=C5,D4=D5)"
+      },
+      "O4": {
+        "type": "n",
+        "value": "0",
+        "formula": "IF(N4=1,0.5*(J4+J5),FALSE())"
+      },
+      "N5": {
+        "type": "b",
+        "value": "1",
+        "formula": "AND(C5=C6,D5=D6)"
+      },
+      "O5": {
+        "type": "n",
+        "value": "0.45506041",
+        "formula": "IF(N5=1,0.5*(J5+J6),FALSE())"
+      },
+      "N6": {
+        "type": "b",
+        "value": "0",
+        "formula": "AND(C6=C7,D6=D7)"
+      },
+      "O6": {
+        "type": "n",
+        "value": "0",
+        "formula": "IF(N6=1,0.5*(J6+J7),FALSE())"
+      }
+    },
+    "all_85_cells_equal_to_independent_import_of_original": true,
+    "retained_rows": "All original cells in rows1..6, plus C7,D7,J7; the complete transitive cell dependencies of N3:O6 are retained.",
+    "labels": {
+      "A1": "OBSERV",
+      "C1": "X",
+      "D1": "Y",
+      "J1": "KS",
+      "N1": "burp",
+      "O1": "KSAV",
+      "J2": "(m/day)"
+    },
+    "coordinate_range": "A1:O7; rows1..6 full where original had cells; row7 only C,D,J."
+  },
+  "limitations": [
+    "No full archived original0406 fixture with <=256cells was found. KSSUB is explicitly a derived subset, not claimed as an untouched external-authored workbook.",
+    "KSBASE original exceeds the native256cell limit and contains a nonfinite numeric record which the production codec correctly rejects; PF exceeds capacity.",
+    "The two small WKS regression files have0404 BOF and are not0406 native-Viewer positive fixtures.",
+    "The corpus maintainer attributes likely Quattro Pro creation to most0406 files and probable Lotus1-2-3 creation to PF, with uncertainty. No stronger creator claim is made. No formulas, numeric payloads, labels, coordinates or versions were rewritten."
+  ]
+}

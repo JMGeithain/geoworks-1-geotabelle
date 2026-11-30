@@ -1,0 +1,31 @@
+{
+  "format": "Native GSS version 1",
+  "file": "spreadsheet/examples/DEMO.GSS",
+  "size": 609,
+  "sha256": "72dc674de37f52fa54202dfc6c5325d603eb5e832ea8becd63fe0bb5c2a9c463",
+  "generator": "spreadsheet/examples/make_examples.c",
+  "verified_with": "native_sheet_load and chart_from_sheet, native recursion limits, no libm",
+  "verification": "Created spreadsheet/examples/DEMO.GSS; native load/formula/format/chart verification: 78 checks passed.",
+  "repeat_byte_identical": true,
+  "expected_totals": {
+    "sales": 4700,
+    "costs": 2900,
+    "profit": 1800,
+    "margin": 0.3829787234042553
+  },
+  "chart": {
+    "enabled": true,
+    "kind": "column",
+    "range": "A1:D4",
+    "points": [
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "series": [
+      "Sales",
+      "Costs",
+      "Profit"
+    ]
+  }
+}

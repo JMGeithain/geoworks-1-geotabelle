@@ -1,0 +1,74 @@
+{
+  "native_geode_sha256": "84bbfe624108f129281de28fc9c79b0773f58d3fa47227feb9062ee1e422eb87",
+  "c_mz_sha256": "7417e27cf26222f2fbd4772aba78b447d9a32059f9fc5410cca36c29f7f9b010",
+  "fixtures": [
+    {
+      "file": "spreadsheet/wq1/examples/DEMO.WQ1",
+      "bytes": 648,
+      "sha256": "fd693224b740ca33c794873a4b6f2b34c844cfdc00d0f24fd89a0d443d68e60a",
+      "cells": {
+        "A1": "Month",
+        "B4": "300.75",
+        "B5": "150.375",
+        "B8": "-4",
+        "B9": "0.25",
+        "B10": "-3",
+        "B11": "2",
+        "C2": "00123",
+        "C3": "=literal",
+        "C4": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "U21": "99"
+      }
+    },
+    {
+      "file": "spreadsheet/toolchain/fixtures/native-export742.WQ1",
+      "bytes": 742,
+      "sha256": "3c5146dfdcc166d86f14407578d00859a7664b3391464aec12d9e01a0ecd4d83",
+      "cells": {
+        "A1": "Month",
+        "B2": "$1200",
+        "D2": "$400",
+        "B5": "$4700",
+        "D5": "$1800"
+      }
+    },
+    {
+      "file": "spreadsheet/wq1/tests/wk1-fixtures/KSSUB.WK1",
+      "bytes": 2442,
+      "sha256": "c2fdc9009d171d749dafc578762fbc865e81957e486833848998e2f9fee0bb33",
+      "cells": {
+        "N3": "1",
+        "N4": "0",
+        "N5": "1",
+        "N6": "0",
+        "O3": "0.2515376866",
+        "O4": "0",
+        "O5": "0.455060405794",
+        "O6": "0",
+        "after_C4_plus1_N3": "0",
+        "after_C4_plus1_O3": "0"
+      }
+    },
+    {
+      "file": "spreadsheet/examples/SHOWCASE.GSS",
+      "bytes": 1655,
+      "sha256": "134c760fb6476dd56547f009e378abf1c419ff6f27bf3769a26c0acc032ee37d",
+      "cells": {
+        "A1": "Month",
+        "B2": "$1200",
+        "D2": "$400",
+        "D7": "$1100",
+        "E7": "45.8%"
+      }
+    }
+  ],
+  "instructions": 2912742,
+  "max_native_process_stack_bytes": 12524,
+  "actual_native_bridge_executed": true,
+  "SS_ne_C_DS": true,
+  "kernel_calls_are_mocks": true,
+  "x87_executed": false,
+  "DOS_BIOS_interrupts_executed": false,
+  "close_new_between_full_imports": true,
+  "kernel_volatile_registers_poisoned": true
+}

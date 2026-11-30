@@ -1,0 +1,19 @@
+{
+  "native_geode_sha256": "84bbfe624108f129281de28fc9c79b0773f58d3fa47227feb9062ee1e422eb87",
+  "c_mz_sha256": "7417e27cf26222f2fbd4772aba78b447d9a32059f9fc5410cca36c29f7f9b010",
+  "instructions": 168263,
+  "poisoned_real_C_helper_returns": 7,
+  "poisoned_registers": [
+    "BX",
+    "CX",
+    "DX",
+    "ES"
+  ],
+  "real_C_AX_result_preserved": true,
+  "checks": [
+    "Native KeyChar preserves input across volatile C helper",
+    "Printable characters/Enter/Home/Backspace remain correct",
+    "Release event is ignored",
+    "All application heap blocks released"
+  ]
+}

@@ -1,0 +1,51 @@
+--- a/Tools/glue/library.c
++++ b/Tools/glue/library.c
+@@ -1677,11 +1677,14 @@
+      * the library as the kernel -- everything else should follow our lead */
+ 
+     if (strcmp(name, "geos") == 0 && hdr->proto.major <= 622) {
+-	sprintf(file, "kernel protocol is too low (%d.%d) -- we don't do 1.x links anymore\n",
+-		hdr->proto.major, hdr->proto.minor);
+-	yyerror(file);
+-	VMClose(fh);
+-	return (LLV_FAILURE);
++	if (geosRelease >= 2) {
++            sprintf(file, "native 1.x kernel requires -G 1 (%d.%d)\n",
++                    hdr->proto.major, hdr->proto.minor);
++            yyerror(file);
++            VMClose(fh);
++            return LLV_FAILURE;
++        }
++        libs[numLibs].lnum = IS_KERNEL;
+     } else if (loadType == LLT_ON_STARTUP) {
+ 	libs[numLibs].lnum = numImport++;
+     } else if (loadType == LLT_DYNAMIC) {
+--- a/Tools/glue/main.c
++++ b/Tools/glue/main.c
+@@ -2204,16 +2204,7 @@
+ #if defined _WIN32
+     serialNumber = (word) (GetTickCount() / 100);
+ #else
+-    {
+-	struct timespec ts;
+-	if(clock_gettime(CLOCK_MONOTONIC, &ts) != 0) {
+-	    serialNumber = time(0);
+-        }
+-	else {
+-	    serialNumber = 
+-		    (ts.tv_nsec/10000 + ts.tv_sec*1000);
+-	}
+-    }
++    serialNumber = (word)time(0);
+ #endif /* defined _WIN32 */
+ 
+     /*
+@@ -2358,7 +2349,7 @@
+ 	//extern char *sys_errlist[];
+ 
+ 	fprintf(stderr, "Couldn't open symbol file %s: ", symfile);
+-	if (status <= sys_nerr) {
++	if (status > 0) {
+ 	    //fprintf(stderr, "%s\n", sys_errlist[status]);
+ 	} else {
+ 	    fprintf(stderr, "status = %d\n", status);

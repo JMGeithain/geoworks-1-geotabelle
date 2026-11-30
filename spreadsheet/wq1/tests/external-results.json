@@ -1,0 +1,36 @@
+{
+  "reader": "LibreOffice WQ1 import, followed by XLSX export",
+  "files": {
+    "DEMO": {
+      "sha256": "fd693224b740ca33c794873a4b6f2b34c844cfdc00d0f24fd89a0d443d68e60a",
+      "bytes": 648,
+      "imported_cells": 17,
+      "imported_formulas": 8
+    },
+    "ROUND1": {
+      "sha256": "f2d32c57af72d876fa58f8c41cfdd153568e0938355e20819825b13b4d7837aa",
+      "bytes": 2525,
+      "imported_cells": 71,
+      "imported_formulas": 15
+    },
+    "ROUND2": {
+      "sha256": "c604be0471d3c6f8c7ec60940c8127762442937671f3601f60886c282fb32188",
+      "bytes": 1880,
+      "imported_cells": 85,
+      "imported_formulas": 7
+    },
+    "ROUND3": {
+      "sha256": "622f2b21237d2dd2566fbf2a5c9b06cea976b36f75851bc1440456411454f0dc",
+      "bytes": 1547,
+      "imported_cells": 69,
+      "imported_formulas": 10
+    },
+    "ROUND4": {
+      "sha256": "75b2727d4a883a39ed640c55a6a525272ca6af8a56b2c47e212f059f216956ef",
+      "bytes": 2293,
+      "imported_cells": 103,
+      "imported_formulas": 16
+    }
+  },
+  "checks": "All expected cell counts, formula counts, DEMO expressions/values/text and LOAN raw PMT/date formulas passed."
+}

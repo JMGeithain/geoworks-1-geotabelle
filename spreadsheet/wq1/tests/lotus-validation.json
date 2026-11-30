@@ -1,0 +1,24 @@
+{
+  "verification_date": "2026-10-21",
+  "fixture": "KSSUB.WK1",
+  "bytes": 2442,
+  "sha256": "c2fdc9009d171d749dafc578762fbc865e81957e486833848998e2f9fee0bb33",
+  "kind": "Explicit original-record subset of genuine archived KSBASE.WK1: 85 cell records and all original metadata retained unchanged; no BOF, formula, value or header rewrites.",
+  "provenance": "wk1-fixtures/fixture-provenance.json",
+  "source_parser_reference": "PC/GEOS Lotus123 translator revision caa9b436a7e870ca405c68c0a1ac1091f929f2a1",
+  "production_codec": {
+    "status": "passed",
+    "active_cells": 85,
+    "editable_formulas": 8,
+    "external_formulas": 0,
+    "formats_simplified": 5
+  },
+  "independent_reader": {
+    "reader": "LibreOffice import of original and derived archival files",
+    "checks": "All 85 production-codec cell types and values agree with the independently imported subset, which matches the retained original source cells. All eight formula records translate to live engine formulas. Boolean results use numeric 0/1.",
+    "numeric_tolerance": "1e-8 relative, allowing for LibreOffice imported-cache precision."
+  },
+  "live_formula_test": "Changing C4 by 1 makes the N3 AND result false and the O3 IF result zero; 48 C structural and genuine-fixture checks pass.",
+  "native_scope": "The fixture fits the native 256-cell limit; actual GEOS runtime WK1 import remains pending. Older 0404/0405 versions remain rejected. Unknown Lotus formulas retain explicit cached values without WQ1 raw tokens; WQ1 export rejects those cells.",
+  "sanitizers": "48 Lotus checks passed AddressSanitizer and UndefinedBehaviorSanitizer with the native SHEET_NO_LIBM path; leak scanning disabled for sandbox restrictions."
+}

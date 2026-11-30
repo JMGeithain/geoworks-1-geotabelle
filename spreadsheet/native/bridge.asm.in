@@ -1,0 +1,1290 @@
+; Native method ABI and native kernel ordinals recovered from the supplied 1.x geodes.
+; C requires forward string operations. Native graphics/heap routines need
+; not expose that compiler contract to their assembly callers. Preserve all
+; registers and carry, record an observed set DF, then clear it at C borders.
+CAbiDirection proc near
+ pushf
+ push ax
+ push bp
+ mov bp,sp
+ test word ptr ss:[bp+4],0400h
+ jz c_abi_direction_clear
+ push ds
+ @ND
+ mov word ptr [DFSeen],1
+ inc word ptr [DFCount]
+ pop ds
+c_abi_direction_clear:
+ pop bp
+ pop ax
+ popf
+ cld
+ ret
+CAbiDirection endp
+OpenApp proc far
+ push es
+ pop ds
+ @SAVE
+ ; Native callback records use real far code pointers, not contemporary UI stubs.
+ mov word ptr [Host+4],offset InvalidateCB
+ mov word ptr [Host+6],cs
+ mov word ptr [Host+8],offset ChangedCB
+ mov word ptr [Host+10],cs
+ mov word ptr [Host+12],offset AllocateCB
+ mov word ptr [Host+14],cs
+ mov word ptr [Host+16],offset ReleaseCB
+ mov word ptr [Host+18],cs
+ mov word ptr [Painter+4],offset LineCB
+ mov word ptr [Painter+6],cs
+ mov word ptr [Painter+8],offset FillCB
+ mov word ptr [Painter+10],cs
+ mov word ptr [Painter+12],offset TextCB
+ mov word ptr [Painter+14],cs
+ mov word ptr [Painter+16],offset FontCB
+ mov word ptr [Painter+18],cs
+ @CD
+ @C(app_state_bytes)
+ mov cx,06050h
+ @K(0)
+ jc open_failed
+ push ax
+ @ND
+ pop ax
+ mov [StateSeg],ax
+ mov [StateHandle],bx
+ push ds
+ pop es
+ push ds
+ mov ax,Host
+ push ax
+ @STATE
+ @CD
+ @C(app_init)
+ add sp,8
+open_failed:
+ @RESTORE
+ mov di,0040h
+ @K(489)
+ ; Start with a real native Untitled document, so Save and Save As work
+ ; immediately. Queue it after the native primary/view have been built.
+ @SAVE
+ mov bx,3
+ @K(150)
+ mov si,02ah
+ mov ax,04200h
+ mov di,080h
+ @K(169)
+ @RESTORE
+ retf
+OpenApp endp
+CloseApp proc far
+ ; Release locked application state before the native process exits.
+ @SAVE
+ @ND
+ cmp word ptr [StateSeg],0
+ je close_no_state
+ push ds
+ pop es
+ @STATE
+ @CD
+ @C(app_dispose)
+ add sp,4
+ @ND
+ mov bx,[StateHandle]
+ or bx,bx
+ jz close_no_state
+ @K(2)
+ mov word ptr [StateSeg],0
+ mov word ptr [StateHandle],0
+close_no_state:
+ @RESTORE
+ xor cx,cx
+ retf
+CloseApp endp
+Attach proc far
+ mov di,0040h
+ @K(489)
+ retf
+Attach endp
+ViewClosed proc far
+ cmp cx,[Window]
+ jne view_closed_super
+ mov word ptr [Window],0
+view_closed_super:
+ mov di,0040h
+ @K(489)
+ retf
+ViewClosed endp
+Exposed proc far
+ ; Match native Bouncer: retain the client-view window until its matching
+ ; ViewClosed callback, rather than replacing it on every expose event.
+ cmp word ptr [Window],0
+ jne exposed_have_window
+ mov [Window],cx
+exposed_have_window:
+ @SAVE
+ mov di,[Window]
+ @K(211)
+ mov [GState],di
+ @K(446)
+ call PaintBody
+ mov di,[GState]
+ @K(447)
+ @K(212)
+ mov word ptr [GState],0
+ @RESTORE
+ retf
+Exposed endp
+Repaint proc near
+ @SAVE
+ @ND
+ mov di,[Window]
+ or di,di
+ jz repaint_done
+ @K(211)
+ mov [GState],di
+ call PaintBody
+ mov di,[GState]
+ @K(212)
+ mov word ptr [GState],0
+repaint_done:
+ @RESTORE
+ ret
+Repaint endp
+PaintBody proc near
+ cmp word ptr [StateSeg],0
+ je paint_empty
+ mov di,[GState]
+ mov cx,01000h
+ mov dx,10
+ xor ah,ah
+ @K(0x16e)
+ ; Bounds are in document coordinates; resize the C controller to the view.
+ mov di,[GState]
+ @K(440)
+ sub cx,ax
+ inc cx
+ sub dx,bx
+ inc dx
+ push ds
+ pop es
+ push dx
+ push cx
+ @STATE
+ @CD
+ @C(app_resize)
+ add sp,8
+ @ND
+ push ds
+ pop es
+ push ds
+ mov ax,Painter
+ push ax
+ @STATE
+ @CD
+ @C(app_paint)
+ add sp,8
+ @ND
+paint_empty:
+ ret
+PaintBody endp
+MouseButton proc far
+ mov ax,2
+ test bp,080h
+ jz raw_button_dispatch
+ xor ax,ax
+ test bp,040h
+ jz raw_button_dispatch
+ mov ax,3
+raw_button_dispatch:
+ call PointerEvent
+ mov ax,08000h
+ retf
+MouseButton endp
+StartSelect proc far
+ mov ax,0
+ test bp,040h
+ jz select_dispatch
+ mov ax,3
+select_dispatch:
+ call PointerEvent
+ mov ax,08000h
+ retf
+StartSelect endp
+EndSelect proc far
+ mov ax,2
+ call PointerEvent
+ mov ax,08000h
+ retf
+EndSelect endp
+Pointer proc far
+ mov ax,1
+ call PointerEvent
+ mov ax,08000h
+ retf
+Pointer endp
+PointerEvent proc near
+ cmp word ptr [DocHandle],0
+ je pointer_no_document
+ @SAVE
+ push ax
+ @ND
+ push ds
+ pop es
+ mov word ptr [NeedsPaint],0
+ pop ax
+ push 0
+ push ax
+ push dx
+ push cx
+ @STATE
+ @CD
+ @C(app_pointer)
+ add sp,12
+ @ND
+ cmp word ptr [NeedsPaint],0
+ je pointer_not_changed
+ call Repaint
+pointer_not_changed:
+ @RESTORE
+pointer_no_document:
+ ret
+PointerEvent endp
+KeyChar proc far
+ cmp word ptr [DocHandle],0
+ je key_ignore
+ ; Native KbdFlags has release bit0; character is CX, modifiers in DH.
+ test dl,1
+ jnz key_ignore
+ @SAVE
+ @ND
+ push cx
+ push dx
+ call IsEditable
+ pop dx
+ pop cx
+ or ax,ax
+ jz key_restore
+ push ds
+ pop es
+ mov bx,cx
+ xor ax,ax
+ cmp bx,0ff93h
+ jne key_right
+ mov ax,1
+key_right:
+ cmp bx,0ff92h
+ jne key_up
+ mov ax,2
+key_up:
+ cmp bx,0ff90h
+ jne key_down
+ mov ax,3
+key_down:
+ cmp bx,0ff91h
+ jne key_enter
+ mov ax,4
+key_enter:
+ cmp bl,13
+ jne key_tab
+ mov ax,5
+key_tab:
+ cmp bl,9
+ jne key_escape
+ mov ax,6
+key_escape:
+ cmp bl,27
+ jne key_backspace
+ mov ax,7
+key_backspace:
+ cmp bl,8
+ jne key_delete
+ mov ax,8
+key_delete:
+ cmp bx,0ff9ah
+ jne key_edit
+ mov ax,9
+key_edit:
+ cmp bx,0ff81h
+ jne key_pageup
+ mov ax,10
+key_pageup:
+ cmp bx,0ff96h
+ jne key_pagedown
+ mov ax,11
+key_pagedown:
+ cmp bx,0ff97h
+ jne key_home
+ mov ax,12
+key_home:
+ cmp bx,0ff94h
+ jne key_end
+ mov ax,13
+key_end:
+ cmp bx,0ff95h
+ jne key_classified
+ mov ax,14
+key_classified:
+ or ax,ax
+ jz key_character
+ ; Native ShiftState packs left/right Shift in DH bits3/2.
+ xor cx,cx
+ test dh,0ch
+ jz key_not_extended
+ inc cx
+key_not_extended:
+ mov si,ax
+ push cx
+ push ax
+ @STATE
+ @CD
+ @C(app_key)
+ add sp,8
+ cmp si,8
+ jne key_finished
+ @ND
+ call ChangedCB
+ jmp key_finished
+key_character:
+ cmp bh,0
+ jne key_finished
+ xor bh,bh
+ cmp bx,32
+ jb key_finished
+ push bx
+ @STATE
+ @CD
+ @C(app_character)
+ add sp,6
+ ; Native Save must be enabled while input is still pending.
+ @ND
+ call ChangedCB
+key_finished:
+ @ND
+ call Repaint
+key_restore:
+ @RESTORE
+key_ignore:
+ mov ax,08000h
+ retf
+KeyChar endp
+BarChart proc far
+ mov ax,10
+ jmp CommandEvent
+BarChart endp
+LineChart proc far
+ mov ax,11
+ jmp CommandEvent
+LineChart endp
+CommandEvent proc near
+ cmp word ptr [DocHandle],0
+ je chart_no_document
+ @SAVE
+ push ax
+ @ND
+ push ds
+ pop es
+ pop ax
+ push ax
+ @STATE
+ @CD
+ @C(app_command)
+ add sp,6
+ @ND
+ call Repaint
+ @RESTORE
+chart_no_document:
+ retf
+CommandEvent endp
+; Read-only imported graphics retain their document and Copy action, while
+; all editing commands are checked again by the platform-neutral controller.
+IsEditable proc near
+ push ds
+ pop es
+ @STATE
+ @CD
+ @C(app_input_enabled)
+ add sp,4
+ push ax
+ @ND
+ pop ax
+ ret
+IsEditable endp
+FontEvent proc near
+ cmp word ptr [DocHandle],0
+ je font_no_document
+ @SAVE
+ push ax
+ push bx
+ @ND
+ push ds
+ pop es
+ pop bx
+ pop ax
+ push bx
+ push ax
+ @STATE
+ @CD
+ @C(app_set_font)
+ add sp,8
+ @ND
+ call Repaint
+ @RESTORE
+font_no_document:
+ retf
+FontEvent endp
+ColumnWidthEvent proc near
+ cmp word ptr [DocHandle],0
+ je column_no_document
+ @SAVE
+ push ax
+ @ND
+ push ds
+ pop es
+ pop ax
+ push ax
+ @STATE
+ @CD
+ @C(app_set_column_width)
+ add sp,6
+ @ND
+ call Repaint
+ @RESTORE
+column_no_document:
+ retf
+ColumnWidthEvent endp
+BordersEvent proc near
+ cmp word ptr [DocHandle],0
+ je borders_no_document
+ @SAVE
+ push ax
+ @ND
+ push ds
+ pop es
+ pop ax
+ push ax
+ @STATE
+ @CD
+ @C(app_set_borders)
+ add sp,6
+ @ND
+ call Repaint
+ @RESTORE
+borders_no_document:
+ retf
+BordersEvent endp
+PageEvent proc near
+ cmp word ptr [DocHandle],0
+ je page_no_document
+ @SAVE
+ push ax
+ push bx
+ @ND
+ push ds
+ pop es
+ pop bx
+ pop ax
+ push 36
+ push 36
+ push 36
+ push 36
+ push bx
+ push ax
+ @STATE
+ @CD
+ @C(app_set_page)
+ add sp,16
+ @ND
+ call Repaint
+ @RESTORE
+page_no_document:
+ retf
+PageEvent endp
+RangeApply proc far
+ cmp word ptr [DocHandle],0
+ je range_no_document
+ @SAVE
+ @ND
+ mov byte ptr [0400h],0
+ mov cx,ds
+ mov dx,0400h
+ mov bx,3
+ @K(150)
+ mov si,0212h
+ mov ax,02204h
+ mov di,08080h
+ @K(169)
+ @ND
+ cmp cx,31
+ jbe range_length_ok
+ mov cx,31
+range_length_ok:
+ mov si,cx
+ mov byte ptr [si+0400h],0
+ push ds
+ pop es
+ push ds
+ mov ax,0400h
+ push ax
+ @STATE
+ @CD
+ @C(app_set_range)
+ add sp,8
+ or ax,ax
+ jnz range_apply_done
+ @ND
+ mov bx,3
+ @K(150)
+ mov si,0210h
+ mov ax,0419bh
+ mov di,08080h
+ @K(169)
+range_apply_done:
+ @ND
+ call Repaint
+ @RESTORE
+range_no_document:
+ retf
+RangeApply endp
+CopyGraphic proc far
+ cmp word ptr [DocHandle],0
+ je copy_no_document
+ @SAVE
+ @ND
+ @P(1)
+ push ds
+ pop es
+ push 3
+ @STATE
+ @CD
+ @C(app_command)
+ add sp,6
+ @P(2)
+ or ax,ax
+ jnz copy_done
+ @ND
+ call ClipboardGraphic
+copy_done:
+ @ND
+ call Repaint
+ @RESTORE
+copy_no_document:
+ retf
+CopyGraphic endp
+CutEvent proc near
+ cmp word ptr [DocHandle],0
+ je cut_no_document
+ @SAVE
+ @ND
+ call IsEditable
+ or ax,ax
+ jz cut_done
+ ; Commit the pending editor before recording either clipboard format.
+ push ds
+ pop es
+ push 3
+ @STATE
+ @CD
+ @C(app_command)
+ add sp,6
+ or ax,ax
+ jnz cut_done
+ @ND
+ call ClipboardGraphic
+ push ds
+ pop es
+ push 4
+ @STATE
+ @CD
+ @C(app_command)
+ add sp,6
+cut_done:
+ @ND
+ call Repaint
+ @RESTORE
+cut_no_document:
+ retf
+CutEvent endp
+; Exact original 1.x Viewer graphics transfer protocol. These are VM blocks
+; owned by the system clipboard after UI127, not ordinary MemAlloc handles.
+ClipboardGraphic proc near
+ push ds
+ pop es
+ @STATE
+ @CD
+ @C(app_copy_width)
+ add sp,4
+ push ax
+ @ND
+ pop ax
+ mov [ClipWidth],ax
+ push ds
+ pop es
+ @STATE
+ @CD
+ @C(app_copy_height)
+ add sp,4
+ push ax
+ @ND
+ pop ax
+ mov [ClipHeight],ax
+ @K(149)
+ mov [ClipOwner],bx
+ @P(3)
+ @U(135)
+ mov [ClipFile],bx
+ @P(4)
+ mov ax,0ffffh
+ mov cx,1
+ @K(392)
+ mov [ClipBlock],ax
+ mov si,ax
+ xor ax,ax
+ mov cx,2
+ @P(5)
+ @K(281)
+ ; Recording starts with the source default, but replay inherits the target
+ ; GState. Record top-reference explicitly: clear baseline/bottom/accent.
+ mov ax,00e00h
+ @K(363)
+ ; Native QEPS establishes SDM100=19h and copy mix=1. Record the
+ ; portable painter's solid masks and unit stroke before target replay.
+ mov ax,019h
+ @K(347)
+ @K(356)
+ @K(360)
+ mov ax,1
+ @K(349)
+ mov al,1
+ @K(343)
+ mov ax,[GState]
+ mov [ClipOldState],ax
+ mov [GState],di
+ push ds
+ pop es
+ push ds
+ mov ax,Painter
+ push ax
+ @STATE
+ @CD
+ @P(6)
+ @C(app_paint_selection)
+ add sp,8
+ @P(7)
+ @ND
+ mov di,[GState]
+ @K(301)
+ @P(8)
+ mov dl,1
+ @K(279)
+ @P(9)
+ mov ax,[ClipOldState]
+ mov [GState],ax
+ mov bx,[ClipFile]
+ mov ax,0ffffh
+ mov cx,079h
+ @K(392)
+ @P(10)
+ mov [ClipHeader],ax
+ @K(390)
+ @P(11)
+ mov [ClipLock],bp
+ mov es,ax
+ xor di,di
+ xor ax,ax
+ mov cx,079h
+ cld
+ rep stosb
+ mov ax,[ClipOwner]
+ mov es:[2],ax
+ ; Native transfer item name begins at6 and has33 bytes of capacity.
+ mov word ptr es:[6],06547h
+ mov word ptr es:[8],0546fh
+ mov word ptr es:[10],06261h
+ mov word ptr es:[12],06c65h
+ mov word ptr es:[14],0656ch
+ mov word ptr es:[16],0472dh
+ mov word ptr es:[18],06172h
+ mov word ptr es:[20],06966h
+ mov word ptr es:[22],0006bh
+ mov word ptr es:[027h],1
+ mov word ptr es:[029h],1
+ mov ax,[ClipWidth]
+ mov es:[03dh],ax
+ mov ax,[ClipHeight]
+ mov es:[03fh],ax
+ mov ax,[ClipBlock]
+ mov es:[041h],ax
+ @P(12)
+ mov bp,[ClipLock]
+ @K(391)
+ @P(13)
+ mov ax,[ClipHeader]
+ mov bx,[ClipFile]
+ xor bp,bp
+ @P(14)
+ @U(127)
+ @P(15)
+ @ND
+ ret
+ClipboardGraphic endp
+FileOpen proc far
+ mov ax,04201h
+ jmp FileCommand
+FileOpen endp
+FileSave proc far
+ mov ax,04202h
+ jmp FileCommand
+FileSave endp
+FileSaveAs proc far
+ mov word ptr [FileFormat],0
+ mov ax,04203h
+ jmp FileCommand
+FileSaveAs endp
+FileExport proc far
+ ; The native Save As dialog accepts a .WQ1 filename for Quattro export.
+ ; FilenameFormat reads the actual installed document name before writing.
+ mov ax,04203h
+ jmp FileCommand
+FileExport endp
+FileClose proc far
+ mov ax,04204h
+ jmp FileCommand
+FileClose endp
+FileCommand proc near
+ @SAVE
+ push ax
+ mov bx,3
+ @K(150)
+ pop ax
+ mov si,02ah
+ mov di,080h
+ @K(169)
+ @RESTORE
+ retf
+FileCommand endp
+DocNew proc far
+ @SAVE
+ @ND
+ mov [DocHandle],cx
+ mov [DocChunk],dx
+ push ds
+ pop es
+ @STATE
+ @CD
+ @C(app_new)
+ add sp,4
+ @ND
+ mov word ptr [Dirty],0
+ call Repaint
+ mov ax,041bch
+ call ViewEnabled
+ @RESTORE
+ clc
+ retf
+DocNew endp
+DocRead proc far
+ @SAVE
+ @ND
+ mov [DocHandle],cx
+ mov [DocChunk],dx
+ @R(1)
+ push ds
+ pop es
+ ; Native controllers supply an open file handle in BP; absolute start seek.
+ mov bx,bp
+ xor al,al
+ xor cx,cx
+ xor dx,dx
+ @K(0x3c)
+ ; FilePos may change ES; select the native DGroup before constructing the far state argument.
+ @ND
+ push ds
+ pop es
+ @R(2)
+ @READBEGIN
+ push 0
+ push bp
+ push cs
+ mov ax,offset ReadCB
+ push ax
+ @STATE
+ @CD
+ @C(app_load_stream)
+ add sp,12
+ push ax
+ @ND
+ @READRESULT
+ @READEND
+ @R(3)
+ ; Native failed-Read cleanup sends process message0, rather than the
+ ; ordinary012C Close callback. Gate input before repainting that failure.
+ pop ax
+ push ax
+ or ax,ax
+ jz doc_read_bound
+ mov word ptr [DocHandle],0
+ mov word ptr [DocChunk],0
+ mov word ptr [Dirty],0
+doc_read_bound:
+ call Repaint
+ @R(4)
+ pop ax
+ or ax,ax
+ jnz doc_read_error
+ mov word ptr [Dirty],0
+ mov ax,041bch
+ @R(5)
+ call ViewEnabled
+ @R(6)
+ @RESTORE
+ clc
+ retf
+doc_read_error:
+ @R(12)
+ @RESTORE
+ stc
+ retf
+DocRead endp
+DocSave proc far
+ push bp
+ call DocWrite
+ pop bx
+ jc doc_save_error
+ xor ax,ax
+ @K(0x54)
+doc_save_error:
+ retf
+DocSave endp
+DocWrite proc far
+ @SAVE
+ @ND
+ ; Only native New/Read bind the model optr. Save callback arguments
+ ; must not replace that binding before querying its filename.
+ call FilenameFormat
+ push ds
+ pop es
+ push word ptr [FileFormat]
+ @STATE
+ @CD
+ @C(app_prepare_save)
+ add sp,6
+ or ax,ax
+ jnz doc_write_error
+ @ND
+ mov bx,bp
+ xor al,al
+ xor cx,cx
+ xor dx,dx
+ @K(0x4d)
+ jc doc_write_error
+ ; Native File/Save As uses GSS; explicit Export WQ1 selects format1.
+ push ds
+ pop es
+ push word ptr [FileFormat]
+ push 0
+ push bp
+ push cs
+ mov ax,offset WriteCB
+ push ax
+ @STATE
+ @CD
+ @C(app_save_stream)
+ add sp,14
+ push ax
+ @ND
+ mov word ptr [FileFormat],0
+ pop ax
+ or ax,ax
+ jnz doc_write_error
+ @RESTORE
+ mov ax,0ffffh
+ clc
+ retf
+doc_write_error:
+ @ND
+ call Repaint
+ @RESTORE
+ mov ax,0ffffh
+ stc
+ retf
+DocWrite endp
+FilenameFormat proc near
+ @SAVE
+ @ND
+ mov word ptr [FileFormat],0
+ mov byte ptr [Filename],0
+ mov bx,[DocHandle]
+ mov si,[DocChunk]
+ or bx,bx
+ jz filename_done
+ mov ax,0420eh
+ mov cx,ds
+ mov dx,Filename
+ mov di,08080h
+ @K(169)
+ @ND
+ mov si,Filename
+ xor di,di
+ mov cx,36
+ cld
+filename_scan:
+ lodsb
+ or al,al
+ jz filename_extension
+ cmp al,'.'
+ jne filename_next
+ mov di,si
+filename_next:
+ loop filename_scan
+filename_extension:
+ or di,di
+ jz filename_done
+ mov ax,[di]
+ or ax,02020h
+ cmp ax,07177h
+ jne filename_done
+ cmp byte ptr [di+2],'1'
+ jne filename_done
+ cmp byte ptr [di+3],0
+ jne filename_done
+ mov word ptr [FileFormat],1
+filename_done:
+ @RESTORE
+ ret
+FilenameFormat endp
+DocNames proc far
+ @SAVE
+ @ND
+ call IsEditable
+ or ax,ax
+ jz doc_names_readonly
+ @RESTORE
+ mov ax,0ffffh
+ clc
+ retf
+doc_names_readonly:
+ @RESTORE
+ mov ax,0ffffh
+ stc
+ retf
+DocNames endp
+DocNoop proc far
+ clc
+ retf
+DocNoop endp
+DocClosed proc far
+ ; Match native Notepad: detach flushes a dirty document; ordinary Close has
+ ; already completed its save/discard decision before this callback.
+ cmp ax,012ch
+ je doc_close_clear
+ push cx
+ push dx
+ mov bx,cx
+ mov si,dx
+ mov ax,0420dh
+ mov di,08000h
+ @K(169)
+ pop dx
+ pop cx
+ test ah,020h
+ jz doc_close_clear
+ call DocWrite
+ jc doc_close_error
+doc_close_clear:
+ @SAVE
+ @ND
+ push ds
+ pop es
+ @STATE
+ @CD
+ @C(app_new)
+ add sp,4
+ @ND
+ mov word ptr [DocHandle],0
+ mov word ptr [DocChunk],0
+ mov word ptr [Dirty],0
+ call Repaint
+ mov ax,041bdh
+ call ViewEnabled
+ @RESTORE
+ clc
+doc_close_error:
+ retf
+DocClosed endp
+ViewEnabled proc near
+ push ax
+ mov bx,3
+ @K(150)
+ mov si,038h
+ mov dl,1
+ mov di,08080h
+ @K(169)
+ pop ax
+ mov bx,3
+ @K(150)
+ mov si,090h
+ mov dl,1
+ ; The native FileBox can still own the UI flow while DocRead/DocNew runs.
+ ; Queue toolbar subtree updates instead of calling back into that flow.
+ mov di,080h
+ @K(169)
+ ret
+ViewEnabled endp
+InvalidateCB proc far
+ push ax
+ push ds
+ @ND
+ mov word ptr [NeedsPaint],1
+ pop ds
+ pop ax
+ call CAbiDirection
+ retf
+InvalidateCB endp
+ChangedCB proc far
+ @SAVE
+ @ND
+ mov word ptr [Dirty],1
+ ; Synchronize dirty state before a pending native Save completes. This
+ ; controller message only marks its current document and refreshes its UI.
+ mov bx,13
+ @K(150)
+ mov si,022h
+ mov ax,04208h
+ xor cx,cx
+ xor dx,dx
+ mov di,08080h
+ @K(169)
+ @RESTORE
+ retf
+ChangedCB endp
+AllocateCB proc far
+ push bp
+ mov bp,sp
+ push ds
+ push si
+ push di
+ mov ax,[bp+10]
+ ; Host allocations are optional (Undo, import, cell clipboard). Return a
+ ; null far pointer on low memory instead of the native NO_ERR wait path.
+ mov cx,04050h
+ @A(7)
+ @K(0)
+ jc allocate_failed
+ push ax
+ @ND
+ mov si,Records
+ mov cx,16
+allocate_slot:
+ cmp word ptr [si],0
+ je allocate_found
+ add si,4
+ loop allocate_slot
+ ; No record slot: release the block instead of leaking a locked resource.
+ @K(2)
+ pop ax
+ jmp allocate_failed
+allocate_found:
+ pop ax
+ mov [si],ax
+ mov [si+2],bx
+ mov dx,ax
+ xor ax,ax
+ @A(8)
+ jmp allocate_done
+allocate_failed:
+ @A(13)
+ xor ax,ax
+ xor dx,dx
+allocate_done:
+ pop di
+ pop si
+ pop ds
+ pop bp
+ call CAbiDirection
+ retf
+AllocateCB endp
+ReleaseCB proc far
+ push bp
+ mov bp,sp
+ @SAVE
+ @ND
+ mov dx,[bp+12]
+ mov si,Records
+ mov cx,16
+release_slot:
+ cmp [si],dx
+ je release_found
+ add si,4
+ loop release_slot
+ jmp release_done
+release_found:
+ mov bx,[si+2]
+ mov word ptr [si],0
+ @K(2)
+release_done:
+ @RESTORE
+ pop bp
+ retf
+ReleaseCB endp
+FillCB proc far
+ push bp
+ mov bp,sp
+ @SAVE
+ @ND
+ mov di,[GState]
+ mov ax,[bp+18]
+ @K(355)
+ mov ax,[bp+10]
+ mov bx,[bp+12]
+ mov cx,[bp+14]
+ mov dx,[bp+16]
+ @K(336)
+ @RESTORE
+ pop bp
+ retf
+FillCB endp
+LineCB proc far
+ push bp
+ mov bp,sp
+ @SAVE
+ @ND
+ mov di,[GState]
+ mov ax,[bp+18]
+ @K(0x15a)
+ mov ax,[bp+10]
+ mov bx,[bp+12]
+ mov cx,[bp+14]
+ mov dx,[bp+16]
+ @K(0x13a)
+ @RESTORE
+ pop bp
+ retf
+LineCB endp
+TextCB proc far
+ push bp
+ mov bp,sp
+ @SAVE
+ @ND
+ mov di,[GState]
+ mov ax,[bp+18]
+ @K(0x167)
+ mov ax,[bp+16]
+ mov ds,ax
+ mov si,[bp+14]
+ mov bx,si
+ xor cx,cx
+text_count:
+ cmp byte ptr [bx],0
+ je text_draw
+ inc bx
+ inc cx
+ cmp cx,255
+ jb text_count
+text_draw:
+ mov ax,[bp+10]
+ mov bx,[bp+12]
+ @K(0x14a)
+ @RESTORE
+ pop bp
+ retf
+TextCB endp
+FontCB proc far
+ push bp
+ mov bp,sp
+ @SAVE
+ @ND
+ mov di,[GState]
+ mov cx,[bp+10]
+ ; Portable font zero requests the chart's default family. Native 1.x
+ ; missing-font fallback also replaces point size; choose installed
+ ; Berkeley explicitly so the requested point size survives.
+ or cx,cx
+ jnz font_have_family
+ mov cx,0202h
+font_have_family:
+ mov dx,[bp+12]
+ xor ah,ah
+ @K(0x16e)
+ ; Portable style bits are bold1/italic2/underline4. Supplied nativeQEPS
+ ; establishes native bold20h/italic10h/underline1 and ALset/AHreset.
+ xor ax,ax
+ mov bx,[bp+14]
+ test bl,1
+ jz font_not_bold
+ or al,020h
+font_not_bold:
+ test bl,2
+ jz font_not_italic
+ or al,010h
+font_not_italic:
+ test bl,4
+ jz font_not_underlined
+ or al,1
+font_not_underlined:
+ mov ah,al
+ not ah
+ @K(0x16a)
+ @RESTORE
+ pop bp
+ retf
+FontCB endp
+ReadCB proc far
+ push bp
+ mov bp,sp
+ push ds
+ push si
+ push di
+ mov bx,[bp+6]
+ mov ax,[bp+12]
+ mov ds,ax
+ mov dx,[bp+10]
+ mov cx,[bp+14]
+ xor al,al
+ @A(9)
+ @K(0x3a)
+ @A(10)
+ jc stream_error
+ cmp cx,[bp+14]
+ jne stream_error
+ xor ax,ax
+ jmp stream_read_done
+stream_error:
+ @A(14)
+ mov ax,1
+stream_read_done:
+ pop di
+ pop si
+ pop ds
+ pop bp
+ call CAbiDirection
+ retf
+ReadCB endp
+WriteCB proc far
+ push bp
+ mov bp,sp
+ push ds
+ push si
+ push di
+ mov bx,[bp+6]
+ mov ax,[bp+12]
+ mov ds,ax
+ mov dx,[bp+10]
+ mov cx,[bp+14]
+ xor al,al
+ @K(0x3b)
+ jc stream_write_error
+ cmp cx,[bp+14]
+ jne stream_write_error
+ xor ax,ax
+ jmp stream_write_done
+stream_write_error:
+ mov ax,1
+stream_write_done:
+ pop di
+ pop si
+ pop ds
+ pop bp
+ call CAbiDirection
+ retf
+WriteCB endp

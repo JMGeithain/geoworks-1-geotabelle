@@ -1,0 +1,21 @@
+Native0124/012B process read error-return audit
+
+Original Motif resource26 at10F6 sets BX0124 and calls E4F. E4F binds native
+document data, restores the method into AX atE94 and pushes that method atE95
+before calling process dispatcherEDB. It pops the saved method atE9A, so the
+process callback AX result is not retained. E9B tests the returned carry flag.
+Both paths reachEC7, which returns AX=BP (the native file handle). The outer
+caller10FC tests only carry. On failure1101 sets AX0 and calls14A5 to close
+the failed model, then uses ordinary cleanup1062.
+
+The process012B caller at1509 also tests only carry (150C), with no AX error
+lookup. Original Notepad displays its own read/format error dialogs and its
+shared exit returns AX4407 after preserving carry around that UI call. That
+is additional evidence that callback AX is not a framework file error code.
+
+Consequently GeoSheet DocRead restoring its entry AX0124 and returningSTC
+does not itself create a native out-of-range error lookup. The framework
+may remove a failed model; the process is responsible for explaining a content
+load failure. This audit makes no claim about the cause of a stalled runtime
+Open. The private read phase probe distinguishes C parsing, repaint and native
+view enabling without changing their production behavior.

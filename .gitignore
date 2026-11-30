@@ -1,0 +1,16 @@
+pm-backport/target-original/GWSVGA/
+pm-backport/toolchain-research/
+spreadsheet/toolchain/source/
+spreadsheet/toolchain/sysroot/
+spreadsheet/toolchain/watcom286/
+spreadsheet/toolchain/build-gcc32/
+spreadsheet/toolchain/bin/
+spreadsheet/toolchain/app-objects/
+spreadsheet/toolchain/host-tests/
+spreadsheet/native/bridge.asm
+spreadsheet/native/bridge.exe
+spreadsheet/native/bridge.obj
+spreadsheet/native/bridge.sym
+__pycache__/
+spreadsheet/native/GEOTAB.GEO
+spreadsheet/native/GEOTAB.json

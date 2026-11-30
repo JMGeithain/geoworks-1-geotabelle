@@ -1,0 +1,51 @@
+{
+  "verification_date": "2026-10-20",
+  "origin": "Actual native GeoSheet export of DEMO.GSS, created through the running GEOS application Export UI, not a host-generated fixture",
+  "file": "native-export742.WQ1",
+  "bytes": 742,
+  "sha256": "3c5146dfdcc166d86f14407578d00859a7664b3391464aec12d9e01a0ecd4d83",
+  "production_codec": {
+    "status": "passed",
+    "active_cells": 25,
+    "formulas": 10,
+    "external_formulas": 0,
+    "formats_simplified": 0,
+    "reader": "tests/validate_file.c with frozen production wq1.c and wq1_formula.c",
+    "totals": {
+      "B5_sales": 4700,
+      "C5_costs": 2900,
+      "D5_profit": 1800,
+      "E5_margin": 0.3829787234042553
+    }
+  },
+  "independent_reader": {
+    "status": "passed",
+    "reader": "LibreOffice WQ1 import then XLSX export",
+    "cells": 25,
+    "editable_formulas": 10,
+    "checks": "All 10 expected formula expressions and values, all nine literal labels, and exact sales/cost/profit totals; margin tolerance 1e-8.",
+    "totals": {
+      "B5": {
+        "formula": "SUM(B2:B4)",
+        "value": "4700"
+      },
+      "C5": {
+        "formula": "SUM(C2:C4)",
+        "value": "2900"
+      },
+      "D5": {
+        "formula": "SUM(D2:D4)",
+        "value": "1800"
+      },
+      "E5": {
+        "formula": "IF(B5=0,0,D5/B5)",
+        "value": "0.38297872"
+      }
+    }
+  },
+  "native_viewer": {
+    "status": "passed, independently exercised by runtime test",
+    "screenshot": "runtime/wq1-native-export09/action-03-opened-viewport.png"
+  },
+  "limits": "This validates document cells and formulas. It does not establish preservation of native graph settings or unsupported WQ1 styles/charts."
+}

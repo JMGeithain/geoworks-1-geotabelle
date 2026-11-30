@@ -1,0 +1,174 @@
+GeoSheet native PC/GEOS 1.x build
+
+The delivered GEOSHEET.GEO is a real 1.x geode. It is not a DOS executable,
+a browser interface, or a 2.x application with a changed version header.
+Its native imports target kernel 622.3 and UI 693.0 from the supplied runtime.
+
+BUILD ORDER
+
+The scripts require Python 3. Regenerating icons also requires Pillow
+(PIL.Image) for preview output; the supplied prebuilt icon resources can be
+reused when rebuilding only the C core and native bridge.
+
+Run the following from the project workspace root, preserving the paths used
+by the scripts:
+
+  python spreadsheet/toolchain/build_core.py
+  python spreadsheet/native/objects/build_icon_proposal.py
+  python spreadsheet/native/objects/build_document_scaffold.py \
+    pm-backport/target-original/GWSVGA \
+    spreadsheet/native/objects/document-process-scaffold \
+    --controller-resource 13 --toolbar
+  python spreadsheet/native/objects/validate_object_scaffold.py \
+    spreadsheet/native/objects/document-process-scaffold \
+    --report spreadsheet/native/objects/document-process-scaffold/static-validation.json
+  python spreadsheet/native/build_bridge.py
+
+build_core.py compiles and links the C89 engine/controller/codecs/chart modules
+with the curated Open Watcom C16 compiler and software floating-point helpers.
+It converts the linked MZ into native fixed code/data resources. The MZ is an
+intermediate linker container and must never be launched as a DOS program.
+
+The native object builder reads BOUNCE.GEO, NOTEPAD.GEO and VIEWER.GEO from
+the supplied WORLD tree. It retains native class layouts and builds the
+primary/view, File/Transfer/Edit/Format/Font/Graph menus, toolbar, Page submenu,
+and editable range dialog. The toolbar document group remains R3:0090.
+The range dialog is R3:01D0 and its native UI86 text input is R3:01D2.
+No modern SDK object declarations are substituted for the 1.x ABI.
+
+The spreadsheet desktop icons and Edit/chart toolbar glyphs use original
+GeoCalc/Spreadsheet pixel and mask data pinned under upstream/geocalc/originals.
+native_bitmap_art.py re-encodes these into native 1.x bitmap/GString monikers;
+no 2.x object or graphics-string headers are copied. The large CGA icon is
+derived from original large mono artwork. Provenance, license and file hashes
+are in upstream/geocalc/NOTICE.txt and its source manifest; per-icon sources
+are recorded in objects/icon-proposal/icon-proposal.json. Native wrapper
+resource structure and desktop moniker selectors are retained from BOUNCE.
+
+build_bridge.py reads the current C symbol/relocation manifest, assembles the
+native process/callback bridge with ESP and Glue, and packs GEOSHEET.GEO. It
+uses assembler labels for every native call/segment relocation. The linked
+MZ carries an auxiliary table of exact operand offsets; the builder validates
+and removes that table before packing R2. It does not search arbitrary code
+bytes for marker words. A previous scan mistook the ordinary byte sequence
+E8 9A F5 B8 FF FF (near call followed by MOV AX,-1) for a far call, producing
+an invalid kernel relocation. The assembler table eliminates that ambiguity;
+the malformed intermediate 3a64 build was rejected before visual acceptance.
+GEOSHEET.json identifies the application actually produced by the final build.
+The private diagnostic folders preserve historical probes, not release files.
+The build
+currently uses the curated qemu-i386-static, Linux i386 sysroot, ESP and Glue
+at their original project paths. Rebuilding therefore requires the toolchain
+assets described by spreadsheet/toolchain/TOOLCHAIN-STATUS.json; this source
+bundle is not a replacement modern SDK installer. The native geode parser
+pm-backport/native-binary/inspect_geodes.py is also a build dependency.
+
+OUTPUT AND RESOURCE MAP
+
+  native/GEOSHEET.GEO        native application
+  native/GEOSHEET.json       exact output/template hash and native method map
+  R1                        process class, globals and 32 KiB thread stack
+  R2                        fixed native process/graphics/input/file callback bridge
+  R3/R4                     native interface and application object resources
+  R5-R10                    spreadsheet icons in native moniker resources
+  R11                       fixed C code, converted far-pointer relocations
+  R12                       writable fixed C data
+  R13                       process-owned native document controller
+  R14 and higher            additional fixed C code frames, when required
+
+The current build has 52,256 bytes of C code in R11, 30,128 bytes in R14 and
+3,632 bytes of writable C data in R12. The converter records each exported
+function's owning resource; the native bridge does not assume all C code fits
+in R11. Exact sizes and source hashes are in native/GEOSHEET.json and
+toolchain/app-resources/c-resources.json.
+
+R2 must use resource flags 0A80h (fixed, code, read-only). OpenApp stores real
+CS:offset pointers to its Host/Painter callbacks in C-owned records. Those
+pointers must remain valid while another application is active and while GEOS
+compacts memory. The original Bouncer R2 flags 0A72h permit movement/discard
+and cannot be inherited by this callback bridge. A native method dispatcher
+can resolve a movable method resource; a C far function pointer cannot do so.
+The packer's code_flags override applies this requirement to the integrated
+bridge without changing independent template probes.
+
+The 52,932-byte application state lives in a separate locked heap block. Load
+workspaces are allocated separately and released after parsing. Native and C
+data segments differ. All public C entry points and callbacks use far cdecl;
+the bridge preserves native state while selecting the C data segment. Native
+file callbacks translate carry/short transfers into the codec's zero-success
+convention. Full serialization is validated before an existing file is
+truncated.
+
+The process stack is 32 KiB. Instruction-emulator measurements reached about
+12.5 KiB before native UI, file-driver and font-manager overhead; those mocked
+measurements do not establish the complete runtime stack requirement. Native
+assembly clears the direction flag before C calls and when callbacks return
+to C, preserving carry and return values. Optional host allocations use native
+locked, fallible flags 4050h and return a null far pointer on allocation failure.
+Only the initial application-state allocation uses the required 6050h path.
+The cell clipboard stores the selected cells rather than an entire worksheet.
+Native font and read-only callback audits, with recovered instructions, are in
+native/readonly-dialog-audit/FONT-ZERO.txt and RESULT.txt. Native 1.x falls back
+from an absent font to its system family and system point size. The bridge maps
+the portable chart default family zero to installed Berkeley 0202h explicitly,
+so requested chart point sizes survive. Other selected font IDs pass through.
+Run python spreadsheet/native/audit_native_boundaries.py to recheck the bounded
+instruction patterns against the supplied originals and regenerate its JSON
+evidence. It rejects a different native implementation instead of assuming the
+same recovered behavior applies.
+
+DOCUMENT AND INPUT BEHAVIOR
+
+Startup queues native New after primary/view construction. Native New/Open
+callbacks bind a real document model. Only New123 and Read124 bind the
+CX:DX document optr. Save125/Save129 arguments must not replace that saved
+binding: filename queries use the existing model, including after Save As.
+After native FilePos, the bridge reselects the native DGroup in ES before
+constructing the C state pointer; kernel register outputs must not be assumed
+to retain a prior segment value. Close clears the sheet and prevents
+keyboard/pointer/chart commands until New or Open supplies another model.
+Failed Read also clears the process's model binding before repainting. The
+native framework's failed-load cleanup sends process message 0, rather than
+the ordinary 012C Close callback, so that cleanup cannot clear it for us.
+Printable input and Backspace mark the native document dirty immediately,
+while the cell edit is still pending. This enables native Save before Enter;
+app_prepare_save commits the pending edit before serialization.
+Native left Select is C3/C4, pointer movement 7A, keyboard 7B; C9/CA are the
+unmapped Other fallback. Clicks, dragging and double-click editing were tested
+in the supplied runtime. F2 is a system shortcut in that installation; use a
+double click to edit an existing cell.
+
+File Save/Save As uses the actual selected filename: .WQ1 selects Quattro Pro
+serialization; other extensions select native GSS. Transfer Export opens the
+stock native Save As dialog. Enter a filename ending in .WQ1 for that export;
+keep a separate .GSS file to retain chart settings. No direct access to the
+specific UI's private dialog internals is used by the supported export path.
+
+Native Open accepts ordinary DOS files; the copied file selector has no token
+or filename mask excluding GSS/WQ1. Loading into the C controller is
+transactional, but the native document framework may close the previous
+model before invoking its Read callback. Do not infer full UI recovery of an
+old document from the codec's transactional tests.
+
+Normal Save follows the native controller's in-place DOS-file path. A short
+write or disk failure is reported to the controller and the workbook remains
+in memory, but the old disk file can be partial. Save As to a new filename
+preserves the original. Serialization failures caught by preflight do not
+truncate the existing file.
+
+VALIDATION
+
+The object validator independently follows packed child/sibling links, checks
+parent terminal bits and same-block optrs, checks native UI class/data chunks,
+and verifies the range dialog/toolbar contracts. The current enhanced R3 is
+7,904 bytes with 79 reachable objects and 78 child links; its exact SHA256 is
+in objects/document-process-scaffold/static-validation.json. This is structural
+validation. Runtime evidence is required for visible layout and activation.
+
+The toolchain reports separately identify instruction-emulator checks with
+mocked native kernel calls. Runtime screenshots and disk round trips identify
+actual DOSBox/GEOS execution. Refer to the top-level VALIDATION.txt for the
+final tested application hash and feature evidence. Runtime testing used the
+supplied Pro 1.2 installation; other releases and physical hardware were not
+claimed as tested. Original runtime/library binaries are not patched by this
+application build.

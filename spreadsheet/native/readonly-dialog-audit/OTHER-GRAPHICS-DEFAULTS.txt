@@ -1,0 +1,60 @@
+Native recorded-graphics defaults audit and correction
+
+Supplied native QEPS resource2 prologue:
+  01B6 MOV AL,19h
+  01B8 kernel347 (015Bh)
+  01BD kernel356 (0164h)
+  01C2 kernel360 (0168h)
+These are line, area and text mask setters. Native kernel347 entry38E8,
+356 entry3956 and360 entry3962 all share38F2/396E. The shared mask path tests
+AL19h specially at3971 and sets a solid/full mask fast-path flag. This matches
+SystemDrawMask SDM_100=25 (19h), all ones, in the public definition. Each setter
+records its own attribute command when its DI GState is recording.
+
+Supplied QEPS resource3:0C4D calls kernel349 (015Dh) with a parsed line width
+in AX. Native349 entry3A78 selects GS5E, stores AX-word through3A80 and records
+GString opcode35 plus that word. The old interface is an integer width, not
+the current PC/GEOS DX.AX 16.16 argument. A one-unit width uses AX1.
+
+Native Mix setter: QEPS R2:01F5 sets AL1 and calls kernel343/0157 at01F7.
+Kernel343 entry37C4 stores AL atGS64 and, for recording, emits opcode2F
+plusAL. Its fast-path code distinguishes COPY1 and INVERT4. This agrees with
+the published MixMode values, whose COPY operation writes source to destination.
+
+An actual replay case justified explicit defaults: the same full worksheet
+GString pasted correctly in GeoWrite, while GeoDraw rendered text/numbers but
+omitted new white/blue fills and borders, leaving an earlier graphic visible.
+Replay inherited target masks/mix because the stream omitted the painter
+assumptions. The bridge now records top text reference, all three masks19h,
+AX-word line width1, and COPY mix1 immediately after281 creates the recording
+state. It does not modify the destination placement transform or C coordinates.
+
+Expected initial native recording bytes, before painter operations:
+  43 00 0E 33 19 3C 19 40 19 35 01 00 2F 01
+These are top reference, solid line/area/text masks, unit width and COPY mix.
+Candidate including the corrected chart-label core and these defaults:
+  84bbfe624108f129281de28fc9c79b0773f58d3fa47227feb9062ee1e422eb87
+Final release identity is authoritative in GEOSHEET.json; actual final replay
+acceptance is recorded in runtime validation separately.
+
+Font/style and colors are already emitted by the per-primitive callbacks.
+Additional standalone line-style audit (not added to the84bb prologue):
+QEPS R2:01EC MOVAL0,01EE XORBL,BL,01F0 calls kernel354/0162. Native354
+entry3D06 dispatches KLIB59 with the original style inCX and index inDL.
+KLIB59 is resource8 offset0000: it stores styleAL atGS5B, then style0 takes
+000A->0028 immediate return (solid, no dash-list data). Kernel3D3E..3D46
+records opcode3A plus styleAL/indexBL. Thus the exact standalone solid command
+is K354 with AL0 and BL0, producing bytes3A0000. Native352 is the compound
+10-byte LineAttr setter, not this standalone style setter.
+
+This corrects the earlier bounded search which had not followed QEPS's0162
+call. The exact bodies are in line-style-native-disassembly.txt. The portable
+line callback assumes solid strokes, but no separate inherited-dash defect
+has been observed. Per release scope,84bb remains unchanged during its actual
+Draw replay test; a verified missing default is distinguished here from a
+proven user-visible issue.
+
+Prologue source instructions are in viewer-research/qeps-r2.asm.txt and
+qeps-r3.asm.txt; native bodies are in text-reference-native-disassembly.txt
+and graphics-defaults-native-disassembly.txt. Original kernel hashes are in
+boundary-audit.json.

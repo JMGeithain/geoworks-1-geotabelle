@@ -1,0 +1,90 @@
+
+spreadsheet/native/readonly-dialog-audit/kernel-code.bin:     file format binary
+
+
+Disassembly of section .data:
+
+00003d06 <.data+0x3d06>:
+    3d06:	1e                   	push   ds
+    3d07:	50                   	push   ax
+    3d08:	51                   	push   cx
+    3d09:	52                   	push   dx
+    3d0a:	53                   	push   bx
+    3d0b:	56                   	push   si
+    3d0c:	57                   	push   di
+    3d0d:	06                   	push   es
+    3d0e:	8c da                	mov    dx,ds
+    3d10:	e8 b2 ff             	call   0x3cc5
+    3d13:	50                   	push   ax
+    3d14:	53                   	push   bx
+    3d15:	52                   	push   dx
+    3d16:	56                   	push   si
+    3d17:	57                   	push   di
+    3d18:	9c                   	pushf
+    3d19:	1e                   	push   ds
+    3d1a:	07                   	pop    es
+    3d1b:	8e da                	mov    ds,dx
+    3d1d:	8a d3                	mov    dl,bl
+    3d1f:	8b c8                	mov    cx,ax
+    3d21:	b8 3b 00             	mov    ax,0x3b
+    3d24:	e8 f6 e1             	call   0x1f1d
+    3d27:	9d                   	popf
+    3d28:	5f                   	pop    di
+    3d29:	5e                   	pop    si
+    3d2a:	5a                   	pop    dx
+    3d2b:	5b                   	pop    bx
+    3d2c:	58                   	pop    ax
+    3d2d:	72 0b                	jb     0x3d3a
+    3d2f:	06                   	push   es
+    3d30:	1f                   	pop    ds
+    3d31:	07                   	pop    es
+    3d32:	5f                   	pop    di
+    3d33:	5e                   	pop    si
+    3d34:	5b                   	pop    bx
+    3d35:	5a                   	pop    dx
+    3d36:	59                   	pop    cx
+    3d37:	58                   	pop    ax
+    3d38:	eb b6                	jmp    0x3cf0
+    3d3a:	3c 05                	cmp    al,0x5
+    3d3c:	74 0d                	je     0x3d4b
+    3d3e:	8a fb                	mov    bh,bl
+    3d40:	8a d8                	mov    bl,al
+    3d42:	b0 3a                	mov    al,0x3a
+    3d44:	b1 03                	mov    cl,0x3
+    3d46:	e8 fb 17             	call   0x5544
+    3d49:	eb e4                	jmp    0x3d2f
+    3d4b:	b0 54                	mov    al,0x54
+    3d4d:	86 e3                	xchg   bl,ah
+    3d4f:	32 ff                	xor    bh,bh
+    3d51:	b1 04                	mov    cl,0x4
+    3d53:	e8 ee 17             	call   0x5544
+    3d56:	8b cb                	mov    cx,bx
+    3d58:	d1 e1                	shl    cx,1
+    3d5a:	b8 ff 01             	mov    ax,0x1ff
+    3d5d:	e8 d1 17             	call   0x5531
+    3d60:	eb cd                	jmp    0x3d2f
+
+
+spreadsheet/native/readonly-dialog-audit/klib-r8.bin:     file format binary
+
+
+Disassembly of section .data:
+
+00000000 <.data>:
+   0:	8b c1                	mov    ax,cx
+   2:	8a da                	mov    bl,dl
+   4:	26 a2 5b 00          	mov    es:0x5b,al
+   8:	3c 00                	cmp    al,0x0
+   a:	74 1c                	je     0x28
+   c:	3c 05                	cmp    al,0x5
+   e:	74 03                	je     0x13
+  10:	e8 16 00             	call   0x29
+  13:	8a cc                	mov    cl,ah
+  15:	26 88 0e 65 00       	mov    BYTE PTR es:0x65,cl
+  1a:	26 88 1e 66 00       	mov    BYTE PTR es:0x66,bl
+  1f:	bf 67 00             	mov    di,0x67
+  22:	ad                   	lods   ax,WORD PTR ds:[si]
+  23:	ab                   	stos   WORD PTR es:[di],ax
+  24:	fe c9                	dec    cl
+  26:	75 fa                	jne    0x22
+  28:	cb                   	retf

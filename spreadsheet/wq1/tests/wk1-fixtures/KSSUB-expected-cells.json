@@ -1,0 +1,427 @@
+{
+  "A1": {
+    "type": "s",
+    "value": "OBSERV",
+    "formula": null
+  },
+  "B1": {
+    "type": "s",
+    "value": "DATE",
+    "formula": null
+  },
+  "C1": {
+    "type": "s",
+    "value": "X",
+    "formula": null
+  },
+  "D1": {
+    "type": "s",
+    "value": "Y",
+    "formula": null
+  },
+  "E1": {
+    "type": "s",
+    "value": "SOIL",
+    "formula": null
+  },
+  "F1": {
+    "type": "s",
+    "value": "TEXT",
+    "formula": null
+  },
+  "G1": {
+    "type": "s",
+    "value": "DEPTH",
+    "formula": null
+  },
+  "H1": {
+    "type": "s",
+    "value": "R",
+    "formula": null
+  },
+  "I1": {
+    "type": "s",
+    "value": "LSF",
+    "formula": null
+  },
+  "J1": {
+    "type": "s",
+    "value": "KS",
+    "formula": null
+  },
+  "K1": {
+    "type": "s",
+    "value": "STERR",
+    "formula": null
+  },
+  "L1": {
+    "type": "s",
+    "value": "RSQ",
+    "formula": null
+  },
+  "M1": {
+    "type": "s",
+    "value": "DF",
+    "formula": null
+  },
+  "N1": {
+    "type": "s",
+    "value": "burp",
+    "formula": null
+  },
+  "O1": {
+    "type": "s",
+    "value": "KSAV",
+    "formula": null
+  },
+  "G2": {
+    "type": "s",
+    "value": "(cm)",
+    "formula": null
+  },
+  "H2": {
+    "type": "s",
+    "value": "(cm)",
+    "formula": null
+  },
+  "I2": {
+    "type": "s",
+    "value": "(cm)",
+    "formula": null
+  },
+  "J2": {
+    "type": "s",
+    "value": "(m/day)",
+    "formula": null
+  },
+  "K2": {
+    "type": "s",
+    "value": "(m/day)",
+    "formula": null
+  },
+  "L2": {
+    "type": "s",
+    "value": "(-)",
+    "formula": null
+  },
+  "M2": {
+    "type": "s",
+    "value": "(-)",
+    "formula": null
+  },
+  "A3": {
+    "type": "n",
+    "value": "4001",
+    "formula": null
+  },
+  "B3": {
+    "type": "n",
+    "value": "35249",
+    "formula": null
+  },
+  "C3": {
+    "type": "n",
+    "value": "683.38",
+    "formula": null
+  },
+  "D3": {
+    "type": "n",
+    "value": "3133.59",
+    "formula": null
+  },
+  "E3": {
+    "type": "s",
+    "value": "c",
+    "formula": null
+  },
+  "F3": {
+    "type": "s",
+    "value": "l",
+    "formula": null
+  },
+  "G3": {
+    "type": "n",
+    "value": "32",
+    "formula": null
+  },
+  "H3": {
+    "type": "n",
+    "value": "3",
+    "formula": null
+  },
+  "I3": {
+    "type": "n",
+    "value": "46.7",
+    "formula": null
+  },
+  "J3": {
+    "type": "n",
+    "value": "0.14963475",
+    "formula": null
+  },
+  "K3": {
+    "type": "n",
+    "value": "0.0044915216",
+    "formula": null
+  },
+  "L3": {
+    "type": "n",
+    "value": "0.97368155",
+    "formula": null
+  },
+  "M3": {
+    "type": "n",
+    "value": "30",
+    "formula": null
+  },
+  "N3": {
+    "type": "b",
+    "value": "1",
+    "formula": "AND(C3=C4,D3=D4)"
+  },
+  "O3": {
+    "type": "n",
+    "value": "0.25153769",
+    "formula": "IF(N3=1,0.5*(J3+J4),FALSE())"
+  },
+  "A4": {
+    "type": "n",
+    "value": "4002",
+    "formula": null
+  },
+  "B4": {
+    "type": "n",
+    "value": "35249",
+    "formula": null
+  },
+  "C4": {
+    "type": "n",
+    "value": "683.38",
+    "formula": null
+  },
+  "D4": {
+    "type": "n",
+    "value": "3133.59",
+    "formula": null
+  },
+  "E4": {
+    "type": "s",
+    "value": "c",
+    "formula": null
+  },
+  "F4": {
+    "type": "s",
+    "value": "l",
+    "formula": null
+  },
+  "G4": {
+    "type": "n",
+    "value": "32",
+    "formula": null
+  },
+  "H4": {
+    "type": "n",
+    "value": "3",
+    "formula": null
+  },
+  "I4": {
+    "type": "n",
+    "value": "52",
+    "formula": null
+  },
+  "J4": {
+    "type": "n",
+    "value": "0.35344062",
+    "formula": null
+  },
+  "K4": {
+    "type": "n",
+    "value": "0.0041291591",
+    "formula": null
+  },
+  "L4": {
+    "type": "n",
+    "value": "0.9959221",
+    "formula": null
+  },
+  "M4": {
+    "type": "n",
+    "value": "30",
+    "formula": null
+  },
+  "N4": {
+    "type": "b",
+    "value": "0",
+    "formula": "AND(C4=C5,D4=D5)"
+  },
+  "O4": {
+    "type": "n",
+    "value": "0",
+    "formula": "IF(N4=1,0.5*(J4+J5),FALSE())"
+  },
+  "A5": {
+    "type": "n",
+    "value": "4003",
+    "formula": null
+  },
+  "B5": {
+    "type": "n",
+    "value": "35249",
+    "formula": null
+  },
+  "C5": {
+    "type": "n",
+    "value": "684.18",
+    "formula": null
+  },
+  "D5": {
+    "type": "n",
+    "value": "3133.03",
+    "formula": null
+  },
+  "E5": {
+    "type": "s",
+    "value": "c",
+    "formula": null
+  },
+  "F5": {
+    "type": "s",
+    "value": "sal",
+    "formula": null
+  },
+  "G5": {
+    "type": "n",
+    "value": "30",
+    "formula": null
+  },
+  "H5": {
+    "type": "n",
+    "value": "3",
+    "formula": null
+  },
+  "I5": {
+    "type": "n",
+    "value": "46.9",
+    "formula": null
+  },
+  "J5": {
+    "type": "n",
+    "value": "0.52571957",
+    "formula": null
+  },
+  "K5": {
+    "type": "n",
+    "value": "0.011943293",
+    "formula": null
+  },
+  "L5": {
+    "type": "n",
+    "value": "0.98826879",
+    "formula": null
+  },
+  "M5": {
+    "type": "n",
+    "value": "23",
+    "formula": null
+  },
+  "N5": {
+    "type": "b",
+    "value": "1",
+    "formula": "AND(C5=C6,D5=D6)"
+  },
+  "O5": {
+    "type": "n",
+    "value": "0.45506041",
+    "formula": "IF(N5=1,0.5*(J5+J6),FALSE())"
+  },
+  "A6": {
+    "type": "n",
+    "value": "4004",
+    "formula": null
+  },
+  "B6": {
+    "type": "n",
+    "value": "35249",
+    "formula": null
+  },
+  "C6": {
+    "type": "n",
+    "value": "684.18",
+    "formula": null
+  },
+  "D6": {
+    "type": "n",
+    "value": "3133.03",
+    "formula": null
+  },
+  "E6": {
+    "type": "s",
+    "value": "c",
+    "formula": null
+  },
+  "F6": {
+    "type": "s",
+    "value": "sal",
+    "formula": null
+  },
+  "G6": {
+    "type": "n",
+    "value": "30",
+    "formula": null
+  },
+  "H6": {
+    "type": "n",
+    "value": "3",
+    "formula": null
+  },
+  "I6": {
+    "type": "n",
+    "value": "52",
+    "formula": null
+  },
+  "J6": {
+    "type": "n",
+    "value": "0.38440124",
+    "formula": null
+  },
+  "K6": {
+    "type": "n",
+    "value": "0.0064774067",
+    "formula": null
+  },
+  "L6": {
+    "type": "n",
+    "value": "0.99323147",
+    "formula": null
+  },
+  "M6": {
+    "type": "n",
+    "value": "24",
+    "formula": null
+  },
+  "N6": {
+    "type": "b",
+    "value": "0",
+    "formula": "AND(C6=C7,D6=D7)"
+  },
+  "O6": {
+    "type": "n",
+    "value": "0",
+    "formula": "IF(N6=1,0.5*(J6+J7),FALSE())"
+  },
+  "C7": {
+    "type": "n",
+    "value": "683.93",
+    "formula": null
+  },
+  "D7": {
+    "type": "n",
+    "value": "3134.2",
+    "formula": null
+  },
+  "J7": {
+    "type": "n",
+    "value": "0.44354527",
+    "formula": null
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "scope": "Portable seven-family chart rendering and actual GeoCalc source translations; native application runtime verified separately",
+  "date": "2026-10-21",
+  "runs": [
+    {
+      "kind": "optimized_C89",
+      "command": [
+        "gcc",
+        "-std=c89",
+        "-pedantic",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O2",
+        "spreadsheet/chart/chart.c",
+        "spreadsheet/chart/test_chart.c",
+        "-o",
+        "spreadsheet/chart/test_chart"
+      ],
+      "compile_returncode": 0,
+      "run_returncode": 0,
+      "output": "chart families/GeoCalc ports: 251 checks; 0 failures",
+      "checks": 251,
+      "failures": 0,
+      "diagnostics": ""
+    },
+    {
+      "kind": "ASan_UBSan_C89",
+      "command": [
+        "gcc",
+        "-std=c89",
+        "-pedantic",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "spreadsheet/chart/chart.c",
+        "spreadsheet/chart/test_chart.c",
+        "spreadsheet/engine/test_sanitizer_options.c",
+        "-o",
+        "spreadsheet/chart/test_chart_sanitize"
+      ],
+      "compile_returncode": 0,
+      "run_returncode": 0,
+      "output": "chart families/GeoCalc ports: 251 checks; 0 failures",
+      "checks": 251,
+      "failures": 0,
+      "diagnostics": "==22==WARNING: reading executable name failed with errno 2, some stack frames may not be symbolized\n==22==WARNING: reading executable name failed with errno 2, some stack frames may not be symbolized\n"
+    }
+  ],
+  "covered": [
+    "All seven chart families at normal/minimum/nonzero-origin and16-bit-coordinate-edge bounds",
+    "32categories and3series fit bounded callback coordinates",
+    "Line/area gaps and opposite-sign1e308 axis ranges",
+    "Horizontal bar orientation and shared zero position",
+    "Stacked positive/negative sums determine full vertical bounds",
+    "Overflowed stacks rejected before any drawing callback",
+    "Scatter series0-X pairing, missing-X rejection and single-series indices",
+    "Pie first-series selection, negative/zero-only rejection and scaled1e308 sums",
+    "Optional font callback and null-font operation",
+    "Numeric X-axis tick text bounding boxes for bar/scatter: centered/clamped using7px per character, 2400 right-edge regression, negative wide/scientific labels, minimum220x140 rectangle and maximum signed16-bit coordinate origin"
+  ],
+  "source_sha256": {
+    "spreadsheet/chart/chart.c": "a7a0164e70f5facc3d6c28a4f2eb52f54b13151be2c5c28d5bd15dbb43e1a679",
+    "spreadsheet/chart/chart.h": "a412b0fd3cb7e5cd108e48e7fd7889b33dcaf2c8cfc416e3d06a77c014a20500",
+    "spreadsheet/chart/test_chart.c": "aadc67b68bd96d71e5ad7156a176918e3045e82b5c2dd3f67830921504d9e4a5"
+  },
+  "upstream_commit": "caa9b436a7e870ca405c68c0a1ac1091f929f2a1",
+  "change": "Only horizontal numeric tick-label anchors changed; plot geometry, data, scales and GeoCalc-translated algorithms remain unchanged. Native rebuild/runtime recheck is separate."
+}

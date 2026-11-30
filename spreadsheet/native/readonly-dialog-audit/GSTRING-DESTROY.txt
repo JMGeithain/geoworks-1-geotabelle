@@ -1,0 +1,20 @@
+Native kernel279 GString destruction register audit
+
+Sources: exact KERNEL.EXE/KLIB.GEO hashes in boundary-audit.json.
+Kernel routine-table279 maps to native code5477. That wrapper savesAX and
+dispatches KLIB export44 through helper1F12. KLIB44 is resource21 offset010F.
+
+R21:0113 MOV BX,DI followed by native MemLock5 selects the recording GState.
+It reads and clears GS:[0012], locks the referenced recording storage handle,
+and tests DL at012D. DL1 skips the VM-data destruction branch to0158. It
+unlocks/frees the internal storage handle;0162 again MOV BX,DI selects the
+recording GState, then unlocks it and calls native kernel212.
+
+The complete DL1 path010F..0172 does not readSI at all. The kernel5477 wrapper
+also does not readSI. InputDI is the recording GState. A staleSI containing
+the VM block value2C cannot be consumed as an ordinary memory handle by this
+routine. No code change was made. Original Viewer preserving callerSI around
+creation/finalization does not implySI is a Destroy argument.
+
+The exact instruction bodies are in gstring-destroy-native-disassembly.txt.
+This is static argument evidence; it is not an external clipboard replay test.

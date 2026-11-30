@@ -1,0 +1,87 @@
+# GeoTabelle Hilfe -> echtes Hilfefenster (native/objects/helptext.py).
+# Zeilen: "H " Ueberschrift, "T " Text, "B " Aufzaehlung, "C " Fortsetzung,
+# "S " hervorgehobene Zeile, leere Zeile = Absatzende.
+S Zum Blättern in dieser Hilfe…
+B Die Bildlaufleiste rechts benutzen oder die Knöpfe Seite hoch und Seite runter unten im Fenster.
+
+H ZELLEN UND EINGABE
+B Zelle anklicken oder mit den Pfeiltasten wählen und einfach lostippen.
+B Eingabe (Return) übernimmt den Wert und geht nach unten, Tab nach rechts.
+C Beim Neueingeben übernehmen auch die Pfeiltasten den Wert.
+B Doppelklick, Bearbeiten > Zelle bearbeiten oder die Rücktaste ändert eine
+C vorhandene Zelle. Dann bewegen Pfeil links/rechts, Pos1 und Ende die
+C Einfügemarke | innerhalb des Textes.
+B Entf löscht die markierten Zellen, beim Bearbeiten das Zeichen rechts der Marke.
+B Esc bricht eine Eingabe ab.
+
+H MARKIEREN UND BEWEGEN
+B Mit gedrückter Maustaste ziehen oder Umschalt + Pfeiltasten markiert einen Bereich.
+B Pos1 springt nach A1, Ende zur letzten benutzten Zelle, Bild auf/ab blättert.
+B Bearbeiten > Bereich markieren… nimmt Adressen wie A1:D20 an.
+B Bearbeiten > Alles markieren wählt alle benutzten Zellen.
+
+H ZAHLEN
+B Zahlen deutsch eingeben: 1234,5 oder 1.234,5 (der Punkt trennt die Tausender).
+B 12,5% wird als 0,125 gespeichert und gleich als Prozent angezeigt.
+B 3,50 EUR (oder mit Euro-Zeichen) stellt die Zelle auf das Währungsformat.
+B Text, der wie eine Zahl aussieht, mit Apostroph beginnen: '0815
+B Ein Datum wie 30.11.2026 bleibt Text.
+
+H FORMELN
+T Formeln beginnen mit dem Gleichheitszeichen, zum Beispiel
+S =A1+B1     =SUMME(B2:B7)     =WENN(B2=0;0;D2/B2)     =RUNDEN(C3*1,19;2)
+B Argumente werden mit Semikolon getrennt, Nachkommastellen mit Komma.
+B Bereiche wie A1:D7; absolute Bezüge mit $, zum Beispiel $A$1.
+B Rechenzeichen + - * / und ^ (ganzzahlige Potenzen), Vergleiche = <> < > <= >=.
+B Wird eine Zelle geändert, rechnet GeoTabelle alle abhängigen Formeln neu.
+
+H FUNKTIONEN
+B SUMME, MITTELWERT, MIN, MAX, ANZAHL: Summe, Mittel, kleinster und größter Wert, Anzahl.
+B WENN(Bedingung;Dann;Sonst): Fallunterscheidung.
+B UND, ODER, NICHT, WAHR, FALSCH: Wahrheitswerte.
+B ABS, WURZEL, RUNDEN(x;n), GANZZAHL: Betrag, Quadratwurzel, Runden, Abrunden.
+B REST(x;y), PI(): Divisionsrest und Kreiszahl.
+B Die englischen Namen (SUM, IF, AVERAGE …) werden ebenfalls verstanden.
+
+H FEHLER IN ZELLEN
+B #WERT! falscher Wertetyp, #DIV/0! Division durch null, #NAME? unbekannte Funktion.
+B #BEZUG! Bezug außerhalb der Tabelle, #ZAHL! Zahl außerhalb des Bereichs.
+B #ZIRKEL! Formel bezieht sich auf sich selbst, #GRENZE! zu tief verschachtelt.
+
+H FORMAT UND SCHRIFT
+B Menü Format: Standard, Fest, Prozent, Währung, Wissenschaftlich (je 2 Stellen),
+C Ausrichtung links, zentriert, rechts sowie fett, kursiv und unterstrichen.
+B Spaltenbreite schmal (8), normal (12) oder breit (20) für die markierten Spalten.
+B Menü Schrift: URW Roman, Sans und Mono in 10, 12 und 14 Punkt.
+B Formate wirken auf die belegten Zellen der Markierung.
+B Format > Seite legt die Seitengröße für kopierte Grafiken fest (A4 oder US-Letter).
+
+H DIAGRAMME
+B Bereich markieren, zum Beispiel A1:D7, und im Menü Diagramm oder in der
+C Knopfleiste einen Typ wählen: Säulen, Balken, Linien, Kreis, Fläche,
+C Punkte (XY) oder gestapelte Säulen.
+B Erste Spalte: Beschriftungen, bis zu drei weitere Spalten: Zahlenreihen. Eine
+C Textzeile oben liefert die Namen der Reihen. Höchstens 32 Werte je Reihe.
+B In das Diagramm klicken und Esc drücken führt zur Tabelle zurück.
+B Ohne neue Markierung zeigt ein Diagrammbefehl wieder den zuletzt benutzten Bereich.
+
+H DATEIEN
+B Datei > Sichern speichert als .GSS-Datei mit Formaten, Schriften und Diagramm.
+B Dateien von GeoSheet (.GSS) lassen sich direkt öffnen und weiterbearbeiten.
+B Öffnen erkennt außerdem Quattro Pro (.WQ1), Lotus 1-2-3 (.WK1) und
+C Quattro-EPS-Diagramme.
+B Übertragen > Als Quattro-WQ1 exportieren: einen Dateinamen mit der Endung .WQ1
+C eingeben. Schriften und Diagramme bleiben nur in .GSS-Dateien erhalten.
+B Vor dem Öffnen einer anderen Datei die aktuelle Tabelle sichern.
+
+H ZWISCHENABLAGE
+B Ausschneiden, Kopieren und Einfügen arbeiten mit Zellen samt Formeln.
+C Relative Bezüge werden beim Einfügen angepasst, $-Bezüge bleiben fest.
+B Kopieren legt zusätzlich eine Grafik in die GEOS-Zwischenablage, die sich in
+C GeoWrite oder GeoDraw einfügen lässt.
+B Zurück (Rückgängig) nimmt die letzte Änderung zurück.
+
+H GRENZEN
+B 256 belegte Zellen zwischen A1 und IV8192, höchstens 127 Zeichen je Zelle.
+B Nach einem Klick auf einen Knopf der Knopfleiste einmal in die Tabelle klicken,
+C damit die Tasten wieder an die Tabelle gehen.

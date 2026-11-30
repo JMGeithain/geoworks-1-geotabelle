@@ -1,0 +1,1000 @@
+{
+  "status": "Unexecuted native document-UI resource scaffold. Process callbacks and full application packing are required.",
+  "native_ui_protocol": "693.0",
+  "kernel_protocol": "622.3",
+  "template": "pm-backport/target-original/GWSVGA/WORLD/EXTRAS/BOUNCE.GEO",
+  "template_sha256": "698aa8a78568bccbea7b81709a9777e4bc34cdff0de03418f8f9f5789bf83393",
+  "interface_resource": 3,
+  "application_resource": 4,
+  "primary_chunk": 36,
+  "view_chunk": 56,
+  "app_chunk": 34,
+  "native_class_exports": {
+    "GenPrimary": 88,
+    "GenView": 75,
+    "GenApplication": 71,
+    "GenInteraction": 80,
+    "GenTrigger": 68
+  },
+  "actions": {
+    "Open": {
+      "message": 3072,
+      "resource": 3,
+      "chunk": 64
+    },
+    "Save": {
+      "message": 3073,
+      "resource": 3,
+      "chunk": 68
+    },
+    "Save As": {
+      "message": 3074,
+      "resource": 3,
+      "chunk": 72
+    },
+    "Import WQ1": {
+      "message": 3075,
+      "resource": 3,
+      "chunk": 76
+    },
+    "Export WQ1": {
+      "message": 3076,
+      "resource": 3,
+      "chunk": 80
+    },
+    "Close": {
+      "message": 3077,
+      "resource": 3,
+      "chunk": 84
+    },
+    "Line Chart": {
+      "message": 3079,
+      "resource": 3,
+      "chunk": 96
+    },
+    "Zelle bearbeiten": {
+      "name": "Zelle bearbeiten",
+      "resource": 3,
+      "chunk": 274,
+      "message": 3080
+    },
+    "L\u00f6schen": {
+      "name": "L\u00f6schen",
+      "resource": 3,
+      "chunk": 278,
+      "message": 3081
+    },
+    "Ausschneiden": {
+      "name": "Ausschneiden",
+      "resource": 3,
+      "chunk": 282,
+      "message": 3083
+    },
+    "Kopieren": {
+      "name": "Kopieren",
+      "resource": 3,
+      "chunk": 286,
+      "message": 3082
+    },
+    "Einf\u00fcgen": {
+      "name": "Einf\u00fcgen",
+      "resource": 3,
+      "chunk": 290,
+      "message": 3084
+    },
+    "R\u00fcckg\u00e4ngig": {
+      "name": "R\u00fcckg\u00e4ngig",
+      "resource": 3,
+      "chunk": 294,
+      "message": 3085
+    },
+    "Alles markieren": {
+      "name": "Alles markieren",
+      "resource": 3,
+      "chunk": 298,
+      "message": 3086
+    },
+    "Bereich markieren...": {
+      "name": "Bereich markieren...",
+      "resource": 3,
+      "chunk": 556,
+      "message": 16791,
+      "output_chunk": 528,
+      "output_handle": 16384
+    },
+    "Standard": {
+      "name": "Standard",
+      "resource": 3,
+      "chunk": 308,
+      "message": 3104
+    },
+    "Fest (2 Stellen)": {
+      "name": "Fest (2 Stellen)",
+      "resource": 3,
+      "chunk": 312,
+      "message": 3105
+    },
+    "Prozent (2 Stellen)": {
+      "name": "Prozent (2 Stellen)",
+      "resource": 3,
+      "chunk": 316,
+      "message": 3106
+    },
+    "W\u00e4hrung (2 Stellen)": {
+      "name": "W\u00e4hrung (2 Stellen)",
+      "resource": 3,
+      "chunk": 320,
+      "message": 3107
+    },
+    "Wissenschaftlich (2 Stellen)": {
+      "name": "Wissenschaftlich (2 Stellen)",
+      "resource": 3,
+      "chunk": 324,
+      "message": 3108
+    },
+    "Linksb\u00fcndig": {
+      "name": "Linksb\u00fcndig",
+      "resource": 3,
+      "chunk": 328,
+      "message": 3109
+    },
+    "Zentriert": {
+      "name": "Zentriert",
+      "resource": 3,
+      "chunk": 332,
+      "message": 3110
+    },
+    "Rechtsb\u00fcndig": {
+      "name": "Rechtsb\u00fcndig",
+      "resource": 3,
+      "chunk": 336,
+      "message": 3111
+    },
+    "Fett": {
+      "name": "Fett",
+      "resource": 3,
+      "chunk": 340,
+      "message": 3112
+    },
+    "Kursiv": {
+      "name": "Kursiv",
+      "resource": 3,
+      "chunk": 344,
+      "message": 3113
+    },
+    "Unterstrichen": {
+      "name": "Unterstrichen",
+      "resource": 3,
+      "chunk": 348,
+      "message": 3114
+    },
+    "Schmale Spalten (8)": {
+      "name": "Schmale Spalten (8)",
+      "resource": 3,
+      "chunk": 352,
+      "message": 3129
+    },
+    "Normale Spalten (12)": {
+      "name": "Normale Spalten (12)",
+      "resource": 3,
+      "chunk": 356,
+      "message": 3130
+    },
+    "Breite Spalten (20)": {
+      "name": "Breite Spalten (20)",
+      "resource": 3,
+      "chunk": 360,
+      "message": 3131
+    },
+    "Gitternetz zeigen": {
+      "name": "Gitternetz zeigen",
+      "resource": 3,
+      "chunk": 364,
+      "message": 3132
+    },
+    "Gitternetz ausblenden": {
+      "name": "Gitternetz ausblenden",
+      "resource": 3,
+      "chunk": 368,
+      "message": 3133
+    },
+    "A4 hoch": {
+      "name": "A4 hoch",
+      "resource": 3,
+      "chunk": 458,
+      "message": 3138,
+      "width_points": 595,
+      "height_points": 842,
+      "margins_points": 36
+    },
+    "A4 quer": {
+      "name": "A4 quer",
+      "resource": 3,
+      "chunk": 462,
+      "message": 3139,
+      "width_points": 842,
+      "height_points": 595,
+      "margins_points": 36
+    },
+    "US-Letter hoch": {
+      "name": "US-Letter hoch",
+      "resource": 3,
+      "chunk": 466,
+      "message": 3136,
+      "width_points": 612,
+      "height_points": 792,
+      "margins_points": 36
+    },
+    "US-Letter quer": {
+      "name": "US-Letter quer",
+      "resource": 3,
+      "chunk": 470,
+      "message": 3137,
+      "width_points": 792,
+      "height_points": 612,
+      "margins_points": 36
+    },
+    "URW Roman 10 Punkt": {
+      "name": "URW Roman 10 Punkt",
+      "resource": 3,
+      "chunk": 378,
+      "message": 3120
+    },
+    "URW Roman 12 Punkt": {
+      "name": "URW Roman 12 Punkt",
+      "resource": 3,
+      "chunk": 382,
+      "message": 3121
+    },
+    "URW Roman 14 Punkt": {
+      "name": "URW Roman 14 Punkt",
+      "resource": 3,
+      "chunk": 386,
+      "message": 3122
+    },
+    "URW Sans 10 Punkt": {
+      "name": "URW Sans 10 Punkt",
+      "resource": 3,
+      "chunk": 390,
+      "message": 3123
+    },
+    "URW Sans 12 Punkt": {
+      "name": "URW Sans 12 Punkt",
+      "resource": 3,
+      "chunk": 394,
+      "message": 3124
+    },
+    "URW Sans 14 Punkt": {
+      "name": "URW Sans 14 Punkt",
+      "resource": 3,
+      "chunk": 398,
+      "message": 3125
+    },
+    "URW Mono 10 Punkt": {
+      "name": "URW Mono 10 Punkt",
+      "resource": 3,
+      "chunk": 402,
+      "message": 3126
+    },
+    "URW Mono 12 Punkt": {
+      "name": "URW Mono 12 Punkt",
+      "resource": 3,
+      "chunk": 406,
+      "message": 3127
+    },
+    "URW Mono 14 Punkt": {
+      "name": "URW Mono 14 Punkt",
+      "resource": 3,
+      "chunk": 410,
+      "message": 3128
+    },
+    "S\u00e4ulendiagramm": {
+      "name": "S\u00e4ulendiagramm",
+      "resource": 3,
+      "chunk": 418,
+      "message": 3078
+    },
+    "Balkendiagramm (waagerecht)": {
+      "name": "Balkendiagramm (waagerecht)",
+      "resource": 3,
+      "chunk": 422,
+      "message": 3088
+    },
+    "Liniendiagramm": {
+      "name": "Liniendiagramm",
+      "resource": 3,
+      "chunk": 426,
+      "message": 3079
+    },
+    "Kreisdiagramm": {
+      "name": "Kreisdiagramm",
+      "resource": 3,
+      "chunk": 430,
+      "message": 3089
+    },
+    "Fl\u00e4chendiagramm": {
+      "name": "Fl\u00e4chendiagramm",
+      "resource": 3,
+      "chunk": 434,
+      "message": 3090
+    },
+    "Punktdiagramm (XY)": {
+      "name": "Punktdiagramm (XY)",
+      "resource": 3,
+      "chunk": 438,
+      "message": 3091
+    },
+    "Gestapelte S\u00e4ulen": {
+      "name": "Gestapelte S\u00e4ulen",
+      "resource": 3,
+      "chunk": 442,
+      "message": 3092
+    }
+  },
+  "title": "GeoTabelle",
+  "resource_relocations": {
+    "3": [
+      {
+        "info": 35,
+        "extra": 0,
+        "target": 0
+      }
+    ],
+    "4": [
+      {
+        "info": 35,
+        "extra": 0,
+        "target": 0
+      }
+    ],
+    "13": [
+      {
+        "info": 35,
+        "extra": 0,
+        "target": 0
+      }
+    ]
+  },
+  "limits": [
+    "UI popup and trigger templates inferred from native Notepad Edit/Cut objects; integrated execution test required.",
+    "This generator does not implement Save/Save As dialogs or spreadsheet logic.",
+    "Custom action message IDs must match the new native process class.",
+    "File-box UI44 messages and document-controller UI97 messages are NOT interchangeable.",
+    "Native File-box Save As is 0x4203; UI97 forwards 0x4203 into a close operation.",
+    "Custom Open/Save/Save As/Close trigger objects remain unreachable; their 0x0C00/01/02/05 actions are unused by this variant. Native FileBox commands replace them."
+  ],
+  "filebox": {
+    "resource": 3,
+    "chunk": 42,
+    "ui_class_export": 44,
+    "command_messages": {
+      "New": 16896,
+      "Open": 16897,
+      "Save": 16898,
+      "Save As": 16899,
+      "Close": 16900,
+      "Revert": 16901
+    }
+  },
+  "document_controller": {
+    "resource": 13,
+    "chunk": 34,
+    "ui_class_export": 97,
+    "document_factory_class": 98
+  },
+  "default_filename": "Tabelle.GSS",
+  "toolbar": {
+    "status": "Native toolbar/menu resource layout; runtime test required.",
+    "resource": 3,
+    "chunk": 140,
+    "document_tools_chunk": 144,
+    "file_tools_chunk": 142,
+    "controls": [
+      {
+        "name": "New",
+        "resource": 3,
+        "chunk": 152,
+        "message": 16896,
+        "output_chunk": 42,
+        "output_handle": 16384,
+        "moniker_chunk": 154,
+        "original_bitmap_art": null,
+        "label": "New"
+      },
+      {
+        "name": "Open",
+        "resource": 3,
+        "chunk": 156,
+        "message": 16897,
+        "output_chunk": 42,
+        "output_handle": 16384,
+        "moniker_chunk": 158,
+        "original_bitmap_art": null,
+        "label": "Open"
+      },
+      {
+        "name": "Save",
+        "resource": 3,
+        "chunk": 160,
+        "message": 16898,
+        "output_chunk": 42,
+        "output_handle": 16384,
+        "moniker_chunk": 162,
+        "original_bitmap_art": null,
+        "label": "Save"
+      },
+      {
+        "name": "Edit",
+        "resource": 3,
+        "chunk": 164,
+        "message": 3080,
+        "output_chunk": 0,
+        "output_handle": 4096,
+        "moniker_chunk": 172,
+        "original_bitmap_art": "Edit",
+        "label": null
+      },
+      {
+        "name": "Clear",
+        "resource": 3,
+        "chunk": 174,
+        "message": 3081,
+        "output_chunk": 0,
+        "output_handle": 4096,
+        "moniker_chunk": 176,
+        "original_bitmap_art": null,
+        "label": "Clear"
+      },
+      {
+        "name": "Cut",
+        "resource": 3,
+        "chunk": 178,
+        "message": 3083,
+        "output_chunk": 0,
+        "output_handle": 4096,
+        "moniker_chunk": 180,
+        "original_bitmap_art": null,
+        "label": "Cut"
+      },
+      {
+        "name": "Copy",
+        "resource": 3,
+        "chunk": 182,
+        "message": 3082,
+        "output_chunk": 0,
+        "output_handle": 4096,
+        "moniker_chunk": 184,
+        "original_bitmap_art": null,
+        "label": "Copy"
+      },
+      {
+        "name": "Paste",
+        "resource": 3,
+        "chunk": 186,
+        "message": 3084,
+        "output_chunk": 0,
+        "output_handle": 4096,
+        "moniker_chunk": 188,
+        "original_bitmap_art": null,
+        "label": "Paste"
+      },
+      {
+        "name": "Undo",
+        "resource": 3,
+        "chunk": 190,
+        "message": 3085,
+        "output_chunk": 0,
+        "output_handle": 4096,
+        "moniker_chunk": 192,
+        "original_bitmap_art": null,
+        "label": "Undo"
+      },
+      {
+        "name": "Column",
+        "resource": 3,
+        "chunk": 194,
+        "message": 3078,
+        "output_chunk": 0,
+        "output_handle": 4096,
+        "moniker_chunk": 202,
+        "original_bitmap_art": "Column",
+        "label": null
+      },
+      {
+        "name": "Bar",
+        "resource": 3,
+        "chunk": 204,
+        "message": 3088,
+        "output_chunk": 0,
+        "output_handle": 4096,
+        "moniker_chunk": 212,
+        "original_bitmap_art": "Bar",
+        "label": null
+      },
+      {
+        "name": "Line",
+        "resource": 3,
+        "chunk": 214,
+        "message": 3079,
+        "output_chunk": 0,
+        "output_handle": 4096,
+        "moniker_chunk": 222,
+        "original_bitmap_art": "Line",
+        "label": null
+      },
+      {
+        "name": "Pie",
+        "resource": 3,
+        "chunk": 224,
+        "message": 3089,
+        "output_chunk": 0,
+        "output_handle": 4096,
+        "moniker_chunk": 232,
+        "original_bitmap_art": "Pie",
+        "label": null
+      },
+      {
+        "name": "Area",
+        "resource": 3,
+        "chunk": 234,
+        "message": 3090,
+        "output_chunk": 0,
+        "output_handle": 4096,
+        "moniker_chunk": 242,
+        "original_bitmap_art": "Area",
+        "label": null
+      },
+      {
+        "name": "Scatter",
+        "resource": 3,
+        "chunk": 244,
+        "message": 3091,
+        "output_chunk": 0,
+        "output_handle": 4096,
+        "moniker_chunk": 252,
+        "original_bitmap_art": "Scatter",
+        "label": null
+      },
+      {
+        "name": "Stack",
+        "resource": 3,
+        "chunk": 254,
+        "message": 3092,
+        "output_chunk": 0,
+        "output_handle": 4096,
+        "moniker_chunk": 256,
+        "original_bitmap_art": null,
+        "label": "Stack"
+      }
+    ],
+    "menus": [
+      {
+        "name": "Edit",
+        "resource": 3,
+        "chunk": 268,
+        "commands": [
+          {
+            "name": "Zelle bearbeiten",
+            "resource": 3,
+            "chunk": 274,
+            "message": 3080
+          },
+          {
+            "name": "L\u00f6schen",
+            "resource": 3,
+            "chunk": 278,
+            "message": 3081
+          },
+          {
+            "name": "Ausschneiden",
+            "resource": 3,
+            "chunk": 282,
+            "message": 3083
+          },
+          {
+            "name": "Kopieren",
+            "resource": 3,
+            "chunk": 286,
+            "message": 3082
+          },
+          {
+            "name": "Einf\u00fcgen",
+            "resource": 3,
+            "chunk": 290,
+            "message": 3084
+          },
+          {
+            "name": "R\u00fcckg\u00e4ngig",
+            "resource": 3,
+            "chunk": 294,
+            "message": 3085
+          },
+          {
+            "name": "Alles markieren",
+            "resource": 3,
+            "chunk": 298,
+            "message": 3086
+          },
+          {
+            "name": "Bereich markieren...",
+            "resource": 3,
+            "chunk": 556,
+            "message": 16791,
+            "output_chunk": 528,
+            "output_handle": 16384
+          }
+        ]
+      },
+      {
+        "name": "Format",
+        "resource": 3,
+        "chunk": 302,
+        "commands": [
+          {
+            "name": "Standard",
+            "resource": 3,
+            "chunk": 308,
+            "message": 3104
+          },
+          {
+            "name": "Fest (2 Stellen)",
+            "resource": 3,
+            "chunk": 312,
+            "message": 3105
+          },
+          {
+            "name": "Prozent (2 Stellen)",
+            "resource": 3,
+            "chunk": 316,
+            "message": 3106
+          },
+          {
+            "name": "W\u00e4hrung (2 Stellen)",
+            "resource": 3,
+            "chunk": 320,
+            "message": 3107
+          },
+          {
+            "name": "Wissenschaftlich (2 Stellen)",
+            "resource": 3,
+            "chunk": 324,
+            "message": 3108
+          },
+          {
+            "name": "Linksb\u00fcndig",
+            "resource": 3,
+            "chunk": 328,
+            "message": 3109
+          },
+          {
+            "name": "Zentriert",
+            "resource": 3,
+            "chunk": 332,
+            "message": 3110
+          },
+          {
+            "name": "Rechtsb\u00fcndig",
+            "resource": 3,
+            "chunk": 336,
+            "message": 3111
+          },
+          {
+            "name": "Fett",
+            "resource": 3,
+            "chunk": 340,
+            "message": 3112
+          },
+          {
+            "name": "Kursiv",
+            "resource": 3,
+            "chunk": 344,
+            "message": 3113
+          },
+          {
+            "name": "Unterstrichen",
+            "resource": 3,
+            "chunk": 348,
+            "message": 3114
+          },
+          {
+            "name": "Schmale Spalten (8)",
+            "resource": 3,
+            "chunk": 352,
+            "message": 3129
+          },
+          {
+            "name": "Normale Spalten (12)",
+            "resource": 3,
+            "chunk": 356,
+            "message": 3130
+          },
+          {
+            "name": "Breite Spalten (20)",
+            "resource": 3,
+            "chunk": 360,
+            "message": 3131
+          },
+          {
+            "name": "Gitternetz zeigen",
+            "resource": 3,
+            "chunk": 364,
+            "message": 3132
+          },
+          {
+            "name": "Gitternetz ausblenden",
+            "resource": 3,
+            "chunk": 368,
+            "message": 3133
+          }
+        ],
+        "submenus": [
+          {
+            "name": "Page",
+            "resource": 3,
+            "chunk": 452,
+            "commands": [
+              {
+                "name": "A4 hoch",
+                "resource": 3,
+                "chunk": 458,
+                "message": 3138,
+                "width_points": 595,
+                "height_points": 842,
+                "margins_points": 36
+              },
+              {
+                "name": "A4 quer",
+                "resource": 3,
+                "chunk": 462,
+                "message": 3139,
+                "width_points": 842,
+                "height_points": 595,
+                "margins_points": 36
+              },
+              {
+                "name": "US-Letter hoch",
+                "resource": 3,
+                "chunk": 466,
+                "message": 3136,
+                "width_points": 612,
+                "height_points": 792,
+                "margins_points": 36
+              },
+              {
+                "name": "US-Letter quer",
+                "resource": 3,
+                "chunk": 470,
+                "message": 3137,
+                "width_points": 792,
+                "height_points": 612,
+                "margins_points": 36
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Font",
+        "resource": 3,
+        "chunk": 372,
+        "commands": [
+          {
+            "name": "URW Roman 10 Punkt",
+            "resource": 3,
+            "chunk": 378,
+            "message": 3120
+          },
+          {
+            "name": "URW Roman 12 Punkt",
+            "resource": 3,
+            "chunk": 382,
+            "message": 3121
+          },
+          {
+            "name": "URW Roman 14 Punkt",
+            "resource": 3,
+            "chunk": 386,
+            "message": 3122
+          },
+          {
+            "name": "URW Sans 10 Punkt",
+            "resource": 3,
+            "chunk": 390,
+            "message": 3123
+          },
+          {
+            "name": "URW Sans 12 Punkt",
+            "resource": 3,
+            "chunk": 394,
+            "message": 3124
+          },
+          {
+            "name": "URW Sans 14 Punkt",
+            "resource": 3,
+            "chunk": 398,
+            "message": 3125
+          },
+          {
+            "name": "URW Mono 10 Punkt",
+            "resource": 3,
+            "chunk": 402,
+            "message": 3126
+          },
+          {
+            "name": "URW Mono 12 Punkt",
+            "resource": 3,
+            "chunk": 406,
+            "message": 3127
+          },
+          {
+            "name": "URW Mono 14 Punkt",
+            "resource": 3,
+            "chunk": 410,
+            "message": 3128
+          }
+        ]
+      },
+      {
+        "name": "Graph",
+        "resource": 3,
+        "chunk": 58,
+        "commands": [
+          {
+            "name": "S\u00e4ulendiagramm",
+            "resource": 3,
+            "chunk": 418,
+            "message": 3078
+          },
+          {
+            "name": "Balkendiagramm (waagerecht)",
+            "resource": 3,
+            "chunk": 422,
+            "message": 3088
+          },
+          {
+            "name": "Liniendiagramm",
+            "resource": 3,
+            "chunk": 426,
+            "message": 3079
+          },
+          {
+            "name": "Kreisdiagramm",
+            "resource": 3,
+            "chunk": 430,
+            "message": 3089
+          },
+          {
+            "name": "Fl\u00e4chendiagramm",
+            "resource": 3,
+            "chunk": 434,
+            "message": 3090
+          },
+          {
+            "name": "Punktdiagramm (XY)",
+            "resource": 3,
+            "chunk": 438,
+            "message": 3091
+          },
+          {
+            "name": "Gestapelte S\u00e4ulen",
+            "resource": 3,
+            "chunk": 442,
+            "message": 3092
+          }
+        ]
+      },
+      {
+        "name": "Help",
+        "resource": 3,
+        "chunk": 446,
+        "commands": [],
+        "help_dialogs": [
+          576,
+          624
+        ]
+      }
+    ],
+    "primary_child_chain": [
+      42,
+      136,
+      268,
+      302,
+      372,
+      58,
+      446,
+      140,
+      528,
+      56
+    ],
+    "document_menu_chunks": [
+      268,
+      302,
+      372,
+      58,
+      446
+    ],
+    "font_evidence": [
+      {
+        "font_file": "ROMAN.FNT",
+        "font_id": 4096,
+        "name": "URW Roman",
+        "header_id_offset": 8,
+        "header_name_offset": 13
+      },
+      {
+        "font_file": "SANS.FNT",
+        "font_id": 4608,
+        "name": "URW Sans",
+        "header_id_offset": 8,
+        "header_name_offset": 13
+      },
+      {
+        "font_file": "MONO.FNT",
+        "font_id": 6656,
+        "name": "URW Mono",
+        "header_id_offset": 8,
+        "header_name_offset": 13
+      }
+    ],
+    "range_dialog": {
+      "resource": 3,
+      "dialog_chunk": 528,
+      "text_chunk": 530,
+      "ui_text_class": 86,
+      "maximum_characters": 31,
+      "default_text": "A1:D20",
+      "initiate_message": 16791,
+      "dismiss_message": 16795,
+      "apply_message": 3134,
+      "get_text_message": 8708,
+      "get_text_buffer": "CX:DX",
+      "get_text_length": "CX"
+    },
+    "enabled_messages": {
+      "enable": 16828,
+      "disable": 16829,
+      "dl": 1
+    },
+    "limits": [
+      "File/clipboard/stacked-chart toolbar controls use text monikers; no matching pinned glyphs were supplied.",
+      "Native1.x tooltip behavior is not assumed; menu names remain available.",
+      "Bridge should enable/disable document_tools_chunk with its document lifecycle."
+    ]
+  },
+  "transfer_menu": {
+    "resource": 3,
+    "chunk": 136,
+    "actions": {
+      "Import WQ1": {
+        "message": 3075,
+        "resource": 3,
+        "chunk": 76
+      },
+      "Export WQ1": {
+        "message": 3076,
+        "resource": 3,
+        "chunk": 80
+      }
+    }
+  },
+  "extra_resource": {
+    "resource": 13,
+    "flags": 1050,
+    "filename": "DOCUMENT.bin",
+    "relocations": [
+      {
+        "info": 35,
+        "extra": 0,
+        "offset": 0
+      }
+    ]
+  },
+  "required_process_callbacks": {
+    "0x0123": "New-document callback. Native Notepad records CX:DX document-controller optr and clears contents; returns carry clear.",
+    "0x0124": "Read callback. BP is opened file handle; CX:DX is model/document optr. Return carry clear on success.",
+    "0x0125": "Ordinary Save write callback. BP is current opened file handle; native Notepad writes, returns AX=FFFF and preserves write carry.",
+    "0x0128": "Save As preflight callback; may be called with new opened BP file handle. Native Notepad returns AX=FFFF and carry clear.",
+    "0x0129": "Save As/new-handle write callback. BP is new opened file handle; native Notepad truncates then writes contents; return carry clear on success.",
+    "0x012C/0x012D": "Close/revert transition callbacks; inspect native Notepad before assigning exact symbolic names."
+  }
+}

@@ -1,0 +1,21 @@
+Native process callback 0128 read-only audit
+
+Source: pm-backport/target-original/GWSVGA/SYSTEM/MOTIF.GEO
+SHA256: 17e942b2107fa6c3334464d6a255b68a40bf1de9d0cbe4755175b83faa327482
+
+Only literal MOV AX,0128h call sites found in the original executable code resources
+are in Motif resource26 at11D1 and1285. Both dispatch to the owning process via
+EDB (or ECC, which wraps EDB with the document file handle in BP). EDB obtains
+420F process target, preserves caller CX/DX/BX/BP/SI/DI, and calls kernel169 with
+DI8080. It returns the process carry flag.
+
+At11D7, carry branches to11F2 and calls normal cleanup1804. At128F, carry branches
+to12AB shared save cleanup. Nearby native create35 and commit54 calls and the
+subsequent0129 callback identify the latter as the save/create path. The first
+caller also selects native save options and is not an unconditional Open picker
+initializer. Thus CF1 is a defined, explicitly tested failure path at both
+callers. The added DocNames read-only CF return does not, by itself, violate
+this observed contract. No binary change was made from this audit.
+
+This does not prove the EPS second-Open failure cause. Actual runtime phase
+localization is still required if the compact/fallible-allocator candidate fails.

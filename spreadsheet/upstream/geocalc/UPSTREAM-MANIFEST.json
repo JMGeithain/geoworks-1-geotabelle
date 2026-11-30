@@ -1,0 +1,242 @@
+{
+  "repository": "https://github.com/bluewaysw/pcgeos",
+  "commit": "caa9b436a7e870ca405c68c0a1ac1091f929f2a1",
+  "license": "Apache-2.0; original copyright headers retained",
+  "files_are_unmodified": true,
+  "files": [
+    {
+      "path": "LICENSE.txt",
+      "bytes": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "git_blob": "f433b1a53f5b830a205fd2df78e2b34974656c7b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5489,
+      "sha256": "66a3f112ede2bb931f15719b2c59c749597b67a0952511ee8d2beeccb86cd4a4",
+      "git_blob": "baaf96fe9f944525815456924382b673d128b1e5"
+    },
+    {
+      "path": "Appl/GeoCalc/UI/uiEdit.ui",
+      "bytes": 3595,
+      "sha256": "bb31e57216475165037310f4746dcfc4c881199db837c712fcc9238900984bf3",
+      "git_blob": "9116aaf8d5b8872ff5245addbe5e6f7a233a7556"
+    },
+    {
+      "path": "Appl/GeoCalc/UI/uiTool.ui",
+      "bytes": 12453,
+      "sha256": "bc1d1f99b2bf954033bc19f6846afcfe94070065d96347373f4dafdc28dc0a39",
+      "git_blob": "dd3e51b1ef2c19609e99ef187c9a22dc0c31a359"
+    },
+    {
+      "path": "Appl/GeoCalc/UI/uiFormat.ui",
+      "bytes": 533,
+      "sha256": "0deb2eff09e85cbbccb57e0cc5c9e60b37d5d7e1dfb9c23d9d87378572ea9880",
+      "git_blob": "e1698b973e14c690a606b7517bf10658f7f9ccb0"
+    },
+    {
+      "path": "Appl/GeoCalc/UI/uiGeoCalcEditBar.asm",
+      "bytes": 2564,
+      "sha256": "c98c3a02d555386dee17dddbfad7b7c1b0c7118b2a6229935f42f8ed1e54f9a9",
+      "git_blob": "1a1d850e2aec79b4ec3de90d2e684363a3999d91"
+    },
+    {
+      "path": "Appl/GeoCalc/Art/mkrSmallGeoCalc.ui",
+      "bytes": 2588,
+      "sha256": "888d64509a2f4f46e1dd972b9039bc3cd95560b5bb62578d3fbd31eb231b2454",
+      "git_blob": "9768e63d0ce3600342f2b3854c200f282d5a7d74"
+    },
+    {
+      "path": "Appl/GeoCalc/Art/mkrGeoCalc.ui",
+      "bytes": 26181,
+      "sha256": "e1a62858c4380e77eef73bccce3d0d7b2fe82de0da98a59e98a767672ab8e112",
+      "git_blob": "78fe92917db085d5227ec66b4b11101c40becc2e"
+    },
+    {
+      "path": "Appl/GeoCalc/Art/mkrSSTool.ui",
+      "bytes": 2537,
+      "sha256": "09e566763e185f8fbdc3129dfed43c7f6b07d210fb08f97c4475c4e06b11832c",
+      "git_blob": "5991809e6e8ce415193398696c9238ee26093cbb"
+    },
+    {
+      "path": "Library/Spreadsheet/Spreadsheet/spreadsheetPaste.asm",
+      "bytes": 59397,
+      "sha256": "44cfa0c8ad682230da55b7ea76479bc539dce503f57341b5e90c8801570d450a",
+      "git_blob": "bd12d4a143823048648c4aa8cc3bdcbd6edd44a7"
+    },
+    {
+      "path": "Library/Spreadsheet/Spreadsheet/spreadsheetCutCopy.asm",
+      "bytes": 39468,
+      "sha256": "5a290241693bf05ade09c9c705ea3e85555a518ee053c72365988b65b3efb5e0",
+      "git_blob": "8d4484a98646ce2f47c309035fefbe2755a0cdbd"
+    },
+    {
+      "path": "Library/Spreadsheet/Spreadsheet/spreadsheetMethodStyle.asm",
+      "bytes": 62746,
+      "sha256": "8507261254e64ffcb45b5835d3efc34c6c20023f1e96a5f1f1f034b3d33f9e85",
+      "git_blob": "a287e093f08a854b1b033d9e31016675033e492a"
+    },
+    {
+      "path": "Library/Spreadsheet/Spreadsheet/spreadsheetRowColumn.asm",
+      "bytes": 28376,
+      "sha256": "faf1bb319a876ec06ada4377eb022e1f7a445ea7bfa9ea25b99c4239c745db60",
+      "git_blob": "31524deea175b4935971f72866d8cf72ac74e543"
+    },
+    {
+      "path": "Library/Spreadsheet/UI/uiWidth.asm",
+      "bytes": 8918,
+      "sha256": "befd6ef8e7266c8f3f697b72630316bcc92464b7f65132cb604bcca3d6c69cb0",
+      "git_blob": "ed4a6faeb2a560b7c807f99ad10708b1d0ed58d2"
+    },
+    {
+      "path": "Library/Spreadsheet/UI/uiEditBar.asm",
+      "bytes": 55197,
+      "sha256": "1f3ec061b010430c542eae0c77c7a092e64866ee73ecad801ddfc5ee1d8dfaf0",
+      "git_blob": "2105d1563b3f4f5d92ef5284adfb113d107ed8fd"
+    },
+    {
+      "path": "Library/Parse/parseEval.asm",
+      "bytes": 73340,
+      "sha256": "ca2ceb6fa946528eefb9f4329ab6e7a61d5f500268e9d2c1997019b5a0288e0f",
+      "git_blob": "90a5473190b1506562dd8d20f9ead668bb751000"
+    },
+    {
+      "path": "Library/Parse/parseScanner.asm",
+      "bytes": 45850,
+      "sha256": "671185a57ff02fa75646eddfa365c715e08b03803871c8e1c2066ac5c4e1ed42",
+      "git_blob": "56d5f1b3504a6cf0e425e622fabea788f91f921b"
+    },
+    {
+      "path": "Library/Parse/parseFormat.asm",
+      "bytes": 35696,
+      "sha256": "61b559183e7fa5d0a3b197491cfe3785f4b64f5f8fba6c80983a1dd334623a34",
+      "git_blob": "286c80e1cb9ce5dde922ebd60166522677d7b689"
+    },
+    {
+      "path": "Library/Chart/Series/seriesColumn.asm",
+      "bytes": 20631,
+      "sha256": "d80d55f89e7b6a90d2c95935831a041d54c3d0fba5748149c19a8674121b6cbc",
+      "git_blob": "8d667ded17a93317791b27957efbdd22e4f474df"
+    },
+    {
+      "path": "Library/Chart/Series/seriesLine.asm",
+      "bytes": 5351,
+      "sha256": "9764f5f4c265df3d06d2bc69d10db3dbba2c7a25248133f86bf4be038d051e8b",
+      "git_blob": "3e758523467b108b4e500342bb6d08fde739a5ef"
+    },
+    {
+      "path": "Library/Chart/Series/seriesArea.asm",
+      "bytes": 6422,
+      "sha256": "29cb52c5148887ff7059dc8a5a404c56afb25b5a09277dd188ec2065b4f3767e",
+      "git_blob": "61fd720cc1f2681cc799751293bec75e3f27741a"
+    },
+    {
+      "path": "Library/Chart/Series/seriesPie.asm",
+      "bytes": 14009,
+      "sha256": "3a12bf4cf0bbd80888886d7e10b52f3f352c9dbe1c6cd8613b85535e7f61d886",
+      "git_blob": "9e722c31d0a9ecefb6e39df523c415bf9b4f5ca8"
+    },
+    {
+      "path": "Library/Chart/Series/seriesScatter.asm",
+      "bytes": 3606,
+      "sha256": "dfe6ce461e2b48976dec1b6996d5918b65fb59203a7d40426bbf861c1fd483d2",
+      "git_blob": "9ca11433ab6103d274c9805d5b175476d96b7a31"
+    },
+    {
+      "path": "Library/Spreadsheet/Art/mkrColumn.ui",
+      "bytes": 2555,
+      "sha256": "a1991c502dc711c2e53f44f44172f0bfa287aced5eb8baec8cc03d81e6970827",
+      "git_blob": "9858df8b9488e846de0e0132900e74a969e4a8ac"
+    },
+    {
+      "path": "Library/Spreadsheet/Art/mkrBar.ui",
+      "bytes": 2547,
+      "sha256": "b14a555545df8e4d7a5a57d0c6f9b56d04ac158d7488822d9413ed973bf81b69",
+      "git_blob": "30cc0c599609eca20959a864e15501dfa192f610"
+    },
+    {
+      "path": "Library/Spreadsheet/Art/mkrLine.ui",
+      "bytes": 2534,
+      "sha256": "3395d142e2721da45477bcefb03a06940396abe9c351e6f11a74fcab15c1d33e",
+      "git_blob": "29d16749f8fcf4ef39c4455d8cc6d65c64edce62"
+    },
+    {
+      "path": "Library/Spreadsheet/Art/mkrArea.ui",
+      "bytes": 2528,
+      "sha256": "ccf0ccae6dae00bcfc397afa7997fa72a32e56875612d9eb487c6e258de5bb84",
+      "git_blob": "812f8690e33ed53462a4528b78cd4f88eea29609"
+    },
+    {
+      "path": "Library/Spreadsheet/Art/mkrPie.ui",
+      "bytes": 2546,
+      "sha256": "f5161fb0a54502d85ee0ce946fe989596207f10930cdef60023db9b9be8a87db",
+      "git_blob": "e1b91c3dbf707b96c462fa9712712be15cf2a9a6"
+    },
+    {
+      "path": "Library/Spreadsheet/Art/mkrScatter.ui",
+      "bytes": 2549,
+      "sha256": "19dd4d90fecd5f8c5e3e3f919753d1062b9ef1644b11166855d5484181bce509",
+      "git_blob": "555c937c6d8df210a50d743a3a3ec721742f5161"
+    },
+    {
+      "path": "Library/Spreadsheet/Art/mkrSortAscend.ui",
+      "bytes": 2567,
+      "sha256": "cf75d32e74ab022477070498e7f9cfa9966e0f38d2afa95ac1fca43a1a5df08e",
+      "git_blob": "d2dd0a50add16b61afc4e5266ed6d36eab8ced38"
+    },
+    {
+      "path": "Library/Spreadsheet/Art/mkrSortDescend.ui",
+      "bytes": 2570,
+      "sha256": "99afcbf5d85acf2adbab558cacefccdc4d627ff7b53a980b52ed364f6998a69c",
+      "git_blob": "2a4c5dbefbeafd98a7a9791d42d136786cbe9607"
+    },
+    {
+      "path": "Library/Spreadsheet/Art/mkrRecalc.ui",
+      "bytes": 2555,
+      "sha256": "8f0bae6dcce92c90763d158fc803a87f95d2ebbc6dfa1399e4689fbff7ab4462",
+      "git_blob": "f2bde77a6bf9bf484249f2385a738827345becd6"
+    },
+    {
+      "path": "Library/Spreadsheet/Art/mkrInsertRow.ui",
+      "bytes": 2564,
+      "sha256": "54ec52d3c21aabfbffbb154330d943374d1c5e8fd2767f18339570c33f9335cf",
+      "git_blob": "b9b522701fe185462d947e4b29cd99417658e330"
+    },
+    {
+      "path": "Library/Spreadsheet/Art/mkrInsertColumn.ui",
+      "bytes": 2573,
+      "sha256": "1d695e70c574388cedca0eb9f9decebc135491d6642fd226b2f73bee96814c30",
+      "git_blob": "6cf310c568511092d2f82e0abee9ed15d4bf05e0"
+    },
+    {
+      "path": "Library/Spreadsheet/Art/mkrDeleteRow.ui",
+      "bytes": 2564,
+      "sha256": "dcb1933b70c30515ef0c09d4a7652dcf42343ce4e6f544ae7d173feced859621",
+      "git_blob": "c9f257da95f8e777dc18b819520ed9fee811c3f2"
+    },
+    {
+      "path": "Library/Spreadsheet/Art/mkrDeleteColumn.ui",
+      "bytes": 2573,
+      "sha256": "a8a047222895753c880738752fc379444c6994599c9949075f23e5fa2470cc52",
+      "git_blob": "6670e7dd9f38a3ed97ce4b0b901da5c7401af6e3"
+    },
+    {
+      "path": "Library/Spreadsheet/Art/mkrNumeric.ui",
+      "bytes": 1060,
+      "sha256": "7327c2dba8248e1980f8cc36e8d6009c3d6469b211e8096515860eee77e26b5e",
+      "git_blob": "449f8efa6a1f40b63bfd5e39d12db7036c1e82f3"
+    },
+    {
+      "path": "Library/Spreadsheet/Art/mkrAlphabetic.ui",
+      "bytes": 1063,
+      "sha256": "2b13547162ee5bf5a54a184055d77fff18f3607d9235d28b21d96f0c55721959",
+      "git_blob": "76463075a7543e3035b3af351dac3f2740d8dd7d"
+    },
+    {
+      "path": "Library/Spreadsheet/Art/mkrBackspace.ui",
+      "bytes": 857,
+      "sha256": "ca1f3e4ac9d15cb1d82dad7c1c8dd06026631cecdd5513f44f62ff290c53cc8b",
+      "git_blob": "b65c8b04dffe7ee2758bc08d7cf5b2b2f319d044"
+    }
+  ]
+}

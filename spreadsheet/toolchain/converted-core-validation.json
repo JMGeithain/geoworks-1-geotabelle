@@ -1,0 +1,99 @@
+{
+  "mz_sha256": "7417e27cf26222f2fbd4772aba78b447d9a32059f9fc5410cca36c29f7f9b010",
+  "converted_native_relocations": 1692,
+  "resources": [
+    {
+      "id": 11,
+      "bytes": 52256
+    },
+    {
+      "id": 12,
+      "bytes": 3632
+    },
+    {
+      "id": 14,
+      "bytes": 30128
+    }
+  ],
+  "app_state_size": 52932,
+  "SS_ne_DS": true,
+  "x87_executed": false,
+  "DOS_or_BIOS_interrupts_executed": false,
+  "instructions": 561307,
+  "C_CODE_frames": 2,
+  "heap_allocations": 1,
+  "heap_releases": 1,
+  "results": [
+    {
+      "formula": "=SUM(A1:A2)*2",
+      "A1": "5",
+      "A2": "7",
+      "display": "24"
+    },
+    {
+      "operation": "app_character + Enter changes A1 and recalculates",
+      "A1": "2",
+      "A3": "18"
+    },
+    {
+      "formula": "=1/0",
+      "display": "#DIV/0!",
+      "expected": "#DIV/0!"
+    },
+    {
+      "formula": "=1e300*1e300",
+      "display": "#NUM!",
+      "expected": "#NUM!"
+    },
+    {
+      "formula": "=SQRT(-1)",
+      "display": "#NUM!",
+      "expected": "#NUM!"
+    },
+    {
+      "formula": "=B5",
+      "display": "#CYCLE!",
+      "expected": "#CYCLE!"
+    },
+    {
+      "formula": "=B4",
+      "display": "#CYCLE!",
+      "expected": "#CYCLE!"
+    },
+    {
+      "formula": "=(2^-3)*1000",
+      "display": "125",
+      "expected": "125"
+    },
+    {
+      "formula": "=ROUND(12.345,2)",
+      "display": "12.35",
+      "expected": "12.35"
+    },
+    {
+      "formula": "=MOD(-7,3)",
+      "display": "2",
+      "expected": "2"
+    },
+    {
+      "formula": "=SQRT(9)",
+      "display": "3",
+      "expected": "3"
+    },
+    {
+      "formula": "=2^0.5",
+      "display": "#NUM!",
+      "expected": "#NUM!"
+    },
+    {
+      "formula": "=IF(0,1/0,7)",
+      "display": "7",
+      "expected": "7"
+    },
+    {
+      "formula": "-0.125",
+      "display": "-0.125",
+      "expected": "-0.125"
+    }
+  ]
+}

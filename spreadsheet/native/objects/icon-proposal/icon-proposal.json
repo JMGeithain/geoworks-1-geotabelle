@@ -1,0 +1,128 @@
+{
+  "status": "Standalone native icon proposal; not integrated or runtime tested.",
+  "source": "spreadsheet/upstream/geocalc/originals/Appl/GeoCalc/Art/mkrGeoCalc.ui",
+  "source_sha256": "e1a62858c4380e77eef73bccce3d0d7b2fe82de0da98a59e98a767672ab8e112",
+  "template": "pm-backport/target-original/GWSVGA/WORLD/EXTRAS/BOUNCE.GEO",
+  "resources": [
+    {
+      "resource": 5,
+      "chunk": 34,
+      "filename": "ICON-5.bin",
+      "bytes": 160,
+      "flags": 7290,
+      "source_moniker": "GeoCalcSCGAMoniker",
+      "width": 48,
+      "height": 14,
+      "color": false,
+      "squished": true,
+      "derivation": "Original pixel and mask data",
+      "relocations": [
+        {
+          "info": 35,
+          "extra": 0,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "resource": 6,
+      "chunk": 34,
+      "filename": "ICON-6.bin",
+      "bytes": 224,
+      "flags": 7290,
+      "source_moniker": "GeoCalcLMMonikerCGA",
+      "width": 64,
+      "height": 18,
+      "color": false,
+      "squished": true,
+      "derivation": "Nearest original bitmap rows, vertical aspect conversion",
+      "relocations": [
+        {
+          "info": 35,
+          "extra": 0,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "resource": 7,
+      "chunk": 34,
+      "filename": "ICON-7.bin",
+      "bytes": 272,
+      "flags": 7290,
+      "source_moniker": "GeoCalcSMMoniker",
+      "width": 48,
+      "height": 30,
+      "color": false,
+      "squished": false,
+      "derivation": "Original pixel and mask data",
+      "relocations": [
+        {
+          "info": 35,
+          "extra": 0,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "resource": 8,
+      "chunk": 34,
+      "filename": "ICON-8.bin",
+      "bytes": 848,
+      "flags": 7290,
+      "source_moniker": "GeoCalcSCMoniker",
+      "width": 48,
+      "height": 30,
+      "color": true,
+      "squished": false,
+      "derivation": "Original pixel and mask data",
+      "relocations": [
+        {
+          "info": 35,
+          "extra": 0,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "resource": 9,
+      "chunk": 34,
+      "filename": "ICON-9.bin",
+      "bytes": 416,
+      "flags": 7290,
+      "source_moniker": "GeoCalcLMMoniker",
+      "width": 64,
+      "height": 40,
+      "color": false,
+      "squished": false,
+      "derivation": "Original pixel and mask data",
+      "relocations": [
+        {
+          "info": 35,
+          "extra": 0,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "resource": 10,
+      "chunk": 34,
+      "filename": "ICON-10.bin",
+      "bytes": 1280,
+      "flags": 7290,
+      "source_moniker": "GeoCalcLCMoniker",
+      "width": 64,
+      "height": 40,
+      "color": true,
+      "squished": false,
+      "derivation": "Original pixel and mask data",
+      "relocations": [
+        {
+          "info": 35,
+          "extra": 0,
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

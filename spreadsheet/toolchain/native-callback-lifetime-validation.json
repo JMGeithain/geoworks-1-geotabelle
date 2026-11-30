@@ -1,0 +1,59 @@
+{
+  "native_geode_sha256": "84bbfe624108f129281de28fc9c79b0773f58d3fa47227feb9062ee1e422eb87",
+  "c_mz_sha256": "7417e27cf26222f2fbd4772aba78b447d9a32059f9fc5410cca36c29f7f9b010",
+  "instructions": 437050,
+  "published_callbacks": {
+    "Host.invalidate": [
+      3215,
+      4096
+    ],
+    "Host.changed": [
+      3234,
+      4096
+    ],
+    "Host.allocate": [
+      3293,
+      4096
+    ],
+    "Host.release": [
+      3366,
+      4096
+    ],
+    "Painter.line": [
+      3489,
+      4096
+    ],
+    "Painter.fill": [
+      3429,
+      4096
+    ],
+    "Painter.text": [
+      3549,
+      4096
+    ],
+    "Painter.font": [
+      3628,
+      4096
+    ]
+  },
+  "callback_owner_resource": 2,
+  "callback_owner_flags": "0x0A80",
+  "fixed_C_resource_ids": [
+    11,
+    12,
+    14
+  ],
+  "negative_control_forced_R2_relocation": true,
+  "negative_control_stale_allocate_callback_detected": true,
+  "negative_control_old_segment": 4096,
+  "negative_control_new_segment": 36864,
+  "kernel_calls_are_mocks": true,
+  "real_kernel_compaction_executed": false,
+  "checks": [
+    "All published raw Host/Painter CS pointers belong to fixed bridge R2",
+    "C code/data segment targets are fixed native resources",
+    "Forced movable-R2 negative control reaches stale AllocateCB after bridge relocation",
+    "Stored callbacks remain usable through heap churn, Copy and native Save/Read",
+    "Native Close releases all ordinary heap blocks"
+  ]
+}

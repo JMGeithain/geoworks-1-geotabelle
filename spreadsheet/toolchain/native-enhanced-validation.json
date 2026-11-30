@@ -1,0 +1,363 @@
+{
+  "native_geode_sha256": "84bbfe624108f129281de28fc9c79b0773f58d3fa47227feb9062ee1e422eb87",
+  "c_mz_sha256": "7417e27cf26222f2fbd4772aba78b447d9a32059f9fc5410cca36c29f7f9b010",
+  "instructions": 38316968,
+  "max_native_process_stack_bytes": 5848,
+  "SS_ne_C_DS": true,
+  "kernel_calls_are_mocks": true,
+  "actual_native_bridge_executed": true,
+  "C_CODE_frames": 2,
+  "checks": [
+    "Pending Cut commits before VM graphic and cell copy; Paste adjusts references; Undo and clipboard survive New",
+    "Currency Undo and native Mono14 bold/italic/underline font callback mapping",
+    "All seven native chart commands render through actual far painter callbacks",
+    "Portable font0 maps to native Berkeley0202 and retains requested 12pt bold/9pt plain",
+    "Native BAR/SCATTER 2400 tick labels fit a conservative seven-pixel glyph bound within the canvas",
+    "Chart-view Cut publishes native graphics and preserves source cells",
+    "Both supplied BGI EPS documents render readonly and export native VM graphics; Save cannot truncate them",
+    "Every clipboard GString records top-reference mode before text and preserves unrelated mode bits",
+    "Every clipboard GString records COPY mix, solid line/area/text masks and one-unit line width before drawing"
+  ],
+  "charts": [
+    {
+      "kind": "column",
+      "native_painter_operations": 31
+    },
+    {
+      "kind": "line",
+      "native_painter_operations": 35
+    },
+    {
+      "kind": "bar",
+      "native_painter_operations": 31
+    },
+    {
+      "kind": "pie",
+      "native_painter_operations": 1060
+    },
+    {
+      "kind": "area",
+      "native_painter_operations": 807
+    },
+    {
+      "kind": "scatter",
+      "native_painter_operations": 33
+    },
+    {
+      "kind": "stacked_column",
+      "native_painter_operations": 31
+    }
+  ],
+  "bounded_axis_labels": [
+    {
+      "kind": "bar",
+      "label": "2400",
+      "x": [
+        608
+      ],
+      "conservative_width_px": 28,
+      "canvas_width_px": 640
+    },
+    {
+      "kind": "scatter",
+      "label": "2400",
+      "x": [
+        608
+      ],
+      "conservative_width_px": 28,
+      "canvas_width_px": 640
+    }
+  ],
+  "EPS": [
+    {
+      "file": "BALANCE.EPS",
+      "sha256": "8629eee58a35ce2d33245e1fb609e686acaa97d6d729e8459f3e72369157c955",
+      "bytes": 16699,
+      "paint_operations": 2099,
+      "clipboard": {
+        "header": 8199,
+        "graphic": 8198,
+        "width": 640,
+        "height": 382,
+        "operations": 527,
+        "recorded_top_reference": true,
+        "recording_attributes": {
+          "mix_mode": 1,
+          "line_mask": 25,
+          "area_mask": 25,
+          "text_mask": 25,
+          "line_width": 1
+        }
+      }
+    },
+    {
+      "file": "BUDGET.EPS",
+      "sha256": "767aac625102816171be6419a9ce69deac5081778fce2d47ebd59e918c8367fc",
+      "bytes": 17423,
+      "paint_operations": 3375,
+      "clipboard": {
+        "header": 8201,
+        "graphic": 8200,
+        "width": 640,
+        "height": 382,
+        "operations": 846,
+        "recorded_top_reference": true,
+        "recording_attributes": {
+          "mix_mode": 1,
+          "line_mask": 25,
+          "area_mask": 25,
+          "text_mask": 25,
+          "line_width": 1
+        }
+      }
+    }
+  ],
+  "heap_allocation_calls": 27,
+  "heap_peak_blocks": 6,
+  "UI_library_calls": {
+    "135": 5,
+    "127": 5
+  },
+  "VM_clipboard": [
+    {
+      "header": 8193,
+      "graphic": 8192,
+      "width": 160,
+      "height": 54,
+      "operations": 31,
+      "recorded_top_reference": true,
+      "recording_attributes": {
+        "mix_mode": 1,
+        "line_mask": 25,
+        "area_mask": 25,
+        "text_mask": 25,
+        "line_width": 1
+      }
+    },
+    {
+      "header": 8195,
+      "graphic": 8194,
+      "width": 160,
+      "height": 54,
+      "operations": 31,
+      "recorded_top_reference": true,
+      "recording_attributes": {
+        "mix_mode": 1,
+        "line_mask": 25,
+        "area_mask": 25,
+        "text_mask": 25,
+        "line_width": 1
+      }
+    },
+    {
+      "header": 8197,
+      "graphic": 8196,
+      "width": 640,
+      "height": 382,
+      "operations": 36,
+      "recorded_top_reference": true,
+      "recording_attributes": {
+        "mix_mode": 1,
+        "line_mask": 25,
+        "area_mask": 25,
+        "text_mask": 25,
+        "line_width": 1
+      }
+    },
+    {
+      "header": 8199,
+      "graphic": 8198,
+      "width": 640,
+      "height": 382,
+      "operations": 527,
+      "recorded_top_reference": true,
+      "recording_attributes": {
+        "mix_mode": 1,
+        "line_mask": 25,
+        "area_mask": 25,
+        "text_mask": 25,
+        "line_width": 1
+      }
+    },
+    {
+      "header": 8201,
+      "graphic": 8200,
+      "width": 640,
+      "height": 382,
+      "operations": 846,
+      "recorded_top_reference": true,
+      "recording_attributes": {
+        "mix_mode": 1,
+        "line_mask": 25,
+        "area_mask": 25,
+        "text_mask": 25,
+        "line_width": 1
+      }
+    }
+  ],
+  "recorded_text_mode_events": [
+    [
+      13056,
+      0,
+      14,
+      174,
+      160
+    ],
+    [
+      13057,
+      0,
+      14,
+      174,
+      160
+    ],
+    [
+      13058,
+      0,
+      14,
+      174,
+      160
+    ],
+    [
+      13059,
+      0,
+      14,
+      174,
+      160
+    ],
+    [
+      13060,
+      0,
+      14,
+      174,
+      160
+    ]
+  ],
+  "recorded_attribute_events": [
+    [
+      13056,
+      "line_mask",
+      25
+    ],
+    [
+      13056,
+      "area_mask",
+      25
+    ],
+    [
+      13056,
+      "text_mask",
+      25
+    ],
+    [
+      13056,
+      "line_width",
+      1
+    ],
+    [
+      13056,
+      "mix_mode",
+      1
+    ],
+    [
+      13057,
+      "line_mask",
+      25
+    ],
+    [
+      13057,
+      "area_mask",
+      25
+    ],
+    [
+      13057,
+      "text_mask",
+      25
+    ],
+    [
+      13057,
+      "line_width",
+      1
+    ],
+    [
+      13057,
+      "mix_mode",
+      1
+    ],
+    [
+      13058,
+      "line_mask",
+      25
+    ],
+    [
+      13058,
+      "area_mask",
+      25
+    ],
+    [
+      13058,
+      "text_mask",
+      25
+    ],
+    [
+      13058,
+      "line_width",
+      1
+    ],
+    [
+      13058,
+      "mix_mode",
+      1
+    ],
+    [
+      13059,
+      "line_mask",
+      25
+    ],
+    [
+      13059,
+      "area_mask",
+      25
+    ],
+    [
+      13059,
+      "text_mask",
+      25
+    ],
+    [
+      13059,
+      "line_width",
+      1
+    ],
+    [
+      13059,
+      "mix_mode",
+      1
+    ],
+    [
+      13060,
+      "line_mask",
+      25
+    ],
+    [
+      13060,
+      "area_mask",
+      25
+    ],
+    [
+      13060,
+      "text_mask",
+      25
+    ],
+    [
+      13060,
+      "line_width",
+      1
+    ],
+    [
+      13060,
+      "mix_mode",
+      1
+    ]
+  ],
+  "font_callback_events": 1161
+}

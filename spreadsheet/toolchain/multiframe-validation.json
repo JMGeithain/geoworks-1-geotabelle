@@ -1,0 +1,91 @@
+{
+  "mz_sha256": "a03ae831d5fa55ea77bcc45014bb74a4454a13b639c5eabef6ef663a35db70f1",
+  "code_frames": [
+    {
+      "frame": 0,
+      "offset_start": 0,
+      "offset_end": 32029,
+      "segments": [
+        "CodeOne"
+      ],
+      "resource": 11,
+      "start": 0,
+      "end": 32029
+    },
+    {
+      "frame": 2001,
+      "offset_start": 14,
+      "offset_end": 32018,
+      "segments": [
+        "CodeTwo"
+      ],
+      "resource": 14,
+      "start": 32030,
+      "end": 64034
+    },
+    {
+      "frame": 4002,
+      "offset_start": 2,
+      "offset_end": 32006,
+      "segments": [
+        "CodeThree"
+      ],
+      "resource": 15,
+      "start": 64034,
+      "end": 96038
+    }
+  ],
+  "resources": [
+    {
+      "resource": 11,
+      "bytes": 32032,
+      "relocations": 2
+    },
+    {
+      "resource": 12,
+      "bytes": 16,
+      "relocations": 1
+    },
+    {
+      "resource": 14,
+      "bytes": 32032,
+      "relocations": 0
+    },
+    {
+      "resource": 15,
+      "bytes": 32016,
+      "relocations": 0
+    }
+  ],
+  "symbols": {
+    "_probe_entry": {
+      "resource": 11,
+      "offset": 0
+    },
+    "_probe_second": {
+      "resource": 14,
+      "offset": 14
+    },
+    "_probe_third": {
+      "resource": 15,
+      "offset": 2
+    },
+    "_probe_word": {
+      "resource": 12,
+      "offset": 6
+    },
+    "_probe_ptr": {
+      "resource": 12,
+      "offset": 8
+    }
+  },
+  "instructions": 13,
+  "result": "0x357e",
+  "checks": [
+    "ThreeCODE frames above64KiB become R11/R14/R15",
+    "Data staysR12 and native document R13 is reserved",
+    "Far code pointer in data callsR14",
+    "Direct far call reachesR15",
+    "Independent SS and DS; code/data native segment fixups applied"
+  ]
+}

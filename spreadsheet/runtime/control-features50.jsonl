@@ -1,0 +1,2 @@
+[{"key": "enter"}, {"wait": 2}, {"native_click": [563, 62, 1]}, {"wait": 1}, {"capture": "final-stacked-before-focus-click"}, {"native_click": [590, 90, 1]}, {"wait": 0.6}, {"capture": "final-chart-view-focused"}, {"key": "esc"}, {"wait": 1}, {"capture": "final-escape-after-view-focus"}]
+{"quit":true}

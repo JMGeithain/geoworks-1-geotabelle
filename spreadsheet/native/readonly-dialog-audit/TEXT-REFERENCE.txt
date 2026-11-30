@@ -1,0 +1,42 @@
+Native clipboard text-reference audit
+
+Kernel routine-table363 (016Bh), not364, maps to entry3A37. Native364 is
+a space-padding attribute setter at39DF. The363 body masksAX with8F8F, computes
+GS_textMode90 = (old & ~AH) | AL, and stores it. For a recording GState the
+body ALWAYS emits GString opcode43 at3A56, with AL-set/AH-reset bytes. It does
+not omit a setting merely because the recording GState already had that mode.
+
+Native text positioning4A14 tests GS90 &0E. If those three bits are clear,
+it skips all vertical-reference adjustments at4A19->4A4F. Bit08 selects
+baseline (subtract font baseline at4A44); bit02 selects accent; the remaining
+bit04 selects bottom. This independently matches the symbolic definitions
+TM_DRAW_BASE/TM_DRAW_BOTTOM/TM_DRAW_ACCENT. Original native QEPS R3:1061 calls
+363 with AL from its mode table and AH=AL XOR0F, confirming the set/reset ABI.
+
+The C painter uses top-reference cell text coordinates. Native source-window
+rendering is correct. Actual paste into GeoWrite with the earlier0c84 build
+clipped the white Month glyph at the top of its20-point blue cell. A GString
+without an explicit mode command inherits the playback target reference;
+GeoWrite may use baseline positioning for its surrounding text.
+
+Correction: immediately after281 creates the recording GState, the bridge
+calls363 with AX0E00. This records opcode43 with set0/reset0E before any
+painting: top-reference text while preserving all other text-mode bits. No
+coordinate offsets or transformation changes were made. The family/style
+callbacks already record each cell font and style, so those are explicit.
+
+The initial3a64 assembly was rejected by relocation validation before visual
+acceptance: a marker-byte scan misidentified an ordinary near-call displacement
+and MOV AX,-1 as a far-call relocation. The builder now obtains exact fixup
+offsets from assembler labels instead. Corrected labeled-fixup test milestone:
+  0b65633009a8b6d0e72307a9ac130c1042c8249d05c0ea3b7497c2a9b122d282
+Unchanged C core:
+  fcc135999eff7aba3dbb24db04374cfa1f48e88405f6f94729d98b290e171402
+Final GEOSHEET.json identifies the delivered application hash. Actual Paste
+and stream-byte confirmation are recorded separately in
+the runtime/toolchain validation reports; this note establishes the ABI basis.
+
+Other defaults: native349 stores an AX-word line width atGS5E and records
+opcode35+word. It is not the modern DX.AX interface. No width/mask change
+was made without an observed defect. Exact bodies are included alongside this
+note in text-reference-native-disassembly.txt.

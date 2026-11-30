@@ -1,0 +1,40 @@
+Native retained callback lifetime correction
+
+OpenApp stores actual CS:offset function pointers for Invalidate/Changed/
+Allocate/Release and line/fill/text/font callbacks in Host/Painter records.
+These records survive application deactivation. The integrated bridge had
+inherited original Bouncer resource2 flags0A72, which permit movement and
+discard. Native class method dispatch can resolve a movable code resource;
+a C far pointer containing an old physical segment cannot.
+
+Tools/include/geode.h defines RESF_FIXED0080, RESF_CODE0200 and
+RESF_READ_ONLY0800; the kernel HeapFlags representation uses HF_FIXED80.
+R11/R14 C resources were already fixed0A80; the native callback resource2
+needs the same lifetime guarantee. The packer now accepts an explicit
+code_flags override and the integrated bridge passes0A80. It independently
+checks that the written resource2 flags equal the requested override.
+
+Actual supplied-runtime localization before the correction:
+  Private read-phase build16dc292de6fc79b163ac16009e004e7a1b0eb62cd0a2915d443d2124071fc348
+  Fresh firstRead reached brown6 after native ViewEnabled.
+  BlankApp -> GeoManager -> existingApp -> same v1DEMO Open stopped at green2
+  before app_load_stream returned. This excludes post-load Repaint/ViewEnabled.
+  app_load_stream passes its immediate ReadCB using the current native CS,
+  whereas Host.allocate uses the retained startup CS, explaining why a moved
+  bridge could fail inside C after an application switch.
+
+Historical fixed-callback milestone (actual-runtime tested):
+   0c84a0ea794f4881b8764115f6e5b91d19974232b905164de82ecc1f6b2f674a
+Unchanged C core:
+   fcc135999eff7aba3dbb24db04374cfa1f48e88405f6f94729d98b290e171402
+The exact blankManager round trip and subsequent v1DEMO Open passed in actual
+GEOS/DOSBox. Evidence: runtime/enhanced-fixed45/
+action-22-v1-loaded-after-roundtrip-viewport.png.
+The accompanying failed-Read binding cleanup executes after C returns and
+cannot explain a previous failure before that return. Later text-reference and relocation-builder corrections produce different
+application hashes. This is a fixed-callback milestone, not the final release
+hash. Final GEOSHEET.json and runtime validation identify the delivered build.
+
+Instruction-emulator tests originally assigned all resources stable addresses,
+so successful C/kernel ABI tests did not detect this movable-resource lifetime
+error. Tests now require fixed ownership for retained native callbacks.

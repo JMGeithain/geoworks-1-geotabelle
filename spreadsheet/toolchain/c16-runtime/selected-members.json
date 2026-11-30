@@ -1,0 +1,74 @@
+[
+  {
+    "module": "fdc086.asm",
+    "object": "rt-fdc086.obj"
+  },
+  {
+    "module": "fdi4086.asm",
+    "object": "rt-fdi4086.obj"
+  },
+  {
+    "module": "fdn086.asm",
+    "object": "rt-fdn086.obj"
+  },
+  {
+    "module": "i4d.asm",
+    "object": "rt-i4d.obj"
+  },
+  {
+    "module": "i4fd086.asm",
+    "object": "rt-i4fd086.obj"
+  },
+  {
+    "module": "i4m.asm",
+    "object": "rt-i4m.obj"
+  },
+  {
+    "module": "memchr.c",
+    "object": "rt-memchr.obj"
+  },
+  {
+    "module": "memcmp.c",
+    "object": "rt-memcmp.obj"
+  },
+  {
+    "module": "memcpy.c",
+    "object": "rt-memcpy.obj"
+  },
+  {
+    "module": "memmove.c",
+    "object": "rt-memmove.obj"
+  },
+  {
+    "module": "strcmp.c",
+    "object": "rt-strcmp.obj"
+  },
+  {
+    "module": "strcpy.c",
+    "object": "rt-strcpy.obj"
+  },
+  {
+    "module": "strlen.c",
+    "object": "rt-strlen.obj"
+  },
+  {
+    "module": "strncat.c",
+    "object": "rt-strncat.obj"
+  },
+  {
+    "module": "strncpy.c",
+    "object": "rt-strncpy.obj"
+  },
+  {
+    "module": "strcat.c",
+    "object": "rt-strcat.obj"
+  },
+  {
+    "module": "strncmp.c",
+    "object": "rt-strncmp.obj"
+  },
+  {
+    "module": "strstr.c",
+    "object": "rt-strstr.obj"
+  }
+]

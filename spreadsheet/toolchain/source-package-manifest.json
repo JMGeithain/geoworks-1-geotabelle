@@ -1,0 +1,428 @@
+{
+  "scope": "Curated toolchain portion; app/engine/WQ/chart/EPS/native sources packaged separately",
+  "files": [
+    {
+      "path": "spreadsheet/toolchain/TOOLCHAIN.md",
+      "bytes": 17558,
+      "sha256": "4e9109fab641c8395a075dd8654677cde61500381c959128d226fee0874e29e1",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/TOOLCHAIN-STATUS.json",
+      "bytes": 40038,
+      "sha256": "7b94bef1bbb4fed687e55d069b9bd08c2ce2685d33cdc5f81fa8c48cf4bd7873",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/SOURCE-PACKAGE.md",
+      "bytes": 10183,
+      "sha256": "7dd3b475ceed7988fa835ae379c8e304f243c3b244db6529c684e7dafa807de8",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/pcgeos-gcc32.patch",
+      "bytes": 1536,
+      "sha256": "e7dd99bdc1215b98bc5ff1a2e5d6bbb8f1645f25576aa6dbb6ad894da2a51a17",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/gcc32-source-fixes.patch",
+      "bytes": 1297,
+      "sha256": "349370710515e370676ecbe225a0411c9dd21cc0c4ac07628b2b4ca710273862",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/build_gcc32.py",
+      "bytes": 1489,
+      "sha256": "d009c3ffe64478772e5815bbf527f8e61abc1118f6327ebbec096dfeac614b49",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/link_gcc32.py",
+      "bytes": 1243,
+      "sha256": "4e8c9b7708d1af641fdb075b2a65047d6adf3cbf71ede87ed4177deaddb71488",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/esp",
+      "bytes": 219,
+      "sha256": "2c2836aee4589916e9f57a77b3f08de4da097a6eb81a10a0d790d327fb83ab4e",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/glue",
+      "bytes": 220,
+      "sha256": "15d4d6217eef9d57b4dfffe6f87d225922d235aba5c0d5f9348ef5dff2ff4679",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/compile_c16.py",
+      "bytes": 1017,
+      "sha256": "92477ffb1562dd9884d098ac03375b8b2c551f178e80f12691b707c723b64b0e",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/link_c16.py",
+      "bytes": 1320,
+      "sha256": "c9142f5d6fae7d5c5e2fafde1c82e8426c484d27bd1ffd721ad3c603dab56c69",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/build_core.py",
+      "bytes": 1110,
+      "sha256": "caad40904bab873f67baeafd7b30c181b66f8898e47ae90bfcdfb424431880b9",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/build_host_tests.py",
+      "bytes": 2762,
+      "sha256": "5dd34bcd58e050f61ea3e41bdf38a772b01cb28415a5d15a19d6cd50dd7954f1",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/refresh_app_reports.py",
+      "bytes": 4842,
+      "sha256": "40a61ea394ca862eb98d6ab1c9ca0e0c76ed050b425b1b0912dad6865716efc7",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/mz_to_geos.py",
+      "bytes": 9334,
+      "sha256": "9d420b315f0c485cc7f847584d2e49d84c37ef30fa975bb68122bd9095e97092",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/prepare_c16_runtime.py",
+      "bytes": 1041,
+      "sha256": "fcc3dda45047377c04a3e6c6199f4f297f5fb7ada3464b671eab4738cab37bc0",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/fetch_lib286.py",
+      "bytes": 913,
+      "sha256": "7d2adc364fa64090862b3577c077e77dd25113772c4e47e2e4e06c2d1d601a2c",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/watcom-release.json",
+      "bytes": 30155,
+      "sha256": "9ef6169a898924ee7f6309adc63d238f9c638212968d3ec1d5a30bf0d69bf4ce",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/refresh_release_metadata.py",
+      "bytes": 6378,
+      "sha256": "bd2f44b0ff59f2f7024720743755bc3d230dd476938f82d9c801a2374708d5cd",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/test_converted_core.py",
+      "bytes": 5773,
+      "sha256": "9aa6adf82577014d0b6f3267c083e7f8734b774fe2dc505db10241b3d64782ff",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/test_native_bridge.py",
+      "bytes": 28187,
+      "sha256": "29f1ec1b1140b945108187238fa17b1a54d6ed9dd0cd891280c00b30f71ab19f",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/test_native_imports.py",
+      "bytes": 5156,
+      "sha256": "94480262449b175a29223be8348a4f71d147d44189126ce587b7189122e4b585",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/test_native_key_abi.py",
+      "bytes": 1838,
+      "sha256": "141e697241def4f4a16c400b4bc79efdd632734c7fe7f801b451d88c6ffbe8e7",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/test_native_direction.py",
+      "bytes": 4608,
+      "sha256": "f7afec06d44aa3696628d33582c9f6eee7e598fe96b5ef624ab003c6998bb5b4",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/test_native_heap_pressure.py",
+      "bytes": 3271,
+      "sha256": "e7c9ae075aec71faa984c57fe4b37fcfd9480f60ff53edb8d87f26a462126648",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/test_native_callback_lifetime.py",
+      "bytes": 4889,
+      "sha256": "44e5e3c5a20e9b255716ea739bc1404dc25e1641c546c33820546ba7816e2f75",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/test_native_enhanced.py",
+      "bytes": 8799,
+      "sha256": "12f785444e2a0254f6eb15d91ef7ce155b18b16db52c3244428f4d9aef82d3b8",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/test_multiframe.py",
+      "bytes": 3071,
+      "sha256": "594058778523ebf5e714854fcbc668ff19fc64a9b1fc36588b52237744fb3443",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/converted-core-validation.json",
+      "bytes": 1867,
+      "sha256": "c168d637c4144021b56918ef6e4f137078d917ea7cdddd2d38de9d16f2624f97",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/native-bridge-validation.json",
+      "bytes": 2773,
+      "sha256": "f1a46fbdcf0c287318e6b7ef8987fa76c78d283be999e530fcdeb680a6d47fac",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/native-import-validation.json",
+      "bytes": 2164,
+      "sha256": "f9480a822248d7c912e5dfe037c69f15d59431dfdd6347d7893f0edfe6a3840b",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/native-import-poison-validation.json",
+      "bytes": 2163,
+      "sha256": "92868788446527f57bd916493d70bb2e52300ad0d5e759a24d8aa898d7d1714b",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/native-key-ABI-validation.json",
+      "bytes": 575,
+      "sha256": "9004adc81875aa7d85919c131976dbef075b5757a096da0310a6c4ffc726c8d5",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/native-direction-validation.json",
+      "bytes": 999,
+      "sha256": "a4ac19fd1a0fd847b9e95358badd5c23a11a00f27b15b173702d102c2e4bab8d",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/native-heap-pressure-validation.json",
+      "bytes": 974,
+      "sha256": "a7619ef4aba243f31408a0524bf8ab5b35fb287cf73341df2354c52d33bd5c9a",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/native-enhanced-validation.json",
+      "bytes": 6796,
+      "sha256": "5128f9f8540a2c5d2db2b696a548cd3dc3339733df376fa9e05b3b84a0958c34",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/native-callback-lifetime-validation.json",
+      "bytes": 1436,
+      "sha256": "aca286b78bf7f1108994a1cd68946a8e99a0ae531353ea869c4e48330ca5f99d",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/multiframe-validation.json",
+      "bytes": 1712,
+      "sha256": "02dbfdf04be0c6cc1e0f632318f3d6a050045bfdf06cc8c7989bac6706fd91db",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/host-integration-validation.json",
+      "bytes": 6209,
+      "sha256": "5f20b8dbb2e065dbe2a107156521f6d6a737f10467c2f83c95049bd8bd3642b3",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/host-integration-sanitizer-validation.json",
+      "bytes": 7237,
+      "sha256": "1abed478d80716389391eddab0e5d435bb730bde376a110ddb12e7b02af9532f",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/multiframe-proof/multi.asm",
+      "bytes": 863,
+      "sha256": "c00cece915d8da6e828fef5e5704e479ffa89817bd4b8096954c9ab4839cbba5",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/fixtures/native-export742.WQ1",
+      "bytes": 742,
+      "sha256": "3c5146dfdcc166d86f14407578d00859a7664b3391464aec12d9e01a0ecd4d83",
+      "kind": "native_import_regression"
+    },
+    {
+      "path": "spreadsheet/toolchain/c16-runtime/minimal.asm",
+      "bytes": 625,
+      "sha256": "f5094ab2d20ec397503370736dcee0017d8664f3a7b1d61a8ac84c3291794eab",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/c16-runtime/selected-members.json",
+      "bytes": 1185,
+      "sha256": "d840ae98cc060a9c05fafc52ae56c49384b3581f5038d624deef37de8bc2e019",
+      "kind": "authored_or_validation"
+    },
+    {
+      "path": "spreadsheet/toolchain/licenses/OpenWatcom.txt",
+      "bytes": 20778,
+      "sha256": "b5e6676779126951c3bf84547b577ec7370b073791ca6072aa5568c62a2d7aef",
+      "kind": "third_party_license"
+    },
+    {
+      "path": "spreadsheet/toolchain/licenses/PCGEOS-Apache-2.0.txt",
+      "bytes": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "kind": "third_party_license"
+    },
+    {
+      "path": "spreadsheet/toolchain/c16-runtime/fdmath.obj",
+      "bytes": 2253,
+      "sha256": "3ef4ef47cdc338786e370698da892630cad245b7bc89027967dafd24f5050632",
+      "kind": "cached_freestanding_runtime_object"
+    },
+    {
+      "path": "spreadsheet/toolchain/c16-runtime/memset.obj",
+      "bytes": 219,
+      "sha256": "4964a00a3ee4175ae936c02d874489bb75fbf740d6508ddfc73364447aba94ae",
+      "kind": "cached_freestanding_runtime_object"
+    },
+    {
+      "path": "spreadsheet/toolchain/c16-runtime/minimal.obj",
+      "bytes": 430,
+      "sha256": "8fcb8d90b802ee3c545af8800e2cb916a1d4f34aaed20af870d5f9e20eb7eb5f",
+      "kind": "cached_freestanding_runtime_object"
+    },
+    {
+      "path": "spreadsheet/toolchain/c16-runtime/rt-fdc086.obj",
+      "bytes": 245,
+      "sha256": "8da860772aa6514b038a549815e64b03d713be8d662e807a64d6e6aa7b727d28",
+      "kind": "cached_freestanding_runtime_object"
+    },
+    {
+      "path": "spreadsheet/toolchain/c16-runtime/rt-fdi4086.obj",
+      "bytes": 332,
+      "sha256": "8fc6159e11a4c148c80c9c04d4578dda67e27d0808826ec21e8b883e1aae2bbb",
+      "kind": "cached_freestanding_runtime_object"
+    },
+    {
+      "path": "spreadsheet/toolchain/c16-runtime/rt-fdn086.obj",
+      "bytes": 149,
+      "sha256": "7d34e63e6e50af812458928a5d4d4a1194d2ec54071a1db86522cec7da253983",
+      "kind": "cached_freestanding_runtime_object"
+    },
+    {
+      "path": "spreadsheet/toolchain/c16-runtime/rt-i4d.obj",
+      "bytes": 362,
+      "sha256": "19c16cd4e4b6a11bba7b1f5a818ea5d2c868dc7e07df149689be03948cf68615",
+      "kind": "cached_freestanding_runtime_object"
+    },
+    {
+      "path": "spreadsheet/toolchain/c16-runtime/rt-i4fd086.obj",
+      "bytes": 321,
+      "sha256": "7fd2c4476ab6b112a18d3f930a841d72b7e194f5c48ccb7babc5ec346607a533",
+      "kind": "cached_freestanding_runtime_object"
+    },
+    {
+      "path": "spreadsheet/toolchain/c16-runtime/rt-i4m.obj",
+      "bytes": 159,
+      "sha256": "e5d18ad73dbb5bd6c39f6bfa4391ae61f0732f791937ee35b8853492fa6a6538",
+      "kind": "cached_freestanding_runtime_object"
+    },
+    {
+      "path": "spreadsheet/toolchain/c16-runtime/rt-memchr.obj",
+      "bytes": 221,
+      "sha256": "5a23d2f6ee01935e4c42028fcc9a970b00fc51c00510a915d65ebec5a5956538",
+      "kind": "cached_freestanding_runtime_object"
+    },
+    {
+      "path": "spreadsheet/toolchain/c16-runtime/rt-memcmp.obj",
+      "bytes": 233,
+      "sha256": "827c933237aafe2171182b5b342ecd36389b4c077185d830076bbfdf3b490db6",
+      "kind": "cached_freestanding_runtime_object"
+    },
+    {
+      "path": "spreadsheet/toolchain/c16-runtime/rt-memcpy.obj",
+      "bytes": 230,
+      "sha256": "0da07a1e510d974c6f0666c6a72e8a52a487b69d9294352451cc39f88b53abfd",
+      "kind": "cached_freestanding_runtime_object"
+    },
+    {
+      "path": "spreadsheet/toolchain/c16-runtime/rt-memmove.obj",
+      "bytes": 316,
+      "sha256": "a536d795a90ded48ebce37f5e2da36d70b87adfec0ad3d58afc06d044dafc35a",
+      "kind": "cached_freestanding_runtime_object"
+    },
+    {
+      "path": "spreadsheet/toolchain/c16-runtime/rt-strcmp.obj",
+      "bytes": 236,
+      "sha256": "4774e55c4044904bed521469024600fdb49643f1dc6b45b133e9e85fd7ec0041",
+      "kind": "cached_freestanding_runtime_object"
+    },
+    {
+      "path": "spreadsheet/toolchain/c16-runtime/rt-strcpy.obj",
+      "bytes": 271,
+      "sha256": "15004968c4fc947bc2e3fb1dea264086fe3d37062247b0be8d29ee0893bbdecb",
+      "kind": "cached_freestanding_runtime_object"
+    },
+    {
+      "path": "spreadsheet/toolchain/c16-runtime/rt-strlen.obj",
+      "bytes": 217,
+      "sha256": "c1c0229a317a2a8067933f9b257412d9ef5944b323d1c41e06ed0d35d4d1604a",
+      "kind": "cached_freestanding_runtime_object"
+    },
+    {
+      "path": "spreadsheet/toolchain/c16-runtime/rt-strncat.obj",
+      "bytes": 261,
+      "sha256": "5259fc59f93245a5d4323b997fa594a2ff5a1ee93cd3cac21e9b62ee49f996bf",
+      "kind": "cached_freestanding_runtime_object"
+    },
+    {
+      "path": "spreadsheet/toolchain/c16-runtime/rt-strncpy.obj",
+      "bytes": 258,
+      "sha256": "766a7b3ea70e4e30a811c206ccb68734f49b44f7f5d5b879f8109bc77d242b8b",
+      "kind": "cached_freestanding_runtime_object"
+    },
+    {
+      "path": "spreadsheet/toolchain/c16-runtime/rt-strcat.obj",
+      "bytes": 239,
+      "sha256": "198221a55755b52d2e28e7751ee386ff3ffbfea43539dc2eb67eaa6e58301f80",
+      "kind": "cached_freestanding_runtime_object"
+    },
+    {
+      "path": "spreadsheet/toolchain/c16-runtime/rt-strncmp.obj",
+      "bytes": 259,
+      "sha256": "2646e88b15bec279d6adb47f4420a005cab7d2b0143f840d1b53a5d4d7fae50f",
+      "kind": "cached_freestanding_runtime_object"
+    },
+    {
+      "path": "spreadsheet/toolchain/c16-runtime/rt-strstr.obj",
+      "bytes": 395,
+      "sha256": "1aac39919b4cbb634f7dcd0021f88e6941fd87ff6f2f10c5430b6bfe7c1ecc3d",
+      "kind": "cached_freestanding_runtime_object"
+    }
+  ],
+  "exclude": [
+    "source/",
+    "sysroot/",
+    "packages/",
+    "watcom286/",
+    "python-deps/",
+    "build-gcc32/",
+    "app-objects/",
+    "app-resources/",
+    "host-tests/",
+    "multiframe-proof/*.obj",
+    "multiframe-proof/*.exe",
+    "multiframe-proof/*.map",
+    "multiframe-proof/*.lnk",
+    "proof/geos.geo",
+    "proof/geos.ldf"
+  ],
+  "external_inputs": "See SOURCE-PACKAGE.md",
+  "runtime_license": "licenses/OpenWatcom.txt",
+  "tested_native_sha256": "84bbfe624108f129281de28fc9c79b0773f58d3fa47227feb9062ee1e422eb87",
+  "tested_C_mz_sha256": "7417e27cf26222f2fbd4772aba78b447d9a32059f9fc5410cca36c29f7f9b010"
+}

@@ -1,0 +1,92 @@
+{
+  "verification_date": "2026-10-20",
+  "host_checks": 2774,
+  "optimized_c89": "passed with -O2 -std=c89 -pedantic -Wall -Wextra -Werror",
+  "address_undefined_sanitizers": "passed; leak scanning disabled for sandbox process-metadata restriction",
+  "sources": {
+    "wq1.h": "c09d256516f4eb4ccc2a2a0106a2ed4e7e10c0c7b536887ddce7e4d0b1091c33",
+    "wq1.c": "2c64be92e067263629bb17fd4fb57ef37befcb4222ec63d81ac0286b57b5da3b",
+    "wq1_formula.c": "10860f9628eec281c76f2c0dbda1e0835f38ea21985bb4a918fed663b9f3afed",
+    "test_wq1.c": "6559cf3b6b472a0595abc8e09ecafaff60f2eefde68f1325a4e328e04a78af83"
+  },
+  "supplied_imports": [
+    {
+      "file": "LOAN.WQ1",
+      "cells": 71,
+      "formulas": 16,
+      "cached_external": 6,
+      "formats_simplified": 4,
+      "ignored_records": 152
+    },
+    {
+      "file": "BUDGET.WQ1",
+      "cells": 85,
+      "formulas": 7,
+      "cached_external": 0,
+      "formats_simplified": 0,
+      "ignored_records": 46
+    },
+    {
+      "file": "INCOME.WQ1",
+      "cells": 69,
+      "formulas": 10,
+      "cached_external": 0,
+      "formats_simplified": 0,
+      "ignored_records": 49
+    },
+    {
+      "file": "BALANCE.WQ1",
+      "cells": 103,
+      "formulas": 16,
+      "cached_external": 0,
+      "formats_simplified": 0,
+      "ignored_records": 50
+    }
+  ],
+  "native_viewer": {
+    "prior_696_byte_fixture": "passed",
+    "prior_sha256": "7fab965a6cb22d84c50feac6c7bd7b09285771ae2f8622d9305190f3bb907f52",
+    "prior_screenshot": "runtime/wq1-canonical-demo/action-03-opened.png",
+    "final_648_byte_fixture": "passed exact-hash native Viewer import/display",
+    "final_sha256": "fd693224b740ca33c794873a4b6f2b34c844cfdc00d0f24fd89a0d443d68e60a",
+    "final_screenshot": "runtime/wq1-frozen-demo99/action-03-opened.png",
+    "scope": "Original supplied Ensemble 1.2 Viewer shows DEMO labels and all eight expected cached numeric formula results; independent LibreOffice verification establishes editable expressions."
+  },
+  "independent_reader": {
+    "reader": "LibreOffice WQ1 import, followed by XLSX export",
+    "files": {
+      "DEMO": {
+        "sha256": "fd693224b740ca33c794873a4b6f2b34c844cfdc00d0f24fd89a0d443d68e60a",
+        "bytes": 648,
+        "imported_cells": 17,
+        "imported_formulas": 8
+      },
+      "ROUND1": {
+        "sha256": "f2d32c57af72d876fa58f8c41cfdd153568e0938355e20819825b13b4d7837aa",
+        "bytes": 2525,
+        "imported_cells": 71,
+        "imported_formulas": 15
+      },
+      "ROUND2": {
+        "sha256": "c604be0471d3c6f8c7ec60940c8127762442937671f3601f60886c282fb32188",
+        "bytes": 1880,
+        "imported_cells": 85,
+        "imported_formulas": 7
+      },
+      "ROUND3": {
+        "sha256": "622f2b21237d2dd2566fbf2a5c9b06cea976b36f75851bc1440456411454f0dc",
+        "bytes": 1547,
+        "imported_cells": 69,
+        "imported_formulas": 10
+      },
+      "ROUND4": {
+        "sha256": "75b2727d4a883a39ed640c55a6a525272ca6af8a56b2c47e212f059f216956ef",
+        "bytes": 2293,
+        "imported_cells": 103,
+        "imported_formulas": 16
+      }
+    },
+    "checks": "All expected cell counts, formula counts, DEMO expressions/values/text and LOAN raw PMT/date formulas passed."
+  },
+  "native_application_export": "native-export-validation.json"
+}

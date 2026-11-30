@@ -1,0 +1,20 @@
+{
+  "native_geode_sha256": "84bbfe624108f129281de28fc9c79b0773f58d3fa47227feb9062ee1e422eb87",
+  "c_mz_sha256": "7417e27cf26222f2fbd4772aba78b447d9a32059f9fc5410cca36c29f7f9b010",
+  "instructions": 12401137,
+  "native_kernel_DF_poison_events": 15385,
+  "native_DFSeen": 1,
+  "native_DFCount": 8352,
+  "actual_C_entries_checked_forward": 10785,
+  "kernel_calls_are_mocks": true,
+  "actual_native_bridge_executed": true,
+  "checks": [
+    "Native graphics/file/heap/VM returns may set DF while retaining API results and carry",
+    "Every observed exported C entry sees forward direction",
+    "Native Copy creates graphics and native Save/Read preserve cell data",
+    "Native filename extension scan stays forward after an object-message return",
+    "Read and Write carry errors remain failures after ABI direction repair",
+    "Allocation carry failure aborts Copy without registering a partial transfer",
+    "Native helper records observed DF and all application heap blocks are released"
+  ]
+}

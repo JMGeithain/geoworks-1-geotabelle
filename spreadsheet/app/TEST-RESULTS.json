@@ -1,0 +1,136 @@
+{
+  "scope": "Historical release 0.1 host backend integration only. Counts, commands and source hashes are retained as executed on 2026-10-20; these commands are not current 0.2 build instructions. Native GEOS UI/document-controller execution is outside this report.",
+  "date": "2026-10-20",
+  "runs": [
+    {
+      "kind": "optimized",
+      "compile_command": [
+        "gcc",
+        "-std=c89",
+        "-pedantic",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DSHEET_NO_LIBM",
+        "-O2",
+        "spreadsheet/engine/sheet.c",
+        "spreadsheet/wq1/wq1.c",
+        "spreadsheet/wq1/wq1_formula.c",
+        "spreadsheet/chart/chart.c",
+        "spreadsheet/chart/chart_sheet.c",
+        "spreadsheet/app/app.c",
+        "spreadsheet/app/native_file.c",
+        "spreadsheet/app/test_app.c",
+        "-o",
+        "spreadsheet/app/test_app"
+      ],
+      "compile_exit": 0,
+      "run_exit": 0,
+      "output": "application integration: 4317 checks; 0 failures; sizeof(AppState)=53864; allocations=570/releases=570",
+      "diagnostics": ""
+    },
+    {
+      "kind": "asan_ubsan",
+      "compile_command": [
+        "gcc",
+        "-std=c89",
+        "-pedantic",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DSHEET_NO_LIBM",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "spreadsheet/engine/sheet.c",
+        "spreadsheet/wq1/wq1.c",
+        "spreadsheet/wq1/wq1_formula.c",
+        "spreadsheet/chart/chart.c",
+        "spreadsheet/chart/chart_sheet.c",
+        "spreadsheet/app/app.c",
+        "spreadsheet/app/native_file.c",
+        "spreadsheet/app/test_app.c",
+        "spreadsheet/engine/test_sanitizer_options.c",
+        "-o",
+        "spreadsheet/app/test_app_sanitize"
+      ],
+      "compile_exit": 0,
+      "run_exit": 0,
+      "output": "application integration: 4317 checks; 0 failures; sizeof(AppState)=53864; allocations=570/releases=570",
+      "diagnostics": "==47==WARNING: reading executable name failed with errno 2, some stack frames may not be symbolized\n==47==WARNING: reading executable name failed with errno 2, some stack frames may not be symbolized\n"
+    },
+    {
+      "kind": "native_limits_optimized",
+      "compile_command": [
+        "gcc",
+        "-std=c89",
+        "-pedantic",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DSHEET_NO_LIBM",
+        "-O2",
+        "-DSHEET_MAX_EVAL_DEPTH=12",
+        "-DSHEET_MAX_PARSE_DEPTH=16",
+        "spreadsheet/engine/sheet.c",
+        "spreadsheet/wq1/wq1.c",
+        "spreadsheet/wq1/wq1_formula.c",
+        "spreadsheet/chart/chart.c",
+        "spreadsheet/chart/chart_sheet.c",
+        "spreadsheet/app/app.c",
+        "spreadsheet/app/native_file.c",
+        "spreadsheet/app/test_app.c",
+        "-o",
+        "spreadsheet/app/test_app_native_limits"
+      ],
+      "compile_exit": 0,
+      "run_exit": 0,
+      "output": "application integration: 4317 checks; 0 failures; sizeof(AppState)=53864; allocations=570/releases=570",
+      "diagnostics": ""
+    }
+  ],
+  "covered": [
+    "Pointer and keyboard cell editing, dependency recalculation, cancellation",
+    "F2 editing retains literal text and unchanged imported cached formulas",
+    "Range drag and column/line chart adapters and painter callbacks",
+    "Native GSS save/load preserves chart configuration and numeric formats",
+    "Every truncated byte prefix of generated GSS and WQ1 files fails transactionally",
+    "Malformed header, allocation failure and failed-write handling",
+    "WQ1 import followed by native GSS save/load",
+    "Cached text formula pointers rebased into owning sheet after temporary workspace is poisoned and freed",
+    "Save preflight rejects invalid native or WQ1 workbooks before writing any stream bytes"
+  ],
+  "sanitizer_limit": "Only LeakSanitizer process/proc scanning disabled through test-only hook; ASan and UBSan remain enabled. Explicit load allocation/release counts balance.",
+  "source_sha256": {
+    "spreadsheet/engine/sheet.c": "8521a1dfae166d109c32714febf5bd5263edad7ccb53c1fb467bbd1e2db5b2cc",
+    "spreadsheet/wq1/wq1.c": "2c64be92e067263629bb17fd4fb57ef37befcb4222ec63d81ac0286b57b5da3b",
+    "spreadsheet/wq1/wq1_formula.c": "10860f9628eec281c76f2c0dbda1e0835f38ea21985bb4a918fed663b9f3afed",
+    "spreadsheet/chart/chart.c": "95431e6104955cef63af7759b638b167b8e537c24654b0ffc3eacb59f9738f31",
+    "spreadsheet/chart/chart_sheet.c": "5d6d119913470894088eccd2910de7e564fd0fd1ea98d36f6b4957a66117aa88",
+    "spreadsheet/app/app.c": "53157f47636e50d1424124fdc9056ad7babd57f2def47bccc3752bbec5daec04",
+    "spreadsheet/app/native_file.c": "e64b086dbd1fb706e4fba5e3f145b421fbe49001bb03b3f1df07c8b2c9f20895",
+    "spreadsheet/app/test_app.c": "71f6c132bdb49d3576290201abc45f3196977d43539badc7057e98890d05f4bc"
+  },
+  "text_only_followups": [
+    {
+      "date": "2026-10-20",
+      "source": "spreadsheet/app/app.c",
+      "previous_tested_sha256": "bbf5d1b1cfaa3217c8ce8f05544c2c05c099fe6eff6c16044cb9e652a89e4c6e",
+      "current_sha256": "d04a3016f75c767750e971932b82ee3160ce8facf0af908927c22d972d7946cd",
+      "change": "app_init status text now describes double-click editing because the native File Cabinet consumes F2 globally. No C behavior changed.",
+      "validation": "Metadata-only refresh per root request; optimized, sanitizer and native-limit test results above are from the preceding behavioral source. Double-click editing was independently verified in native runtime by the runtime agent."
+    },
+    {
+      "date": "2026-10-20",
+      "source": "spreadsheet/app/app.c",
+      "previous_sha256": "d04a3016f75c767750e971932b82ee3160ce8facf0af908927c22d972d7946cd",
+      "current_sha256": "53157f47636e50d1424124fdc9056ad7babd57f2def47bccc3752bbec5daec04",
+      "change": "app_load_stream failure status now says \"No partial workbook was imported\" because the native FileBox can close the previous document before Read; the C transaction behavior is unchanged.",
+      "validation": "Metadata-only refresh per root request; no tests repeated after this status-text-only edit."
+    }
+  ],
+  "release": "0.1",
+  "historical": true,
+  "current_report": "spreadsheet/app/TEST-RESULTS-v02.json"
+}

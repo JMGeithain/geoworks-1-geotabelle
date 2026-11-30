@@ -1,0 +1,95 @@
+{
+  "repository": "https://github.com/bluewaysw/pcgeos",
+  "commit": "caa9b436a7e870ca405c68c0a1ac1091f929f2a1",
+  "license": "Apache-2.0",
+  "scope": "The following linked C translation files retain upstream Apache-2.0 terms. GeoSheet MIT does not replace them. Independently authored files retain their separately stated licenses.",
+  "original_license": "originals/LICENSE.txt",
+  "notice": "NOTICE.txt",
+  "linked_code": [
+    {
+      "destination": "engine/sheet_edit.c",
+      "license": "Apache-2.0",
+      "routines": [
+        {
+          "upstream_path": "Library/Spreadsheet/Spreadsheet/spreadsheetPaste.asm",
+          "upstream_routine": "PasteCheckOffEdge",
+          "destination_routine": "sheet_paste_extent",
+          "upstream_git_blob": "bd12d4a143823048648c4aa8cc3bdcbd6edd44a7",
+          "upstream_sha256": "44cfa0c8ad682230da55b7ea76479bc539dce503f57341b5e90c8801570d450a"
+        },
+        {
+          "upstream_path": "Library/Spreadsheet/Spreadsheet/spreadsheetPaste.asm",
+          "upstream_routine": "PasteCheckShapeCompatibility",
+          "destination_routine": "sheet_paste_shape",
+          "upstream_git_blob": "bd12d4a143823048648c4aa8cc3bdcbd6edd44a7",
+          "upstream_sha256": "44cfa0c8ad682230da55b7ea76479bc539dce503f57341b5e90c8801570d450a"
+        },
+        {
+          "upstream_path": "Library/Parse/parseEval.asm",
+          "upstream_routine": "AdjustForRelativeReference",
+          "destination_routine": "relocate_dimension",
+          "upstream_git_blob": "90a5473190b1506562dd8d20f9ead668bb751000",
+          "upstream_sha256": "ca2ceb6fa946528eefb9f4329ab6e7a61d5f500268e9d2c1997019b5a0288e0f"
+        },
+        {
+          "upstream_path": "Library/Parse/parseFormat.asm",
+          "upstream_routine": "FormatCellReference",
+          "destination_routine": "translated_reference",
+          "upstream_git_blob": "286c80e1cb9ce5dde922ebd60166522677d7b689",
+          "upstream_sha256": "61b559183e7fa5d0a3b197491cfe3785f4b64f5f8fba6c80983a1dd334623a34"
+        }
+      ],
+      "sha256": "4c23db6916f8837aec8c553994d25e2aafd90555b2275886d64558907bea6134"
+    },
+    {
+      "destination": "chart/chart.c",
+      "license": "Apache-2.0",
+      "routines": [
+        {
+          "upstream_path": "Library/Chart/Series/seriesColumn.asm",
+          "upstream_routine": "ColumnGetPosition / BarGetPosition",
+          "destination_routine": "group_edges",
+          "upstream_git_blob": "8d667ded17a93317791b27957efbdd22e4f474df",
+          "upstream_sha256": "d80d55f89e7b6a90d2c95935831a041d54c3d0fba5748149c19a8674121b6cbc"
+        },
+        {
+          "upstream_path": "Library/Chart/Series/seriesScatter.asm",
+          "upstream_routine": "ScatterGetPointPosition",
+          "destination_routine": "analyze / chart_draw XY pairing",
+          "upstream_git_blob": "9ca11433ab6103d274c9805d5b175476d96b7a31",
+          "upstream_sha256": "dfe6ce461e2b48976dec1b6996d5918b65fb59203a7d40426bbf861c1fd483d2"
+        },
+        {
+          "upstream_path": "Library/Chart/Series/seriesArea.asm",
+          "upstream_routine": "AreaSetPrevPoint",
+          "destination_routine": "area_segment",
+          "upstream_git_blob": "61fd720cc1f2681cc799751293bec75e3f27741a",
+          "upstream_sha256": "29cb52c5148887ff7059dc8a5a404c56afb25b5a09277dd188ec2065b4f3767e"
+        },
+        {
+          "upstream_path": "Library/Chart/Series/seriesPie.asm",
+          "upstream_routine": "PieRealize / getAngle",
+          "destination_routine": "pie_angles",
+          "upstream_git_blob": "9e722c31d0a9ecefb6e39df523c415bf9b4f5ca8",
+          "upstream_sha256": "3a12bf4cf0bbd80888886d7e10b52f3f352c9dbe1c6cd8613b85535e7f61d886"
+        },
+        {
+          "upstream_path": "Library/Chart/Series/seriesPie.asm",
+          "upstream_routine": "NormalizeAngle",
+          "destination_routine": "normalize_angle",
+          "upstream_git_blob": "9e722c31d0a9ecefb6e39df523c415bf9b4f5ca8",
+          "upstream_sha256": "3a12bf4cf0bbd80888886d7e10b52f3f352c9dbe1c6cd8613b85535e7f61d886"
+        }
+      ],
+      "sha256": "a7a0164e70f5facc3d6c28a4f2eb52f54b13151be2c5c28d5bd15dbb43e1a679"
+    }
+  ],
+  "native_artwork_provenance": "Original icon/toolbar source files are pinned in UPSTREAM-MANIFEST.json; native builder owns final converted-asset manifest.",
+  "verification": {
+    "engine_edit_checks": 107,
+    "chart_checks": 155,
+    "optimized_C89": "pass",
+    "ASan_UBSan": "pass",
+    "native_C16_compile": "pass; final application link/runtime verified by parent separately"
+  }
+}

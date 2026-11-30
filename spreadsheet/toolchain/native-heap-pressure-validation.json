@@ -1,0 +1,21 @@
+{
+  "native_geode_sha256": "84bbfe624108f129281de28fc9c79b0773f58d3fa47227feb9062ee1e422eb87",
+  "c_mz_sha256": "7417e27cf26222f2fbd4772aba78b447d9a32059f9fc5410cca36c29f7f9b010",
+  "instructions": 349380,
+  "app_state_bytes": 52932,
+  "A1_clipboard_bytes": 184,
+  "additional_ordinary_heap_budget": 1024,
+  "allocation_failures_exercised": 2,
+  "initial_required_state_flags": 24656,
+  "fallible_clipboard_flags": 16464,
+  "actual_native_bridge_executed": true,
+  "kernel_calls_are_mocks": true,
+  "checks": [
+    "Copy A1 allocates under 1KB and publishes native graphics",
+    "Locked callback allocations permit carry failure instead of NO_ERR",
+    "Full Undo snapshot rejects insufficient memory without changing the sheet",
+    "Failed replacement Copy retains previous clipboard and publishes no partial item",
+    "Previous clipboard survives New and pastes after memory pressure is relieved",
+    "Native Close releases all ordinary application heap blocks"
+  ]
+}

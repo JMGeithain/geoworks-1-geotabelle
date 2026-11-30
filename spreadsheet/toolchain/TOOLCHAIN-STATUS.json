@@ -1,0 +1,1280 @@
+{
+  "format_version": 2,
+  "working_host_tools": {
+    "esp": "fb8961cb20ceeea9c6871c0159a87a2628cfea5f18bb810ad1e4a700328cb842",
+    "glue": "ce3d7a25d182ad845848c9c08fae7f39c287f07e77d200fba15b9938ec6ee91b"
+  },
+  "native_kernel_probe": {
+    "file": "proof/tiny-kernel.geo",
+    "kernel_protocol": [
+      622,
+      3
+    ],
+    "kernel_FAR_PTR_ordinal": 159
+  },
+  "native_C_core": {
+    "mz_sha256": "7417e27cf26222f2fbd4772aba78b447d9a32059f9fc5410cca36c29f7f9b010",
+    "converted_native_relocations": 1692,
+    "resources": [
+      {
+        "id": 11,
+        "bytes": 52256
+      },
+      {
+        "id": 12,
+        "bytes": 3632
+      },
+      {
+        "id": 14,
+        "bytes": 30128
+      }
+    ],
+    "app_state_size": 52932,
+    "SS_ne_DS": true,
+    "x87_executed": false,
+    "DOS_or_BIOS_interrupts_executed": false,
+    "instructions": 561307,
+    "C_CODE_frames": 2,
+    "heap_allocations": 1,
+    "heap_releases": 1,
+    "results": [
+      {
+        "formula": "=SUM(A1:A2)*2",
+        "A1": "5",
+        "A2": "7",
+        "display": "24"
+      },
+      {
+        "operation": "app_character + Enter changes A1 and recalculates",
+        "A1": "2",
+        "A3": "18"
+      },
+      {
+        "formula": "=1/0",
+        "display": "#DIV/0!",
+        "expected": "#DIV/0!"
+      },
+      {
+        "formula": "=1e300*1e300",
+        "display": "#NUM!",
+        "expected": "#NUM!"
+      },
+      {
+        "formula": "=SQRT(-1)",
+        "display": "#NUM!",
+        "expected": "#NUM!"
+      },
+      {
+        "formula": "=B5",
+        "display": "#CYCLE!",
+        "expected": "#CYCLE!"
+      },
+      {
+        "formula": "=B4",
+        "display": "#CYCLE!",
+        "expected": "#CYCLE!"
+      },
+      {
+        "formula": "=(2^-3)*1000",
+        "display": "125",
+        "expected": "125"
+      },
+      {
+        "formula": "=ROUND(12.345,2)",
+        "display": "12.35",
+        "expected": "12.35"
+      },
+      {
+        "formula": "=MOD(-7,3)",
+        "display": "2",
+        "expected": "2"
+      },
+      {
+        "formula": "=SQRT(9)",
+        "display": "3",
+        "expected": "3"
+      },
+      {
+        "formula": "=2^0.5",
+        "display": "#NUM!",
+        "expected": "#NUM!"
+      },
+      {
+        "formula": "=IF(0,1/0,7)",
+        "display": "7",
+        "expected": "7"
+      },
+      {
+        "formula": "-0.125",
+        "display": "-0.125",
+        "expected": "-0.125"
+      }
+    ]
+  },
+  "native_process_layout": {
+    "data_size": 1536,
+    "stack_size": 32768,
+    "native_globals": {
+      "Window": 512,
+      "GState": 514,
+      "ReadResult": 516,
+      "StateSeg": 518,
+      "StateHandle": 520,
+      "NeedsPaint": 522,
+      "DFSeen": 524,
+      "DFCount": 526,
+      "Host": 528,
+      "Painter": 592,
+      "DocHandle": 656,
+      "DocChunk": 658,
+      "Dirty": 660,
+      "FileFormat": 662,
+      "Records": 672,
+      "Filename": 896,
+      "ClipFile": 768,
+      "ClipBlock": 770,
+      "ClipHeader": 772,
+      "ClipLock": 774,
+      "ClipWidth": 776,
+      "ClipHeight": 778,
+      "ClipOwner": 780,
+      "ClipOldState": 782,
+      "ReadActive": 784
+    },
+    "bridge_code_bytes": 4095,
+    "c_code_bytes": 82384,
+    "c_data_bytes": 3632
+  },
+  "selected_runtime_members": [
+    {
+      "module": "fdc086.asm",
+      "object": "rt-fdc086.obj"
+    },
+    {
+      "module": "fdi4086.asm",
+      "object": "rt-fdi4086.obj"
+    },
+    {
+      "module": "fdn086.asm",
+      "object": "rt-fdn086.obj"
+    },
+    {
+      "module": "i4d.asm",
+      "object": "rt-i4d.obj"
+    },
+    {
+      "module": "i4fd086.asm",
+      "object": "rt-i4fd086.obj"
+    },
+    {
+      "module": "i4m.asm",
+      "object": "rt-i4m.obj"
+    },
+    {
+      "module": "memchr.c",
+      "object": "rt-memchr.obj"
+    },
+    {
+      "module": "memcmp.c",
+      "object": "rt-memcmp.obj"
+    },
+    {
+      "module": "memcpy.c",
+      "object": "rt-memcpy.obj"
+    },
+    {
+      "module": "memmove.c",
+      "object": "rt-memmove.obj"
+    },
+    {
+      "module": "strcmp.c",
+      "object": "rt-strcmp.obj"
+    },
+    {
+      "module": "strcpy.c",
+      "object": "rt-strcpy.obj"
+    },
+    {
+      "module": "strlen.c",
+      "object": "rt-strlen.obj"
+    },
+    {
+      "module": "strncat.c",
+      "object": "rt-strncat.obj"
+    },
+    {
+      "module": "strncpy.c",
+      "object": "rt-strncpy.obj"
+    },
+    {
+      "module": "strcat.c",
+      "object": "rt-strcat.obj"
+    },
+    {
+      "module": "strncmp.c",
+      "object": "rt-strncmp.obj"
+    },
+    {
+      "module": "strstr.c",
+      "object": "rt-strstr.obj"
+    }
+  ],
+  "multi_frame_conversion": {
+    "mz_sha256": "a03ae831d5fa55ea77bcc45014bb74a4454a13b639c5eabef6ef663a35db70f1",
+    "code_frames": [
+      {
+        "frame": 0,
+        "offset_start": 0,
+        "offset_end": 32029,
+        "segments": [
+          "CodeOne"
+        ],
+        "resource": 11,
+        "start": 0,
+        "end": 32029
+      },
+      {
+        "frame": 2001,
+        "offset_start": 14,
+        "offset_end": 32018,
+        "segments": [
+          "CodeTwo"
+        ],
+        "resource": 14,
+        "start": 32030,
+        "end": 64034
+      },
+      {
+        "frame": 4002,
+        "offset_start": 2,
+        "offset_end": 32006,
+        "segments": [
+          "CodeThree"
+        ],
+        "resource": 15,
+        "start": 64034,
+        "end": 96038
+      }
+    ],
+    "resources": [
+      {
+        "resource": 11,
+        "bytes": 32032,
+        "relocations": 2
+      },
+      {
+        "resource": 12,
+        "bytes": 16,
+        "relocations": 1
+      },
+      {
+        "resource": 14,
+        "bytes": 32032,
+        "relocations": 0
+      },
+      {
+        "resource": 15,
+        "bytes": 32016,
+        "relocations": 0
+      }
+    ],
+    "symbols": {
+      "_probe_entry": {
+        "resource": 11,
+        "offset": 0
+      },
+      "_probe_second": {
+        "resource": 14,
+        "offset": 14
+      },
+      "_probe_third": {
+        "resource": 15,
+        "offset": 2
+      },
+      "_probe_word": {
+        "resource": 12,
+        "offset": 6
+      },
+      "_probe_ptr": {
+        "resource": 12,
+        "offset": 8
+      }
+    },
+    "instructions": 13,
+    "result": "0x357e",
+    "checks": [
+      "ThreeCODE frames above64KiB become R11/R14/R15",
+      "Data staysR12 and native document R13 is reserved",
+      "Far code pointer in data callsR14",
+      "Direct far call reachesR15",
+      "Independent SS and DS; code/data native segment fixups applied"
+    ]
+  },
+  "host_integration": [
+    {
+      "test": "test_app",
+      "compile": [
+        "cc",
+        "-O2",
+        "-std=c89",
+        "-pedantic",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DSHEET_NO_LIBM",
+        "-DSHEET_MAX_EVAL_DEPTH=12",
+        "-DSHEET_MAX_PARSE_DEPTH=16",
+        "spreadsheet/engine/sheet.c",
+        "spreadsheet/engine/sheet_edit.c",
+        "spreadsheet/wq1/wq1.c",
+        "spreadsheet/wq1/wq1_formula.c",
+        "spreadsheet/chart/chart.c",
+        "spreadsheet/chart/chart_sheet.c",
+        "spreadsheet/app/native_file.c",
+        "spreadsheet/app/app.c",
+        "spreadsheet/app/app_edit.c",
+        "spreadsheet/viewer/eps.c",
+        "spreadsheet/app/test_app.c",
+        "-lm",
+        "-o",
+        "/workspace/scratch/64c5f5de5afa/spreadsheet/toolchain/host-tests/test_app"
+      ],
+      "returncode": 0,
+      "output": "application integration: 10214 checks; 0 failures; sizeof(AppState)=56560; allocations=1313/releases=1313\n",
+      "sources_sha256": {
+        "spreadsheet/app/app.c": "58012f26c8f9eb8ec7ef9b751639c210799454e3d3b91e2e35f77e432e21b2ba",
+        "spreadsheet/app/app.h": "134e496f65d99a3301beb44544f58e4a8bb5831ceb879dcbd21a97a6b5909aab",
+        "spreadsheet/app/app_edit.c": "711ee767f4aa88e916c3e7d43af7c169779beedc3c23b1c17b85be248d77f876",
+        "spreadsheet/app/app_edit.h": "8e7cc9be96f9e1cad880f5cbf0a52fd0abcf70e8374120a80e26ed2c6eaec386",
+        "spreadsheet/app/native_file.c": "35fca70329156ec3f9193966e1f3136ed0ced0aaef904c285780ab7533509cc0",
+        "spreadsheet/app/native_file.h": "5dcaddbad0a6ed25984545c682f93214ffce350e8741f87c9120c7291e49b749",
+        "spreadsheet/app/paint_grid.inc": "12124197ab4d7d29cbc86dd617e83aefccfc3d73f46aad8ef7fc52cd60eae351",
+        "spreadsheet/app/test_app.c": "5be148ed97aad026a4899e72ff3fa529f57a3023040b86cddfebb2371fd6eddb",
+        "spreadsheet/chart/chart.c": "a7a0164e70f5facc3d6c28a4f2eb52f54b13151be2c5c28d5bd15dbb43e1a679",
+        "spreadsheet/chart/chart.h": "a412b0fd3cb7e5cd108e48e7fd7889b33dcaf2c8cfc416e3d06a77c014a20500",
+        "spreadsheet/chart/chart_sheet.c": "5d6d119913470894088eccd2910de7e564fd0fd1ea98d36f6b4957a66117aa88",
+        "spreadsheet/chart/chart_sheet.h": "29a3c8b3931966152a0bd87ff8948b5a897ef6c10623e1a580e3220e1250c2a3",
+        "spreadsheet/engine/sheet.c": "0bdef45d0b302e66166be84010f359cc08fe2f82860e8025e8327d15a5f861a0",
+        "spreadsheet/engine/sheet.h": "fb49125052642e39abde9f655c61833c70f4b722d9954f47cad030a728d02d91",
+        "spreadsheet/engine/sheet_edit.c": "4c23db6916f8837aec8c553994d25e2aafd90555b2275886d64558907bea6134",
+        "spreadsheet/viewer/eps.c": "f78d3ebde8387dd77925f907857701daf26cf4c05eb58656b54d8fa39d82e51a",
+        "spreadsheet/viewer/eps.h": "3a54c20bf36d4e2d2f6f413bfb7672846f021e99443d36f1b4d6cb46e4ab4de3",
+        "spreadsheet/wq1/wq1.c": "5490c8f9da81b68ea01346b65305ab72d70741a526478b8419e3c3498b65014d",
+        "spreadsheet/wq1/wq1.h": "0a3c54c7f5ed35e33ac17d25ad0521606a4ffccd7fa1db4e4c234e8854cb837c",
+        "spreadsheet/wq1/wq1_formula.c": "85655cdd98b6f8d544d7788110e1650e0edfb2086b161bb9e5c52a1e7223e6cf"
+      },
+      "address_undefined_sanitizers": false,
+      "ASAN_OPTIONS": null,
+      "leak_scanner_disable_hook": []
+    },
+    {
+      "test": "test_native_v2",
+      "compile": [
+        "cc",
+        "-O2",
+        "-std=c89",
+        "-pedantic",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DSHEET_NO_LIBM",
+        "-DSHEET_MAX_EVAL_DEPTH=12",
+        "-DSHEET_MAX_PARSE_DEPTH=16",
+        "spreadsheet/engine/sheet.c",
+        "spreadsheet/engine/sheet_edit.c",
+        "spreadsheet/wq1/wq1.c",
+        "spreadsheet/wq1/wq1_formula.c",
+        "spreadsheet/chart/chart.c",
+        "spreadsheet/chart/chart_sheet.c",
+        "spreadsheet/app/native_file.c",
+        "spreadsheet/app/app.c",
+        "spreadsheet/app/app_edit.c",
+        "spreadsheet/viewer/eps.c",
+        "spreadsheet/app/test_native_v2.c",
+        "-lm",
+        "-o",
+        "/workspace/scratch/64c5f5de5afa/spreadsheet/toolchain/host-tests/test_native_v2"
+      ],
+      "returncode": 0,
+      "output": "38 checks, 0 failures\n",
+      "sources_sha256": {
+        "spreadsheet/app/app.c": "58012f26c8f9eb8ec7ef9b751639c210799454e3d3b91e2e35f77e432e21b2ba",
+        "spreadsheet/app/app.h": "134e496f65d99a3301beb44544f58e4a8bb5831ceb879dcbd21a97a6b5909aab",
+        "spreadsheet/app/app_edit.c": "711ee767f4aa88e916c3e7d43af7c169779beedc3c23b1c17b85be248d77f876",
+        "spreadsheet/app/app_edit.h": "8e7cc9be96f9e1cad880f5cbf0a52fd0abcf70e8374120a80e26ed2c6eaec386",
+        "spreadsheet/app/native_file.c": "35fca70329156ec3f9193966e1f3136ed0ced0aaef904c285780ab7533509cc0",
+        "spreadsheet/app/native_file.h": "5dcaddbad0a6ed25984545c682f93214ffce350e8741f87c9120c7291e49b749",
+        "spreadsheet/app/paint_grid.inc": "12124197ab4d7d29cbc86dd617e83aefccfc3d73f46aad8ef7fc52cd60eae351",
+        "spreadsheet/app/test_native_v2.c": "d59b789d357734ad246aefeb7b195cf157362c5ee2f411273eb56fc156bb96e7",
+        "spreadsheet/chart/chart.c": "a7a0164e70f5facc3d6c28a4f2eb52f54b13151be2c5c28d5bd15dbb43e1a679",
+        "spreadsheet/chart/chart.h": "a412b0fd3cb7e5cd108e48e7fd7889b33dcaf2c8cfc416e3d06a77c014a20500",
+        "spreadsheet/chart/chart_sheet.c": "5d6d119913470894088eccd2910de7e564fd0fd1ea98d36f6b4957a66117aa88",
+        "spreadsheet/chart/chart_sheet.h": "29a3c8b3931966152a0bd87ff8948b5a897ef6c10623e1a580e3220e1250c2a3",
+        "spreadsheet/engine/sheet.c": "0bdef45d0b302e66166be84010f359cc08fe2f82860e8025e8327d15a5f861a0",
+        "spreadsheet/engine/sheet.h": "fb49125052642e39abde9f655c61833c70f4b722d9954f47cad030a728d02d91",
+        "spreadsheet/engine/sheet_edit.c": "4c23db6916f8837aec8c553994d25e2aafd90555b2275886d64558907bea6134",
+        "spreadsheet/viewer/eps.c": "f78d3ebde8387dd77925f907857701daf26cf4c05eb58656b54d8fa39d82e51a",
+        "spreadsheet/viewer/eps.h": "3a54c20bf36d4e2d2f6f413bfb7672846f021e99443d36f1b4d6cb46e4ab4de3",
+        "spreadsheet/wq1/wq1.c": "5490c8f9da81b68ea01346b65305ab72d70741a526478b8419e3c3498b65014d",
+        "spreadsheet/wq1/wq1.h": "0a3c54c7f5ed35e33ac17d25ad0521606a4ffccd7fa1db4e4c234e8854cb837c",
+        "spreadsheet/wq1/wq1_formula.c": "85655cdd98b6f8d544d7788110e1650e0edfb2086b161bb9e5c52a1e7223e6cf"
+      },
+      "address_undefined_sanitizers": false,
+      "ASAN_OPTIONS": null,
+      "leak_scanner_disable_hook": []
+    }
+  ],
+  "host_address_undefined_sanitizers": [
+    {
+      "test": "test_app",
+      "compile": [
+        "cc",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-std=c89",
+        "-pedantic",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DSHEET_NO_LIBM",
+        "-DSHEET_MAX_EVAL_DEPTH=12",
+        "-DSHEET_MAX_PARSE_DEPTH=16",
+        "spreadsheet/engine/sheet.c",
+        "spreadsheet/engine/sheet_edit.c",
+        "spreadsheet/wq1/wq1.c",
+        "spreadsheet/wq1/wq1_formula.c",
+        "spreadsheet/chart/chart.c",
+        "spreadsheet/chart/chart_sheet.c",
+        "spreadsheet/app/native_file.c",
+        "spreadsheet/app/app.c",
+        "spreadsheet/app/app_edit.c",
+        "spreadsheet/viewer/eps.c",
+        "spreadsheet/app/test_app.c",
+        "spreadsheet/wq1/tests/sanitizer_config.c",
+        "-lm",
+        "-o",
+        "/workspace/scratch/64c5f5de5afa/spreadsheet/toolchain/host-tests/test_app-sanitized"
+      ],
+      "returncode": 0,
+      "output": "application integration: 10214 checks; 0 failures; sizeof(AppState)=56560; allocations=1313/releases=1313\n==31==WARNING: reading executable name failed with errno 2, some stack frames may not be symbolized\n==31==WARNING: reading executable name failed with errno 2, some stack frames may not be symbolized\n",
+      "sources_sha256": {
+        "spreadsheet/app/app.c": "58012f26c8f9eb8ec7ef9b751639c210799454e3d3b91e2e35f77e432e21b2ba",
+        "spreadsheet/app/app.h": "134e496f65d99a3301beb44544f58e4a8bb5831ceb879dcbd21a97a6b5909aab",
+        "spreadsheet/app/app_edit.c": "711ee767f4aa88e916c3e7d43af7c169779beedc3c23b1c17b85be248d77f876",
+        "spreadsheet/app/app_edit.h": "8e7cc9be96f9e1cad880f5cbf0a52fd0abcf70e8374120a80e26ed2c6eaec386",
+        "spreadsheet/app/native_file.c": "35fca70329156ec3f9193966e1f3136ed0ced0aaef904c285780ab7533509cc0",
+        "spreadsheet/app/native_file.h": "5dcaddbad0a6ed25984545c682f93214ffce350e8741f87c9120c7291e49b749",
+        "spreadsheet/app/paint_grid.inc": "12124197ab4d7d29cbc86dd617e83aefccfc3d73f46aad8ef7fc52cd60eae351",
+        "spreadsheet/app/test_app.c": "5be148ed97aad026a4899e72ff3fa529f57a3023040b86cddfebb2371fd6eddb",
+        "spreadsheet/chart/chart.c": "a7a0164e70f5facc3d6c28a4f2eb52f54b13151be2c5c28d5bd15dbb43e1a679",
+        "spreadsheet/chart/chart.h": "a412b0fd3cb7e5cd108e48e7fd7889b33dcaf2c8cfc416e3d06a77c014a20500",
+        "spreadsheet/chart/chart_sheet.c": "5d6d119913470894088eccd2910de7e564fd0fd1ea98d36f6b4957a66117aa88",
+        "spreadsheet/chart/chart_sheet.h": "29a3c8b3931966152a0bd87ff8948b5a897ef6c10623e1a580e3220e1250c2a3",
+        "spreadsheet/engine/sheet.c": "0bdef45d0b302e66166be84010f359cc08fe2f82860e8025e8327d15a5f861a0",
+        "spreadsheet/engine/sheet.h": "fb49125052642e39abde9f655c61833c70f4b722d9954f47cad030a728d02d91",
+        "spreadsheet/engine/sheet_edit.c": "4c23db6916f8837aec8c553994d25e2aafd90555b2275886d64558907bea6134",
+        "spreadsheet/viewer/eps.c": "f78d3ebde8387dd77925f907857701daf26cf4c05eb58656b54d8fa39d82e51a",
+        "spreadsheet/viewer/eps.h": "3a54c20bf36d4e2d2f6f413bfb7672846f021e99443d36f1b4d6cb46e4ab4de3",
+        "spreadsheet/wq1/tests/sanitizer_config.c": "b8bdc52bc5290099c3fd620d6b6d10393dd901470e7113e63ff86aa5d472432f",
+        "spreadsheet/wq1/wq1.c": "5490c8f9da81b68ea01346b65305ab72d70741a526478b8419e3c3498b65014d",
+        "spreadsheet/wq1/wq1.h": "0a3c54c7f5ed35e33ac17d25ad0521606a4ffccd7fa1db4e4c234e8854cb837c",
+        "spreadsheet/wq1/wq1_formula.c": "85655cdd98b6f8d544d7788110e1650e0edfb2086b161bb9e5c52a1e7223e6cf"
+      },
+      "address_undefined_sanitizers": true,
+      "ASAN_OPTIONS": "",
+      "leak_scanner_disable_hook": [
+        "spreadsheet/wq1/tests/sanitizer_config.c"
+      ]
+    },
+    {
+      "test": "test_native_v2",
+      "compile": [
+        "cc",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-std=c89",
+        "-pedantic",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DSHEET_NO_LIBM",
+        "-DSHEET_MAX_EVAL_DEPTH=12",
+        "-DSHEET_MAX_PARSE_DEPTH=16",
+        "spreadsheet/engine/sheet.c",
+        "spreadsheet/engine/sheet_edit.c",
+        "spreadsheet/wq1/wq1.c",
+        "spreadsheet/wq1/wq1_formula.c",
+        "spreadsheet/chart/chart.c",
+        "spreadsheet/chart/chart_sheet.c",
+        "spreadsheet/app/native_file.c",
+        "spreadsheet/app/app.c",
+        "spreadsheet/app/app_edit.c",
+        "spreadsheet/viewer/eps.c",
+        "spreadsheet/app/test_native_v2.c",
+        "spreadsheet/wq1/tests/sanitizer_config.c",
+        "-lm",
+        "-o",
+        "/workspace/scratch/64c5f5de5afa/spreadsheet/toolchain/host-tests/test_native_v2-sanitized"
+      ],
+      "returncode": 0,
+      "output": "38 checks, 0 failures\n==59==WARNING: reading executable name failed with errno 2, some stack frames may not be symbolized\n==59==WARNING: reading executable name failed with errno 2, some stack frames may not be symbolized\n",
+      "sources_sha256": {
+        "spreadsheet/app/app.c": "58012f26c8f9eb8ec7ef9b751639c210799454e3d3b91e2e35f77e432e21b2ba",
+        "spreadsheet/app/app.h": "134e496f65d99a3301beb44544f58e4a8bb5831ceb879dcbd21a97a6b5909aab",
+        "spreadsheet/app/app_edit.c": "711ee767f4aa88e916c3e7d43af7c169779beedc3c23b1c17b85be248d77f876",
+        "spreadsheet/app/app_edit.h": "8e7cc9be96f9e1cad880f5cbf0a52fd0abcf70e8374120a80e26ed2c6eaec386",
+        "spreadsheet/app/native_file.c": "35fca70329156ec3f9193966e1f3136ed0ced0aaef904c285780ab7533509cc0",
+        "spreadsheet/app/native_file.h": "5dcaddbad0a6ed25984545c682f93214ffce350e8741f87c9120c7291e49b749",
+        "spreadsheet/app/paint_grid.inc": "12124197ab4d7d29cbc86dd617e83aefccfc3d73f46aad8ef7fc52cd60eae351",
+        "spreadsheet/app/test_native_v2.c": "d59b789d357734ad246aefeb7b195cf157362c5ee2f411273eb56fc156bb96e7",
+        "spreadsheet/chart/chart.c": "a7a0164e70f5facc3d6c28a4f2eb52f54b13151be2c5c28d5bd15dbb43e1a679",
+        "spreadsheet/chart/chart.h": "a412b0fd3cb7e5cd108e48e7fd7889b33dcaf2c8cfc416e3d06a77c014a20500",
+        "spreadsheet/chart/chart_sheet.c": "5d6d119913470894088eccd2910de7e564fd0fd1ea98d36f6b4957a66117aa88",
+        "spreadsheet/chart/chart_sheet.h": "29a3c8b3931966152a0bd87ff8948b5a897ef6c10623e1a580e3220e1250c2a3",
+        "spreadsheet/engine/sheet.c": "0bdef45d0b302e66166be84010f359cc08fe2f82860e8025e8327d15a5f861a0",
+        "spreadsheet/engine/sheet.h": "fb49125052642e39abde9f655c61833c70f4b722d9954f47cad030a728d02d91",
+        "spreadsheet/engine/sheet_edit.c": "4c23db6916f8837aec8c553994d25e2aafd90555b2275886d64558907bea6134",
+        "spreadsheet/viewer/eps.c": "f78d3ebde8387dd77925f907857701daf26cf4c05eb58656b54d8fa39d82e51a",
+        "spreadsheet/viewer/eps.h": "3a54c20bf36d4e2d2f6f413bfb7672846f021e99443d36f1b4d6cb46e4ab4de3",
+        "spreadsheet/wq1/tests/sanitizer_config.c": "b8bdc52bc5290099c3fd620d6b6d10393dd901470e7113e63ff86aa5d472432f",
+        "spreadsheet/wq1/wq1.c": "5490c8f9da81b68ea01346b65305ab72d70741a526478b8419e3c3498b65014d",
+        "spreadsheet/wq1/wq1.h": "0a3c54c7f5ed35e33ac17d25ad0521606a4ffccd7fa1db4e4c234e8854cb837c",
+        "spreadsheet/wq1/wq1_formula.c": "85655cdd98b6f8d544d7788110e1650e0edfb2086b161bb9e5c52a1e7223e6cf"
+      },
+      "address_undefined_sanitizers": true,
+      "ASAN_OPTIONS": "",
+      "leak_scanner_disable_hook": [
+        "spreadsheet/wq1/tests/sanitizer_config.c"
+      ]
+    }
+  ],
+  "native_bridge": {
+    "native_geode_sha256": "84bbfe624108f129281de28fc9c79b0773f58d3fa47227feb9062ee1e422eb87",
+    "c_mz_sha256": "7417e27cf26222f2fbd4772aba78b447d9a32059f9fc5410cca36c29f7f9b010",
+    "instructions": 19618010,
+    "max_native_process_stack_bytes": 7918,
+    "SS_ne_C_DS": true,
+    "x87_executed": false,
+    "DOS_BIOS_interrupts_executed": false,
+    "actual_native_bridge_executed": true,
+    "kernel_calls_are_mocks": true,
+    "ES_poisoned_after_allocation_seek_truncate_bounds": true,
+    "grid_operations": 612,
+    "chart_operations": 26,
+    "native_save_bytes": 725,
+    "WQ1_export_bytes": 171,
+    "checks": [
+      "Native OpenApp allocates and initializes far heap state",
+      "Native keyboard methods enter cells and a live formula",
+      "Pending printable/Backspace edits notify DocCtrl4208; Save commits without Enter",
+      "Native expose/painter callbacks draw grid text",
+      "Late popup expose cannot replace document window; only matching ViewClosed clears it",
+      "Native pointer methods select a range; chart callback draws colored bars",
+      "Native DocWrite/DocRead preserve cells, formula and saved chart range",
+      "Save125/129 use the bound document despite unrelated CX/DX callback values",
+      "Native stream callbacks export and reimport WQ1",
+      "Failed import leaves the C workbook unchanged, frees temporary heap and clears native document binding",
+      "Rejected WQ1 save preserves existing bytes and never calls FileTruncate",
+      "Native Close clears workbook and gates editing; Native New restores editing",
+      "Native CloseApp frees application heap"
+    ],
+    "native_kernel_call_counts": {
+      "0": 13,
+      "489": 3,
+      "150": 46,
+      "169": 52,
+      "2": 13,
+      "77": 5,
+      "59": 1103,
+      "211": 18,
+      "446": 3,
+      "366": 2320,
+      "440": 16,
+      "362": 2304,
+      "355": 2086,
+      "336": 2086,
+      "359": 2430,
+      "330": 2430,
+      "346": 4104,
+      "314": 4104,
+      "447": 3,
+      "212": 18,
+      "84": 1,
+      "60": 3,
+      "58": 371
+    },
+    "native_object_message_counts": {
+      "16896": 1,
+      "16828": 14,
+      "16904": 29,
+      "16910": 6,
+      "16829": 2
+    },
+    "native_globals": {
+      "Window": 512,
+      "GState": 514,
+      "ReadResult": 516,
+      "StateSeg": 518,
+      "StateHandle": 520,
+      "NeedsPaint": 522,
+      "DFSeen": 524,
+      "DFCount": 526,
+      "Host": 528,
+      "Painter": 592,
+      "DocHandle": 656,
+      "DocChunk": 658,
+      "Dirty": 660,
+      "FileFormat": 662,
+      "Records": 672,
+      "Filename": 896,
+      "ClipFile": 768,
+      "ClipBlock": 770,
+      "ClipHeader": 772,
+      "ClipLock": 774,
+      "ClipWidth": 776,
+      "ClipHeight": 778,
+      "ClipOwner": 780,
+      "ClipOldState": 782,
+      "ReadActive": 784
+    },
+    "C_CODE_frames": 2,
+    "heap_allocation_calls": 13,
+    "heap_peak_blocks": 3,
+    "font_callback_events": 4624,
+    "UI_library_calls": {}
+  },
+  "native_full_imports": {
+    "native_geode_sha256": "84bbfe624108f129281de28fc9c79b0773f58d3fa47227feb9062ee1e422eb87",
+    "c_mz_sha256": "7417e27cf26222f2fbd4772aba78b447d9a32059f9fc5410cca36c29f7f9b010",
+    "fixtures": [
+      {
+        "file": "spreadsheet/wq1/examples/DEMO.WQ1",
+        "bytes": 648,
+        "sha256": "fd693224b740ca33c794873a4b6f2b34c844cfdc00d0f24fd89a0d443d68e60a",
+        "cells": {
+          "A1": "Month",
+          "B4": "300.75",
+          "B5": "150.375",
+          "B8": "-4",
+          "B9": "0.25",
+          "B10": "-3",
+          "B11": "2",
+          "C2": "00123",
+          "C3": "=literal",
+          "C4": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "U21": "99"
+        }
+      },
+      {
+        "file": "spreadsheet/toolchain/fixtures/native-export742.WQ1",
+        "bytes": 742,
+        "sha256": "3c5146dfdcc166d86f14407578d00859a7664b3391464aec12d9e01a0ecd4d83",
+        "cells": {
+          "A1": "Month",
+          "B2": "$1200",
+          "D2": "$400",
+          "B5": "$4700",
+          "D5": "$1800"
+        }
+      },
+      {
+        "file": "spreadsheet/wq1/tests/wk1-fixtures/KSSUB.WK1",
+        "bytes": 2442,
+        "sha256": "c2fdc9009d171d749dafc578762fbc865e81957e486833848998e2f9fee0bb33",
+        "cells": {
+          "N3": "1",
+          "N4": "0",
+          "N5": "1",
+          "N6": "0",
+          "O3": "0.2515376866",
+          "O4": "0",
+          "O5": "0.455060405794",
+          "O6": "0",
+          "after_C4_plus1_N3": "0",
+          "after_C4_plus1_O3": "0"
+        }
+      },
+      {
+        "file": "spreadsheet/examples/SHOWCASE.GSS",
+        "bytes": 1655,
+        "sha256": "134c760fb6476dd56547f009e378abf1c419ff6f27bf3769a26c0acc032ee37d",
+        "cells": {
+          "A1": "Month",
+          "B2": "$1200",
+          "D2": "$400",
+          "D7": "$1100",
+          "E7": "45.8%"
+        }
+      }
+    ],
+    "instructions": 2912742,
+    "max_native_process_stack_bytes": 12524,
+    "actual_native_bridge_executed": true,
+    "SS_ne_C_DS": true,
+    "kernel_calls_are_mocks": true,
+    "x87_executed": false,
+    "DOS_BIOS_interrupts_executed": false,
+    "close_new_between_full_imports": true,
+    "kernel_volatile_registers_poisoned": false
+  },
+  "native_full_imports_poisoned": {
+    "native_geode_sha256": "84bbfe624108f129281de28fc9c79b0773f58d3fa47227feb9062ee1e422eb87",
+    "c_mz_sha256": "7417e27cf26222f2fbd4772aba78b447d9a32059f9fc5410cca36c29f7f9b010",
+    "fixtures": [
+      {
+        "file": "spreadsheet/wq1/examples/DEMO.WQ1",
+        "bytes": 648,
+        "sha256": "fd693224b740ca33c794873a4b6f2b34c844cfdc00d0f24fd89a0d443d68e60a",
+        "cells": {
+          "A1": "Month",
+          "B4": "300.75",
+          "B5": "150.375",
+          "B8": "-4",
+          "B9": "0.25",
+          "B10": "-3",
+          "B11": "2",
+          "C2": "00123",
+          "C3": "=literal",
+          "C4": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "U21": "99"
+        }
+      },
+      {
+        "file": "spreadsheet/toolchain/fixtures/native-export742.WQ1",
+        "bytes": 742,
+        "sha256": "3c5146dfdcc166d86f14407578d00859a7664b3391464aec12d9e01a0ecd4d83",
+        "cells": {
+          "A1": "Month",
+          "B2": "$1200",
+          "D2": "$400",
+          "B5": "$4700",
+          "D5": "$1800"
+        }
+      },
+      {
+        "file": "spreadsheet/wq1/tests/wk1-fixtures/KSSUB.WK1",
+        "bytes": 2442,
+        "sha256": "c2fdc9009d171d749dafc578762fbc865e81957e486833848998e2f9fee0bb33",
+        "cells": {
+          "N3": "1",
+          "N4": "0",
+          "N5": "1",
+          "N6": "0",
+          "O3": "0.2515376866",
+          "O4": "0",
+          "O5": "0.455060405794",
+          "O6": "0",
+          "after_C4_plus1_N3": "0",
+          "after_C4_plus1_O3": "0"
+        }
+      },
+      {
+        "file": "spreadsheet/examples/SHOWCASE.GSS",
+        "bytes": 1655,
+        "sha256": "134c760fb6476dd56547f009e378abf1c419ff6f27bf3769a26c0acc032ee37d",
+        "cells": {
+          "A1": "Month",
+          "B2": "$1200",
+          "D2": "$400",
+          "D7": "$1100",
+          "E7": "45.8%"
+        }
+      }
+    ],
+    "instructions": 2912742,
+    "max_native_process_stack_bytes": 12524,
+    "actual_native_bridge_executed": true,
+    "SS_ne_C_DS": true,
+    "kernel_calls_are_mocks": true,
+    "x87_executed": false,
+    "DOS_BIOS_interrupts_executed": false,
+    "close_new_between_full_imports": true,
+    "kernel_volatile_registers_poisoned": true
+  },
+  "native_keyboard_volatile_ABI": {
+    "native_geode_sha256": "84bbfe624108f129281de28fc9c79b0773f58d3fa47227feb9062ee1e422eb87",
+    "c_mz_sha256": "7417e27cf26222f2fbd4772aba78b447d9a32059f9fc5410cca36c29f7f9b010",
+    "instructions": 168263,
+    "poisoned_real_C_helper_returns": 7,
+    "poisoned_registers": [
+      "BX",
+      "CX",
+      "DX",
+      "ES"
+    ],
+    "real_C_AX_result_preserved": true,
+    "checks": [
+      "Native KeyChar preserves input across volatile C helper",
+      "Printable characters/Enter/Home/Backspace remain correct",
+      "Release event is ignored",
+      "All application heap blocks released"
+    ]
+  },
+  "native_direction_ABI": {
+    "native_geode_sha256": "84bbfe624108f129281de28fc9c79b0773f58d3fa47227feb9062ee1e422eb87",
+    "c_mz_sha256": "7417e27cf26222f2fbd4772aba78b447d9a32059f9fc5410cca36c29f7f9b010",
+    "instructions": 12401137,
+    "native_kernel_DF_poison_events": 15385,
+    "native_DFSeen": 1,
+    "native_DFCount": 8352,
+    "actual_C_entries_checked_forward": 10785,
+    "kernel_calls_are_mocks": true,
+    "actual_native_bridge_executed": true,
+    "checks": [
+      "Native graphics/file/heap/VM returns may set DF while retaining API results and carry",
+      "Every observed exported C entry sees forward direction",
+      "Native Copy creates graphics and native Save/Read preserve cell data",
+      "Native filename extension scan stays forward after an object-message return",
+      "Read and Write carry errors remain failures after ABI direction repair",
+      "Allocation carry failure aborts Copy without registering a partial transfer",
+      "Native helper records observed DF and all application heap blocks are released"
+    ]
+  },
+  "native_heap_pressure": {
+    "native_geode_sha256": "84bbfe624108f129281de28fc9c79b0773f58d3fa47227feb9062ee1e422eb87",
+    "c_mz_sha256": "7417e27cf26222f2fbd4772aba78b447d9a32059f9fc5410cca36c29f7f9b010",
+    "instructions": 349380,
+    "app_state_bytes": 52932,
+    "A1_clipboard_bytes": 184,
+    "additional_ordinary_heap_budget": 1024,
+    "allocation_failures_exercised": 2,
+    "initial_required_state_flags": 24656,
+    "fallible_clipboard_flags": 16464,
+    "actual_native_bridge_executed": true,
+    "kernel_calls_are_mocks": true,
+    "checks": [
+      "Copy A1 allocates under 1KB and publishes native graphics",
+      "Locked callback allocations permit carry failure instead of NO_ERR",
+      "Full Undo snapshot rejects insufficient memory without changing the sheet",
+      "Failed replacement Copy retains previous clipboard and publishes no partial item",
+      "Previous clipboard survives New and pastes after memory pressure is relieved",
+      "Native Close releases all ordinary application heap blocks"
+    ]
+  },
+  "native_callback_lifetime": {
+    "native_geode_sha256": "84bbfe624108f129281de28fc9c79b0773f58d3fa47227feb9062ee1e422eb87",
+    "c_mz_sha256": "7417e27cf26222f2fbd4772aba78b447d9a32059f9fc5410cca36c29f7f9b010",
+    "instructions": 437050,
+    "published_callbacks": {
+      "Host.invalidate": [
+        3215,
+        4096
+      ],
+      "Host.changed": [
+        3234,
+        4096
+      ],
+      "Host.allocate": [
+        3293,
+        4096
+      ],
+      "Host.release": [
+        3366,
+        4096
+      ],
+      "Painter.line": [
+        3489,
+        4096
+      ],
+      "Painter.fill": [
+        3429,
+        4096
+      ],
+      "Painter.text": [
+        3549,
+        4096
+      ],
+      "Painter.font": [
+        3628,
+        4096
+      ]
+    },
+    "callback_owner_resource": 2,
+    "callback_owner_flags": "0x0A80",
+    "fixed_C_resource_ids": [
+      11,
+      12,
+      14
+    ],
+    "negative_control_forced_R2_relocation": true,
+    "negative_control_stale_allocate_callback_detected": true,
+    "negative_control_old_segment": 4096,
+    "negative_control_new_segment": 36864,
+    "kernel_calls_are_mocks": true,
+    "real_kernel_compaction_executed": false,
+    "checks": [
+      "All published raw Host/Painter CS pointers belong to fixed bridge R2",
+      "C code/data segment targets are fixed native resources",
+      "Forced movable-R2 negative control reaches stale AllocateCB after bridge relocation",
+      "Stored callbacks remain usable through heap churn, Copy and native Save/Read",
+      "Native Close releases all ordinary heap blocks"
+    ]
+  },
+  "native_enhanced": {
+    "native_geode_sha256": "84bbfe624108f129281de28fc9c79b0773f58d3fa47227feb9062ee1e422eb87",
+    "c_mz_sha256": "7417e27cf26222f2fbd4772aba78b447d9a32059f9fc5410cca36c29f7f9b010",
+    "instructions": 38316968,
+    "max_native_process_stack_bytes": 5848,
+    "SS_ne_C_DS": true,
+    "kernel_calls_are_mocks": true,
+    "actual_native_bridge_executed": true,
+    "C_CODE_frames": 2,
+    "checks": [
+      "Pending Cut commits before VM graphic and cell copy; Paste adjusts references; Undo and clipboard survive New",
+      "Currency Undo and native Mono14 bold/italic/underline font callback mapping",
+      "All seven native chart commands render through actual far painter callbacks",
+      "Portable font0 maps to native Berkeley0202 and retains requested 12pt bold/9pt plain",
+      "Native BAR/SCATTER 2400 tick labels fit a conservative seven-pixel glyph bound within the canvas",
+      "Chart-view Cut publishes native graphics and preserves source cells",
+      "Both supplied BGI EPS documents render readonly and export native VM graphics; Save cannot truncate them",
+      "Every clipboard GString records top-reference mode before text and preserves unrelated mode bits",
+      "Every clipboard GString records COPY mix, solid line/area/text masks and one-unit line width before drawing"
+    ],
+    "charts": [
+      {
+        "kind": "column",
+        "native_painter_operations": 31
+      },
+      {
+        "kind": "line",
+        "native_painter_operations": 35
+      },
+      {
+        "kind": "bar",
+        "native_painter_operations": 31
+      },
+      {
+        "kind": "pie",
+        "native_painter_operations": 1060
+      },
+      {
+        "kind": "area",
+        "native_painter_operations": 807
+      },
+      {
+        "kind": "scatter",
+        "native_painter_operations": 33
+      },
+      {
+        "kind": "stacked_column",
+        "native_painter_operations": 31
+      }
+    ],
+    "bounded_axis_labels": [
+      {
+        "kind": "bar",
+        "label": "2400",
+        "x": [
+          608
+        ],
+        "conservative_width_px": 28,
+        "canvas_width_px": 640
+      },
+      {
+        "kind": "scatter",
+        "label": "2400",
+        "x": [
+          608
+        ],
+        "conservative_width_px": 28,
+        "canvas_width_px": 640
+      }
+    ],
+    "EPS": [
+      {
+        "file": "BALANCE.EPS",
+        "sha256": "8629eee58a35ce2d33245e1fb609e686acaa97d6d729e8459f3e72369157c955",
+        "bytes": 16699,
+        "paint_operations": 2099,
+        "clipboard": {
+          "header": 8199,
+          "graphic": 8198,
+          "width": 640,
+          "height": 382,
+          "operations": 527,
+          "recorded_top_reference": true,
+          "recording_attributes": {
+            "mix_mode": 1,
+            "line_mask": 25,
+            "area_mask": 25,
+            "text_mask": 25,
+            "line_width": 1
+          }
+        }
+      },
+      {
+        "file": "BUDGET.EPS",
+        "sha256": "767aac625102816171be6419a9ce69deac5081778fce2d47ebd59e918c8367fc",
+        "bytes": 17423,
+        "paint_operations": 3375,
+        "clipboard": {
+          "header": 8201,
+          "graphic": 8200,
+          "width": 640,
+          "height": 382,
+          "operations": 846,
+          "recorded_top_reference": true,
+          "recording_attributes": {
+            "mix_mode": 1,
+            "line_mask": 25,
+            "area_mask": 25,
+            "text_mask": 25,
+            "line_width": 1
+          }
+        }
+      }
+    ],
+    "heap_allocation_calls": 27,
+    "heap_peak_blocks": 6,
+    "UI_library_calls": {
+      "135": 5,
+      "127": 5
+    },
+    "VM_clipboard": [
+      {
+        "header": 8193,
+        "graphic": 8192,
+        "width": 160,
+        "height": 54,
+        "operations": 31,
+        "recorded_top_reference": true,
+        "recording_attributes": {
+          "mix_mode": 1,
+          "line_mask": 25,
+          "area_mask": 25,
+          "text_mask": 25,
+          "line_width": 1
+        }
+      },
+      {
+        "header": 8195,
+        "graphic": 8194,
+        "width": 160,
+        "height": 54,
+        "operations": 31,
+        "recorded_top_reference": true,
+        "recording_attributes": {
+          "mix_mode": 1,
+          "line_mask": 25,
+          "area_mask": 25,
+          "text_mask": 25,
+          "line_width": 1
+        }
+      },
+      {
+        "header": 8197,
+        "graphic": 8196,
+        "width": 640,
+        "height": 382,
+        "operations": 36,
+        "recorded_top_reference": true,
+        "recording_attributes": {
+          "mix_mode": 1,
+          "line_mask": 25,
+          "area_mask": 25,
+          "text_mask": 25,
+          "line_width": 1
+        }
+      },
+      {
+        "header": 8199,
+        "graphic": 8198,
+        "width": 640,
+        "height": 382,
+        "operations": 527,
+        "recorded_top_reference": true,
+        "recording_attributes": {
+          "mix_mode": 1,
+          "line_mask": 25,
+          "area_mask": 25,
+          "text_mask": 25,
+          "line_width": 1
+        }
+      },
+      {
+        "header": 8201,
+        "graphic": 8200,
+        "width": 640,
+        "height": 382,
+        "operations": 846,
+        "recorded_top_reference": true,
+        "recording_attributes": {
+          "mix_mode": 1,
+          "line_mask": 25,
+          "area_mask": 25,
+          "text_mask": 25,
+          "line_width": 1
+        }
+      }
+    ],
+    "recorded_text_mode_events": [
+      [
+        13056,
+        0,
+        14,
+        174,
+        160
+      ],
+      [
+        13057,
+        0,
+        14,
+        174,
+        160
+      ],
+      [
+        13058,
+        0,
+        14,
+        174,
+        160
+      ],
+      [
+        13059,
+        0,
+        14,
+        174,
+        160
+      ],
+      [
+        13060,
+        0,
+        14,
+        174,
+        160
+      ]
+    ],
+    "recorded_attribute_events": [
+      [
+        13056,
+        "line_mask",
+        25
+      ],
+      [
+        13056,
+        "area_mask",
+        25
+      ],
+      [
+        13056,
+        "text_mask",
+        25
+      ],
+      [
+        13056,
+        "line_width",
+        1
+      ],
+      [
+        13056,
+        "mix_mode",
+        1
+      ],
+      [
+        13057,
+        "line_mask",
+        25
+      ],
+      [
+        13057,
+        "area_mask",
+        25
+      ],
+      [
+        13057,
+        "text_mask",
+        25
+      ],
+      [
+        13057,
+        "line_width",
+        1
+      ],
+      [
+        13057,
+        "mix_mode",
+        1
+      ],
+      [
+        13058,
+        "line_mask",
+        25
+      ],
+      [
+        13058,
+        "area_mask",
+        25
+      ],
+      [
+        13058,
+        "text_mask",
+        25
+      ],
+      [
+        13058,
+        "line_width",
+        1
+      ],
+      [
+        13058,
+        "mix_mode",
+        1
+      ],
+      [
+        13059,
+        "line_mask",
+        25
+      ],
+      [
+        13059,
+        "area_mask",
+        25
+      ],
+      [
+        13059,
+        "text_mask",
+        25
+      ],
+      [
+        13059,
+        "line_width",
+        1
+      ],
+      [
+        13059,
+        "mix_mode",
+        1
+      ],
+      [
+        13060,
+        "line_mask",
+        25
+      ],
+      [
+        13060,
+        "area_mask",
+        25
+      ],
+      [
+        13060,
+        "text_mask",
+        25
+      ],
+      [
+        13060,
+        "line_width",
+        1
+      ],
+      [
+        13060,
+        "mix_mode",
+        1
+      ]
+    ],
+    "font_callback_events": 1161
+  }
+}

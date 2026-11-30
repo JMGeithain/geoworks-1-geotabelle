@@ -1,0 +1,17 @@
+# Info-Fenster von GeoTabelle (gleiches Format wie help_de.txt).
+S Tabellenkalkulation für GeoWorks 1.x
+
+T Deutsche und verbesserte Fassung von GeoSheet 0.2. Neu sind:
+B deutsche Menüs, Knopfleiste, Meldungen und Fehlertexte,
+B Dezimalkomma, Tausenderpunkte und Euro-Währungsformat,
+B deutsche Funktionsnamen mit Semikolon (SUMME, WENN, MITTELWERT …),
+B Eingabe von Prozentwerten und Euro-Beträgen mit automatischem Format,
+B Einfügemarke beim Bearbeiten, Ende-Taste, echtes Hilfefenster.
+
+H VERSION
+T GeoTabelle 1.1 vom 30.11.2026
+
+H LIZENZ
+T 2026 (c) Johannes Möller, Syhra
+T Neue Programmteile: MIT-Lizenz. Aus GeoCalc (PC/GEOS) übernommene Teile:
+C Apache-Lizenz 2.0.

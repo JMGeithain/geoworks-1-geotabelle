@@ -1,0 +1,797 @@
+{
+  "report": "GeoSheet 0.2 native features acceptance, sessions 48 and 49",
+  "environment": {
+    "application": "GEOSHEET.GEO",
+    "application_sha256": "84bbfe624108f129281de28fc9c79b0773f58d3fa47227feb9062ee1e422eb87",
+    "startup": "GeoManager",
+    "native_runtime": "/workspace/scratch/64c5f5de5afa/pm-backport/target-original/GWSVGA",
+    "runtime_copy": "/workspace/scratch/64c5f5de5afa/spreadsheet/runtime/accepted-features49",
+    "native_mouse": "GENMOUSE.GEO",
+    "emulator": "DOSBox Staging 0.83.0; normal core, 20000 cycles, 16 MB RAM",
+    "note": "Test setup only; native application feature validation is separate."
+  },
+  "emulator": "DOSBox Staging 0.83.0, normal core, 20000 cycles, 16 MB, ordinary mounted host folder",
+  "display_owner": 100,
+  "viewport_crop": [
+    128,
+    66,
+    1152,
+    834
+  ],
+  "evidence_policy": "All screenshots are genuine lossless X framebuffer captures; viewport and detail files are crops only. No generated UI, altered text or simulated application result.",
+  "runs": [
+    {
+      "profile": "spreadsheet/runtime/accepted-features48",
+      "application_sha256": "0b65633009a8b6d0e72307a9ac130c1042c8249d05c0ea3b7497c2a9b122d282",
+      "c_core_mz_sha256": "fcc135999eff7aba3dbb24db04374cfa1f48e88405f6f94729d98b290e171402",
+      "scope": "Native cell editing/recalculation, GSS Save As/close/reopen, WQ1 export/reopen, true WK1 import/edit/recalculation and original Viewer interoperability. Seven pre-clamp chart captures are historical evidence only."
+    },
+    {
+      "profile": "spreadsheet/runtime/accepted-features49",
+      "application_sha256": "84bbfe624108f129281de28fc9c79b0773f58d3fa47227feb9062ee1e422eb87",
+      "c_core_mz_sha256": "7417e27cf26222f2fbd4772aba78b447d9a32059f9fc5410cca36c29f7f9b010",
+      "scope": "Final candidate native reopen of actual edited GSS output and all seven charts, including numeric X-axis label clamp."
+    },
+    {
+      "profile": "spreadsheet/runtime/accepted-features50",
+      "application_sha256": "84bbfe624108f129281de28fc9c79b0773f58d3fa47227feb9062ee1e422eb87",
+      "c_core_mz_sha256": "7417e27cf26222f2fbd4772aba78b447d9a32059f9fc5410cca36c29f7f9b010",
+      "scope": "Exact final candidate chart-view keyboard focus and Escape return to styled grid."
+    }
+  ],
+  "accepted": {
+    "native_toolbar_and_styled_grid": true,
+    "cell_edit_and_recalculation": {
+      "input": "B2 1200 -> 1250",
+      "D2_formula": "=B2-C2",
+      "D2_result": 450,
+      "E2_formula": "=D2/B2",
+      "E2_result": 0.36
+    },
+    "gss_save_as_close_reopen": {
+      "filename": "EDITED48.GSS",
+      "cell_count": 35,
+      "formatting_preserved": true,
+      "final_candidate_reopen": true
+    },
+    "wq1_native_export_and_reopen": {
+      "filename": "EDITED48.WQ1",
+      "cell_count": 35,
+      "live_formulas": 12,
+      "external_cached_formulas": 0,
+      "numbers": [
+        1250,
+        450,
+        0.36
+      ],
+      "styles": "Classic WQ1 preserves numeric formats and values/formulas; GSS appearance such as font/colors is not claimed."
+    },
+    "true_lotus_wk1_import_and_recalculation": {
+      "fixture": "KSSUB.WK1",
+      "cells": 85,
+      "live_formulas": 8,
+      "external_cached_formulas": 0,
+      "edit": "C4 683.38 -> 684.38",
+      "N3_formula": "=AND((C3=C4),(D3=D4))",
+      "N3_after": 0,
+      "O3_formula": "=IF((N3=1),(5E-1*((J3+J4))),FALSE)",
+      "O3_after": 0
+    },
+    "original_quattro_pro_viewer_interoperability": {
+      "viewer_sha256": "3d433a39c455a9cea242763dad0e3f681b4196fb7b1a75a08ca47e1aa8aa4a30",
+      "native_export_opened": "EDITED48.WQ1",
+      "visible_values": [
+        "Sales $1,250",
+        "Profit $450",
+        "Margin 36.0%"
+      ],
+      "route": "Original Viewer native Choose Document to View; Quattro Pro spreadsheet WQ1 format"
+    },
+    "final_chart_count": 7,
+    "final_charts": [
+      {
+        "type": "Column",
+        "application_sha256": "84bbfe624108f129281de28fc9c79b0773f58d3fa47227feb9062ee1e422eb87",
+        "screenshot": {
+          "path": "spreadsheet/runtime/accepted-features49/action-08-final-chart-column-viewport.png",
+          "bytes": 15709,
+          "sha256": "fce3eed2f5eef0b3a2fe7edd915f7509ceddbd10db0464f68fd52f5eb8bef7eb"
+        },
+        "source_range": "A1:D7",
+        "categories": 6,
+        "numeric_series": 3
+      },
+      {
+        "type": "Line",
+        "application_sha256": "84bbfe624108f129281de28fc9c79b0773f58d3fa47227feb9062ee1e422eb87",
+        "screenshot": {
+          "path": "spreadsheet/runtime/accepted-features49/action-13-final-chart-line-viewport.png",
+          "bytes": 16938,
+          "sha256": "268c2f054c62aa058893b02b11d1600bc89878338e02512626bd4c85afe38c4e"
+        },
+        "source_range": "A1:D7",
+        "categories": 6,
+        "numeric_series": 3
+      },
+      {
+        "type": "Horizontal bar",
+        "application_sha256": "84bbfe624108f129281de28fc9c79b0773f58d3fa47227feb9062ee1e422eb87",
+        "screenshot": {
+          "path": "spreadsheet/runtime/accepted-features49/action-18-final-chart-horizontal-bar-viewport.png",
+          "bytes": 15923,
+          "sha256": "31b53997772e687a3f6443c8a7c6889a8c4c240954162e4e637affc8ebffa604"
+        },
+        "source_range": "A1:D7",
+        "categories": 6,
+        "numeric_series": 3
+      },
+      {
+        "type": "Pie",
+        "application_sha256": "84bbfe624108f129281de28fc9c79b0773f58d3fa47227feb9062ee1e422eb87",
+        "screenshot": {
+          "path": "spreadsheet/runtime/accepted-features49/action-23-final-chart-pie-viewport.png",
+          "bytes": 18785,
+          "sha256": "fe52b1cd1fc477a91b28d18021c1512c947c194e20ff827a254e5a497ed72223"
+        },
+        "source_range": "A1:D7",
+        "categories": 6,
+        "numeric_series": 1
+      },
+      {
+        "type": "Area",
+        "application_sha256": "84bbfe624108f129281de28fc9c79b0773f58d3fa47227feb9062ee1e422eb87",
+        "screenshot": {
+          "path": "spreadsheet/runtime/accepted-features49/action-28-final-chart-area-viewport.png",
+          "bytes": 16742,
+          "sha256": "978a1daf255e1c192bd6b20e922c14ec9aef8dadbdb9360e670071cd1375efb4"
+        },
+        "source_range": "A1:D7",
+        "categories": 6,
+        "numeric_series": 3
+      },
+      {
+        "type": "Scatter",
+        "application_sha256": "84bbfe624108f129281de28fc9c79b0773f58d3fa47227feb9062ee1e422eb87",
+        "screenshot": {
+          "path": "spreadsheet/runtime/accepted-features49/action-33-final-chart-scatter-viewport.png",
+          "bytes": 15462,
+          "sha256": "2fc18701e2acdf3c78e28e0f179089e0d13bdb916371ec63ead32527a33761a8"
+        },
+        "source_range": "A1:D7",
+        "categories": 6,
+        "numeric_series": 2
+      },
+      {
+        "type": "Stacked column",
+        "application_sha256": "84bbfe624108f129281de28fc9c79b0773f58d3fa47227feb9062ee1e422eb87",
+        "screenshot": {
+          "path": "spreadsheet/runtime/accepted-features49/action-38-final-chart-stacked-column-viewport.png",
+          "bytes": 15799,
+          "sha256": "7bfca55ae6ea3cda22aedf5edb60e6f21040cdee93bfb8c367209239ea7e01b1"
+        },
+        "source_range": "A1:D7",
+        "categories": 6,
+        "numeric_series": 3
+      }
+    ],
+    "chart_return_to_grid": {
+      "passed": true,
+      "route": "After clicking a chart toolbar trigger, click once inside the chart view (tested blank margin at590,90), then press Escape.",
+      "observed": "Chart remains visible after focus click; Escape returns the edited/styled GSS grid with Ready status.",
+      "application_sha256": "84bbfe624108f129281de28fc9c79b0773f58d3fa47227feb9062ee1e422eb87"
+    }
+  },
+  "output_files": [
+    {
+      "path": "spreadsheet/runtime/accepted-features48/GWSVGA/DOCUMENT/EDITED48.GSS",
+      "bytes": 1655,
+      "sha256": "d8c6179c2f90c1603f0f7eef548c67e79a8c949beffd923877fe5d9467ee997f"
+    },
+    {
+      "path": "spreadsheet/runtime/accepted-features48/GWSVGA/DOCUMENT/EDITED48.WQ1",
+      "bytes": 916,
+      "sha256": "973b235acb672530c3ee5aad053b92c24b223b6a5bccc9f40f129ddfc2030104"
+    }
+  ],
+  "deliverable_example_candidates": {
+    "native_gss": "spreadsheet/runtime/accepted-features48/GWSVGA/DOCUMENT/EDITED48.GSS",
+    "native_wq1": "spreadsheet/runtime/accepted-features48/GWSVGA/DOCUMENT/EDITED48.WQ1",
+    "note": "These exact files were created through native dialogs in session48; final session49 reopened an unchanged copy of the GSS."
+  },
+  "fixture_files": [
+    {
+      "path": "spreadsheet/runtime/accepted-features48/GWSVGA/DOCUMENT/KSSUB.WK1",
+      "bytes": 2442,
+      "sha256": "c2fdc9009d171d749dafc578762fbc865e81957e486833848998e2f9fee0bb33"
+    },
+    {
+      "path": "spreadsheet/examples/SHOWCASE.GSS",
+      "bytes": 1655,
+      "sha256": "134c760fb6476dd56547f009e378abf1c419ff6f27bf3769a26c0acc032ee37d"
+    }
+  ],
+  "native_export_host_inspection": {
+    "file": "spreadsheet/runtime/accepted-features48/GWSVGA/DOCUMENT/EDITED48.WQ1",
+    "status": 0,
+    "description": "Success",
+    "position": 916,
+    "last_record": 1,
+    "active_cells": 35,
+    "cell_records": 35,
+    "formulas": 12,
+    "external_formulas": 0,
+    "ignored_records": 9,
+    "formats_simplified": 0,
+    "cells": [
+      {
+        "address": "A1",
+        "kind": 1,
+        "format": 0,
+        "decimals": 1,
+        "input": "Month",
+        "value_kind": 2,
+        "text": "Month",
+        "cached_external": false
+      },
+      {
+        "address": "B1",
+        "kind": 1,
+        "format": 0,
+        "decimals": 1,
+        "input": "Sales",
+        "value_kind": 2,
+        "text": "Sales",
+        "cached_external": false
+      },
+      {
+        "address": "C1",
+        "kind": 1,
+        "format": 0,
+        "decimals": 1,
+        "input": "Costs",
+        "value_kind": 2,
+        "text": "Costs",
+        "cached_external": false
+      },
+      {
+        "address": "D1",
+        "kind": 1,
+        "format": 0,
+        "decimals": 1,
+        "input": "Profit",
+        "value_kind": 2,
+        "text": "Profit",
+        "cached_external": false
+      },
+      {
+        "address": "E1",
+        "kind": 1,
+        "format": 0,
+        "decimals": 1,
+        "input": "Margin",
+        "value_kind": 2,
+        "text": "Margin",
+        "cached_external": false
+      },
+      {
+        "address": "A2",
+        "kind": 1,
+        "format": 0,
+        "decimals": 1,
+        "input": "January",
+        "value_kind": 2,
+        "text": "January",
+        "cached_external": false
+      },
+      {
+        "address": "B2",
+        "kind": 2,
+        "format": 3,
+        "decimals": 0,
+        "input": "1250",
+        "value_kind": 1,
+        "number": 1250,
+        "cached_external": false
+      },
+      {
+        "address": "C2",
+        "kind": 2,
+        "format": 3,
+        "decimals": 0,
+        "input": "800",
+        "value_kind": 1,
+        "number": 800,
+        "cached_external": false
+      },
+      {
+        "address": "D2",
+        "kind": 3,
+        "format": 3,
+        "decimals": 0,
+        "input": "=(B2-C2)",
+        "value_kind": 1,
+        "number": 450,
+        "cached_external": false
+      },
+      {
+        "address": "E2",
+        "kind": 3,
+        "format": 2,
+        "decimals": 1,
+        "input": "=(D2/B2)",
+        "value_kind": 1,
+        "number": 0.36,
+        "cached_external": false
+      },
+      {
+        "address": "A3",
+        "kind": 1,
+        "format": 0,
+        "decimals": 1,
+        "input": "February",
+        "value_kind": 2,
+        "text": "February",
+        "cached_external": false
+      },
+      {
+        "address": "B3",
+        "kind": 2,
+        "format": 3,
+        "decimals": 0,
+        "input": "1600",
+        "value_kind": 1,
+        "number": 1600,
+        "cached_external": false
+      },
+      {
+        "address": "C3",
+        "kind": 2,
+        "format": 3,
+        "decimals": 0,
+        "input": "1000",
+        "value_kind": 1,
+        "number": 1000,
+        "cached_external": false
+      },
+      {
+        "address": "D3",
+        "kind": 3,
+        "format": 3,
+        "decimals": 0,
+        "input": "=(B3-C3)",
+        "value_kind": 1,
+        "number": 600,
+        "cached_external": false
+      },
+      {
+        "address": "E3",
+        "kind": 3,
+        "format": 2,
+        "decimals": 1,
+        "input": "=(D3/B3)",
+        "value_kind": 1,
+        "number": 0.375,
+        "cached_external": false
+      },
+      {
+        "address": "A4",
+        "kind": 1,
+        "format": 0,
+        "decimals": 1,
+        "input": "March",
+        "value_kind": 2,
+        "text": "March",
+        "cached_external": false
+      },
+      {
+        "address": "B4",
+        "kind": 2,
+        "format": 3,
+        "decimals": 0,
+        "input": "1900",
+        "value_kind": 1,
+        "number": 1900,
+        "cached_external": false
+      },
+      {
+        "address": "C4",
+        "kind": 2,
+        "format": 3,
+        "decimals": 0,
+        "input": "1100",
+        "value_kind": 1,
+        "number": 1100,
+        "cached_external": false
+      },
+      {
+        "address": "D4",
+        "kind": 3,
+        "format": 3,
+        "decimals": 0,
+        "input": "=(B4-C4)",
+        "value_kind": 1,
+        "number": 800,
+        "cached_external": false
+      },
+      {
+        "address": "E4",
+        "kind": 3,
+        "format": 2,
+        "decimals": 1,
+        "input": "=(D4/B4)",
+        "value_kind": 1,
+        "number": 0.42105263157894735,
+        "cached_external": false
+      },
+      {
+        "address": "A5",
+        "kind": 1,
+        "format": 0,
+        "decimals": 1,
+        "input": "April",
+        "value_kind": 2,
+        "text": "April",
+        "cached_external": false
+      },
+      {
+        "address": "B5",
+        "kind": 2,
+        "format": 3,
+        "decimals": 0,
+        "input": "1700",
+        "value_kind": 1,
+        "number": 1700,
+        "cached_external": false
+      },
+      {
+        "address": "C5",
+        "kind": 2,
+        "format": 3,
+        "decimals": 0,
+        "input": "950",
+        "value_kind": 1,
+        "number": 950,
+        "cached_external": false
+      },
+      {
+        "address": "D5",
+        "kind": 3,
+        "format": 3,
+        "decimals": 0,
+        "input": "=(B5-C5)",
+        "value_kind": 1,
+        "number": 750,
+        "cached_external": false
+      },
+      {
+        "address": "E5",
+        "kind": 3,
+        "format": 2,
+        "decimals": 1,
+        "input": "=(D5/B5)",
+        "value_kind": 1,
+        "number": 0.4411764705882353,
+        "cached_external": false
+      },
+      {
+        "address": "A6",
+        "kind": 1,
+        "format": 0,
+        "decimals": 1,
+        "input": "May",
+        "value_kind": 2,
+        "text": "May",
+        "cached_external": false
+      },
+      {
+        "address": "B6",
+        "kind": 2,
+        "format": 3,
+        "decimals": 0,
+        "input": "2200",
+        "value_kind": 1,
+        "number": 2200,
+        "cached_external": false
+      },
+      {
+        "address": "C6",
+        "kind": 2,
+        "format": 3,
+        "decimals": 0,
+        "input": "1200",
+        "value_kind": 1,
+        "number": 1200,
+        "cached_external": false
+      },
+      {
+        "address": "D6",
+        "kind": 3,
+        "format": 3,
+        "decimals": 0,
+        "input": "=(B6-C6)",
+        "value_kind": 1,
+        "number": 1000,
+        "cached_external": false
+      },
+      {
+        "address": "E6",
+        "kind": 3,
+        "format": 2,
+        "decimals": 1,
+        "input": "=(D6/B6)",
+        "value_kind": 1,
+        "number": 0.45454545454545453,
+        "cached_external": false
+      },
+      {
+        "address": "A7",
+        "kind": 1,
+        "format": 0,
+        "decimals": 1,
+        "input": "June",
+        "value_kind": 2,
+        "text": "June",
+        "cached_external": false
+      },
+      {
+        "address": "B7",
+        "kind": 2,
+        "format": 3,
+        "decimals": 0,
+        "input": "2400",
+        "value_kind": 1,
+        "number": 2400,
+        "cached_external": false
+      },
+      {
+        "address": "C7",
+        "kind": 2,
+        "format": 3,
+        "decimals": 0,
+        "input": "1300",
+        "value_kind": 1,
+        "number": 1300,
+        "cached_external": false
+      },
+      {
+        "address": "D7",
+        "kind": 3,
+        "format": 3,
+        "decimals": 0,
+        "input": "=(B7-C7)",
+        "value_kind": 1,
+        "number": 1100,
+        "cached_external": false
+      },
+      {
+        "address": "E7",
+        "kind": 3,
+        "format": 2,
+        "decimals": 1,
+        "input": "=(D7/B7)",
+        "value_kind": 1,
+        "number": 0.4583333333333333,
+        "cached_external": false
+      }
+    ]
+  },
+  "screenshots_milestone": [
+    {
+      "path": "spreadsheet/runtime/accepted-features48/action-02-showcase-formatted-ready-viewport.png",
+      "bytes": 18974,
+      "sha256": "df7e1cfc012585dcf276d5681750db8078e91ee0cddba6cbfac5bdb64325d5bb"
+    },
+    {
+      "path": "spreadsheet/runtime/accepted-features48/action-03-b2-1250-profit450-margin36-viewport.png",
+      "bytes": 18901,
+      "sha256": "cca7ec6f2f37945273e3a475fe0a360bead8ef81e90b1e443c73f8966c2db3d5"
+    },
+    {
+      "path": "spreadsheet/runtime/accepted-features48/action-05-d2-formula-after-edit-viewport.png",
+      "bytes": 18833,
+      "sha256": "1bb45ab1c7aab8125a2dfee79e9b1992062adae84a8785c6b9d38fb5e4052f39"
+    },
+    {
+      "path": "spreadsheet/runtime/accepted-features48/action-02-native-saveas-dialog-viewport.png",
+      "bytes": 20533,
+      "sha256": "17df33060a8e1ad0829527089a7290ea40431f16729c62fd7acaf40ef5ad49f2"
+    },
+    {
+      "path": "spreadsheet/runtime/accepted-features48/action-04-native-saveas-edited48-gss-viewport.png",
+      "bytes": 18817,
+      "sha256": "94021d1be5bd490f0b636e90208b10fbd9b8a9ba572d26fa99a47218de6c6e26"
+    },
+    {
+      "path": "spreadsheet/runtime/accepted-features48/action-03-native-close-before-gss-reopen-viewport.png",
+      "bytes": 17323,
+      "sha256": "e3b8fd444c407f400cfe443e78b599522c502ecac0eb6a1c67e7cfa1be213b99"
+    },
+    {
+      "path": "spreadsheet/runtime/accepted-features48/action-02-native-reopened-edited48-gss-viewport.png",
+      "bytes": 18987,
+      "sha256": "dbb0384b9a28a2c84a73e7ce3d1ec780fadf5e7bec6e13e9af1474465600763c"
+    },
+    {
+      "path": "spreadsheet/runtime/accepted-features48/action-05-reopened-d2-formula450-viewport.png",
+      "bytes": 18827,
+      "sha256": "eecf41485b669c1dcdc5c8296e2ae4c6220ab43ef02ef4eb8e7f420e6a8dfe4a"
+    },
+    {
+      "path": "spreadsheet/runtime/accepted-features48/action-09-native-wq1-export-dialog-viewport.png",
+      "bytes": 20518,
+      "sha256": "3632da5bed9861d63eee1d36209315409bee2e4a43561d19ffa85996307366b6"
+    },
+    {
+      "path": "spreadsheet/runtime/accepted-features48/action-03-native-export-edited48-wq1-viewport.png",
+      "bytes": 18833,
+      "sha256": "fb329468715ea19a520e48e5f79c7a5c439f2268d183c46f942699fd3c172f4a"
+    },
+    {
+      "path": "spreadsheet/runtime/accepted-features48/action-02-native-reopened-edited48-wq1-viewport.png",
+      "bytes": 18816,
+      "sha256": "ba684fc4ac2c63b3be179fffa627f546ee11709af1cd3590355a8fde76c51e69"
+    },
+    {
+      "path": "spreadsheet/runtime/accepted-features48/action-05-wq1-d2-live-formula-viewport.png",
+      "bytes": 18651,
+      "sha256": "dd8b0ae30d5b172fc812b9ac67f3fcb4bf15b2e173765bc2ea66db9e326650ba"
+    },
+    {
+      "path": "spreadsheet/runtime/accepted-features48/action-03-true-wk1-selected-corrected-viewport.png",
+      "bytes": 21486,
+      "sha256": "29d669193d603e4118d39ecf187bf8510e2fbbad6088458412aae5a2c72c4af8"
+    },
+    {
+      "path": "spreadsheet/runtime/accepted-features48/action-02-true-lotus-wk1-import-success-viewport.png",
+      "bytes": 20151,
+      "sha256": "10d98d87641bb5f0508a8a29bdb8aab1b54c642b069aece74db28312debc0dd7"
+    },
+    {
+      "path": "spreadsheet/runtime/accepted-features48/action-44-wk1-c4-confirmed-before-edit-viewport.png",
+      "bytes": 19468,
+      "sha256": "7185380c63eb6234c919d2bba3ec8b4dd9f58052d99888d69a8820fa81f5c8e1"
+    },
+    {
+      "path": "spreadsheet/runtime/accepted-features48/action-48-wk1-c4-edited-viewport.png",
+      "bytes": 19474,
+      "sha256": "4d2b9f0606ca6aface12f61eabf7251ade97cf23cdd84a1f26ecf06cc17ff942"
+    },
+    {
+      "path": "spreadsheet/runtime/accepted-features48/action-16-wk1-n3-live-formula-zero-viewport.png",
+      "bytes": 19244,
+      "sha256": "48a2ee948eb884fbf83b21cffe08d4dccc90bff97dd17330d43f4fb0b66460a8"
+    },
+    {
+      "path": "spreadsheet/runtime/accepted-features48/action-19-wk1-o3-live-formula-zero-viewport.png",
+      "bytes": 19071,
+      "sha256": "a32312bdc21ffd2100e29d2fbb82cb705bc0d0f42801d3e0e4b0bbdb01c3fc47"
+    },
+    {
+      "path": "spreadsheet/runtime/accepted-features48/action-27-original-viewer-open-picker-viewport.png",
+      "bytes": 13785,
+      "sha256": "4b80ea0488cec6cf60a0c0eb4544e9dd36a0ce8a301cfe5865aaa86a55a3123e"
+    },
+    {
+      "path": "spreadsheet/runtime/accepted-features48/action-02-unchanged-original-viewer-native-export-wq1-viewport.png",
+      "bytes": 14329,
+      "sha256": "bb204b7e8dc52d7b49095e8002d179c954e73b21306a49fad2accfb8e5c10a91"
+    }
+  ],
+  "screenshots_final": [
+    {
+      "path": "spreadsheet/runtime/accepted-features49/action-02-final-native-reopened-edited-gss-viewport.png",
+      "bytes": 18987,
+      "sha256": "dbb0384b9a28a2c84a73e7ce3d1ec780fadf5e7bec6e13e9af1474465600763c"
+    },
+    {
+      "path": "spreadsheet/runtime/accepted-features49/action-05-final-live-d2-formula450-viewport.png",
+      "bytes": 18825,
+      "sha256": "9473b3587ea9b768c9b33db5ab7bcc746c643a66f75ed7817e40753db1601878"
+    },
+    {
+      "path": "spreadsheet/runtime/accepted-features49/final-horizontal-bar-right-axis-detail.png",
+      "bytes": 329,
+      "sha256": "209eaff090ae0280242c01aff028bde0b4a8d7504662afe3bbb93de860acf65f"
+    },
+    {
+      "path": "spreadsheet/runtime/accepted-features49/final-scatter-right-axis-detail.png",
+      "bytes": 315,
+      "sha256": "c8b9fe4c97c052d400c20f1259ae6cf4f66909d315919ed6e3bc0f0a960d7bef"
+    },
+    {
+      "path": "spreadsheet/runtime/accepted-features50/action-04-final-stacked-before-focus-click-viewport.png",
+      "bytes": 15799,
+      "sha256": "7bfca55ae6ea3cda22aedf5edb60e6f21040cdee93bfb8c367209239ea7e01b1"
+    },
+    {
+      "path": "spreadsheet/runtime/accepted-features50/action-07-final-chart-view-focused-viewport.png",
+      "bytes": 15655,
+      "sha256": "afbb5c3ab078afdba50d6cb5fd7e88008037f8bbc23b41122998ea95238b1e29"
+    },
+    {
+      "path": "spreadsheet/runtime/accepted-features50/action-10-final-escape-after-view-focus-viewport.png",
+      "bytes": 18788,
+      "sha256": "ae5c43bb6c82250befb4394ee7d6e761ffc6d3255d8e45047c3577bcafc8a0dc"
+    }
+  ],
+  "action_transcripts": [
+    {
+      "path": "spreadsheet/runtime/actions-features48.json",
+      "bytes": 216,
+      "sha256": "69e5b724975e4082c6e9a02051047c94490acdd2e4751e58a3fa8cb37bc5f054"
+    },
+    {
+      "path": "spreadsheet/runtime/control-features48.jsonl",
+      "bytes": 5512,
+      "sha256": "e94377693b7fb615fd1c57d4ac36b0b8fa5bace6ee8654f5b13bd22fb1de5c0c"
+    },
+    {
+      "path": "spreadsheet/runtime/actions-features49.json",
+      "bytes": 162,
+      "sha256": "58103f4d3c7878342a1822f7d283c3254c6e67c7935eaca108aefdd481114ba3"
+    },
+    {
+      "path": "spreadsheet/runtime/control-features49.jsonl",
+      "bytes": 1031,
+      "sha256": "de2d35d2d45a84380835d40d6422cf56fe23a362c78c1abc9e294bf3250213bd"
+    },
+    {
+      "path": "spreadsheet/runtime/actions-features50.json",
+      "bytes": 169,
+      "sha256": "bb3d13f0a68b149d505cf3d4301e4b6b3346fcf98436314289e6db181d5f93c7"
+    },
+    {
+      "path": "spreadsheet/runtime/control-features50.jsonl",
+      "bytes": 303,
+      "sha256": "a86fd871acc7ae3bea8223cf844b6ef759a8a0410ad7776f84b8ff6d6e022e8c"
+    },
+    {
+      "path": "spreadsheet/runtime/actions-features49-return.json",
+      "bytes": 169,
+      "sha256": "a7b77da77f2a8575cba9aade8d21edc2bf34e4961989b68c2c6ece1b834833fa"
+    },
+    {
+      "path": "spreadsheet/runtime/control-features49-return.jsonl",
+      "bytes": 75,
+      "sha256": "35309375f1fa8b144fc7e1936c9e1452bce845e1ff4d9746154cf6eaeca058fc"
+    }
+  ],
+  "qualified_probes": [
+    {
+      "screenshots": [
+        "action-08-b2-edited1250-recalculated.png",
+        "action-10-d2-live-formula450.png"
+      ],
+      "reason": "Pointer/doubleclick probe edited A1 rather than B2; Undo restored Month. Excluded from successful edit evidence. Subsequent singleclick+B2 readiness+typing is the accepted test."
+    },
+    {
+      "screenshots": [
+        "action-13-true-wk1-selected.png",
+        "action-16-true-wk1-imported.png"
+      ],
+      "reason": "File selector remembered the previous position; two Down selected SHOWCASE, not KSSUB. Explicit corrected selection precedes accepted WK1 import."
+    },
+    {
+      "screenshots": [
+        "action-16-wk1-n3-o3-before-edit.png",
+        "action-76-wk1-n3-o3-recalculated-zero.png"
+      ],
+      "reason": "Automated colon did not arrive in native range text, leaving N3O3 invalid. Single-cell C4/N3 selections succeeded; N3 and O3 after-edit screenshots are the accepted recalculation evidence."
+    },
+    {
+      "profile": "accepted-features48-picker-primer",
+      "reason": "Initial file-selector orientation profile with original document subfolders; stopped and replaced with isolated preseeded profile before acceptance."
+    },
+    {
+      "profile": "accepted-features49 restart, return probe",
+      "reason": "Restarting the previously terminated emulator profile showed a busy/blank GeoManager; no GeoSheet action occurred. Stopped orientation probe, prepared fresh50, and completed successful chart-focus/Escape test there."
+    }
+  ],
+  "limits": [
+    "A chart toolbar trigger keeps keyboard focus. Click once inside the chart view before Escape to return to the grid. Bare Escape in session49 was ineffective; focused Escape in fresh exact-final session50 passed.",
+    "This acceptance covers supplied Pro 1.2 runtime at its configured SVGA desktop, not other video modes or GEOS versions.",
+    "Clipboard, EPS parsing and GeoWrite/GeoDraw paste proof are owned by the separate runtime99 report.",
+    "Historical disk creation/edit tests ran application0b656; final84bb is independently verified reopening that exact GSS and rendering all seven chart types.",
+    "Old0b656 horizontal-bar/scatter label clipping was observed and fixed; only final49 chart photos prove final label appearance."
+  ]
+}

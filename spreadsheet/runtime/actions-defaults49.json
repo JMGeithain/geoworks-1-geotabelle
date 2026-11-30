@@ -1,0 +1,1 @@
+[{"native_click": [858, 90, 2]}, {"wait": 5}, {"capture": "blank-ready"}, {"native_click": [77, 62, 1]}, {"wait": 1}, {"key": "enter"}, {"wait": 1}, {"key": "down"}, {"key": "down"}, {"key": "down"}, {"key": "down"}, {"capture": "showcase-selected"}, {"key": "enter"}, {"wait": 5}, {"capture": "showcase-ready"}]

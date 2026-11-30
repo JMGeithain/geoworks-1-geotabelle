@@ -1,0 +1,55 @@
+--- a/Tools/esp/parse.c
++++ b/Tools/esp/parse.c
+@@ -8376,7 +8376,7 @@
+     break;}
+ case 558:
+ #line 5639 "parse.y"
+-{ _asm int 3; ;
++{ __asm__("int $3"); ;
+     break;}
+ case 559:
+ #line 5640 "parse.y"
+--- a/Tools/esp/scan.c
++++ b/Tools/esp/scan.c
+@@ -79,7 +79,7 @@
+ #define DBG(args)
+ #endif
+ 
+-FILE	    	*yyin = stdin;
++FILE	    	*yyin = NULL;
+ int	    	yylineno=1;
+ 
+ LexProc	    	*yylex;
+--- a/Tools/glue/main.c
++++ b/Tools/glue/main.c
+@@ -2349,7 +2349,7 @@
+ 	//extern char *sys_errlist[];
+ 
+ 	fprintf(stderr, "Couldn't open symbol file %s: ", symfile);
+-	if (status <= sys_nerr) {
++	if (status > 0) {
+ 	    //fprintf(stderr, "%s\n", sys_errlist[status]);
+ 	} else {
+ 	    fprintf(stderr, "status = %d\n", status);
+--- a/Tools/utils/fileUtil.c
++++ b/Tools/utils/fileUtil.c
+@@ -458,7 +458,7 @@
+ 
+ #if defined(unix) || defined(_LINUX)
+ #if defined(_LINUX)
+-    i = fstat(file->_handle, &stb);
++    i = fstat(fileno(file), &stb);
+ #else
+     i = fstat(file->_file, &stb);
+ #endif
+@@ -525,8 +525,8 @@
+ 	va_end(argList);
+     }
+ #if defined(unix) || defined(_MSDOS) || defined(_LINUX)
+-    if (errno < sys_nerr) {
+-	sprintf(result, ": %s: error #%d\n", sys_errlist[errno], errno);
++    if (1) {
++	sprintf(result, ": %s: error #%d\n", strerror(errno), errno);
+     }
+ #elif defined(_WIN32)
+     /*

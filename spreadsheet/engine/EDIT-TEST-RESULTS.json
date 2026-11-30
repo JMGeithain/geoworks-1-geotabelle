@@ -1,0 +1,47 @@
+{
+  "scope": "Portable engine enhancements and actual GeoCalc source translations; native application runtime tested separately",
+  "date": "2026-10-21",
+  "runs": [
+    {
+      "kind": "optimized_C89_native_recursion_limits",
+      "command": "make -C spreadsheet/engine edit",
+      "checks": 107,
+      "failures": 0
+    },
+    {
+      "kind": "ASan_UBSan_C89_native_recursion_limits",
+      "command": "make -C spreadsheet/engine edit_sanitize",
+      "checks": 107,
+      "failures": 0
+    },
+    {
+      "kind": "existing_calculation_regression_no_libm",
+      "command": "make -C spreadsheet/engine no_libm",
+      "checks": 3520,
+      "failures": 0
+    },
+    {
+      "kind": "Watcom_C16_compile",
+      "source": "spreadsheet/engine/sheet_edit.c",
+      "options": "-ml -zu -ecc -fpc -s -os -dSHEET_NO_LIBM -dSHEET_MAX_EVAL_DEPTH=12 -dSHEET_MAX_PARSE_DEPTH=16",
+      "returncode": 0
+    }
+  ],
+  "sizeof_host_sheet": 45064,
+  "sizeof_appearance": 8,
+  "upstream_commit": "caa9b436a7e870ca405c68c0a1ac1091f929f2a1",
+  "source_sha256": {
+    "spreadsheet/engine/sheet.c": "0bdef45d0b302e66166be84010f359cc08fe2f82860e8025e8327d15a5f861a0",
+    "spreadsheet/engine/sheet.h": "fb49125052642e39abde9f655c61833c70f4b722d9954f47cad030a728d02d91",
+    "spreadsheet/engine/sheet_edit.c": "4c23db6916f8837aec8c553994d25e2aafd90555b2275886d64558907bea6134",
+    "spreadsheet/engine/test_edit.c": "2d2930ee54d33f9dff61c31d30e8aed25784c2143d125e09ef6dc78cb233131f"
+  },
+  "limits": [
+    "No clipboard/undo storage added to Sheet",
+    "Range format/appearance operations visit occupied cells; blank cells are not allocated",
+    "Out-of-grid formula relocation fails before writing output or destination",
+    "Adjusted external formulas rejected; original opaque tokens belong to import codec",
+    "LeakSanitizer proc scanning disabled by test-only hook; ASan and UBSan remain active"
+  ],
+  "covered_appearance_validation": "Point size0or4..72, style flags0..15; invalid direct/copy/range mutations reject atomically"
+}

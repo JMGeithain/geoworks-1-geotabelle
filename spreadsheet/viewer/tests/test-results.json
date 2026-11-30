@@ -1,0 +1,51 @@
+{
+  "date": "2026-10-21",
+  "implementation": "Portable C89 Borland BGI EPS body decoder and real vector renderer; original QEPS operator behavior/preamble semantics; not arbitrary PostScript",
+  "checks": 3262,
+  "optimized_c89": "passed -O2 -std=c89 -pedantic -Wall -Wextra -Werror",
+  "address_undefined_sanitizers": "passed; leak scanning disabled for sandbox process metadata restriction",
+  "host_sizes": {
+    "EpsDocument": 23566,
+    "EpsWork": 10096
+  },
+  "native_expected_work_size": 7024,
+  "sources": {
+    "eps.h": "3a54c20bf36d4e2d2f6f413bfb7672846f021e99443d36f1b4d6cb46e4ab4de3",
+    "eps.c": "f78d3ebde8387dd77925f907857701daf26cf4c05eb58656b54d8fa39d82e51a",
+    "test_eps.c": "388bc3268bea1e96c45bbaf083ce94721e79bbb62ee37156f7163a962125730a"
+  },
+  "files": [
+    {
+      "file": "BUDGET.EPS",
+      "bytes": 17423,
+      "sha256": "767aac625102816171be6419a9ce69deac5081778fce2d47ebd59e918c8367fc",
+      "commands": 46,
+      "points": 244,
+      "text_bytes": 145,
+      "paths": 37,
+      "labels": 9,
+      "arcs": 20,
+      "operators": 182,
+      "render_line_calls": 183,
+      "render_fill_calls": 1173,
+      "final_warnings": 17
+    },
+    {
+      "file": "BALANCE.EPS",
+      "bytes": 16699,
+      "sha256": "8629eee58a35ce2d33245e1fb609e686acaa97d6d729e8459f3e72369157c955",
+      "commands": 29,
+      "points": 190,
+      "text_bytes": 189,
+      "paths": 21,
+      "labels": 8,
+      "arcs": 12,
+      "operators": 129,
+      "render_line_calls": 161,
+      "render_fill_calls": 637,
+      "final_warnings": 1
+    }
+  ],
+  "native_runtime": "pending root integration/runtime acceptance; host SVG proof does not establish native execution",
+  "rendering_limits": "Arc tessellation<=6degrees;16-color palette; approximate fallback font metrics/ascenders; simple even-odd polygon fill; no nonempty dash patterns, nonzero text rotation, monochrome fill patterns or arbitrary PS programs."
+}
