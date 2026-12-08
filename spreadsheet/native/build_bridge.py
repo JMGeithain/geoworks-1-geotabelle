@@ -23,19 +23,23 @@ symbols=manifest['symbols']
 # Native globals. Reserve room for additional native UI command methods; the
 # application state itself remains in a separate locked heap block.
 NATIVE_GLOBALS = {
- 'Window':0x200, 'GState':0x202, 'ReadResult':0x204, 'StateSeg':0x206, 'StateHandle':0x208, 'NeedsPaint':0x20a,
- 'DFSeen':0x20c, 'DFCount':0x20e,
- 'Host':0x210, 'Painter':0x250, 'DocHandle':0x290, 'DocChunk':0x292,
- 'Dirty':0x294, 'FileFormat':0x296, 'Records':0x2a0, 'Filename':0x380,
- 'ClipFile':0x300, 'ClipBlock':0x302, 'ClipHeader':0x304, 'ClipLock':0x306,
- 'ClipWidth':0x308, 'ClipHeight':0x30a, 'ClipOwner':0x30c, 'ClipOldState':0x30e,
- 'ReadActive':0x310,
+ 'Window':0x300, 'GState':0x302, 'ReadResult':0x304, 'StateSeg':0x306, 'StateHandle':0x308, 'NeedsPaint':0x30a,
+ 'DFSeen':0x30c, 'DFCount':0x30e,
+ 'Host':0x310, 'Painter':0x350, 'DocHandle':0x390, 'DocChunk':0x392,
+ 'Dirty':0x394, 'FileFormat':0x396, 'Records':0x3a0, 'Filename':0x480,
+ 'ClipFile':0x400, 'ClipBlock':0x402, 'ClipHeader':0x404, 'ClipLock':0x406,
+ 'ClipWidth':0x408, 'ClipHeight':0x40a, 'ClipOwner':0x40c, 'ClipOldState':0x40e,
+ 'ReadActive':0x410,
  # GeoTabelle info dialog: open flag and width of its view while painting.
- 'InfoActive':0x312, 'InfoW':0x314,
+ 'InfoActive':0x412, 'InfoW':0x414,
+ # GeoTabelle printing (PrintControl of the spool library, as in Notizblock).
+ 'PrintPC':0x416, 'PrintPCC':0x418, 'PrintGS':0x41a, 'PrintML':0x41c, 'PrintMT':0x41e,
+ 'PrintPPW':0x420, 'PrintPPH':0x422, 'PrintW':0x424, 'PrintH':0x426, 'PrintN':0x428,
+ 'PrintK':0x42a, 'PrintOld':0x42c, 'PrintRange':0x42e,
 }
 constants=''.join(f'{name} equ 0{offset:04x}h\n' for name,offset in NATIVE_GLOBALS.items())
 # GeoTabelle info dialog (objects/native_toolbar.py INFO_HANDLES) and logo.
-constants+='INFO_DIALOG equ 02a0h\nINFO_LOGO_Y equ 76\n'
+constants+='INFO_DIALOG equ 02a0h\nINFO_LOGO_Y equ 76\nPRINT_CONTROL equ 02c0h\n'
 # All public method entries are recorded by an offset table at the start of R2.
 methods=[(0xA01,'OpenApp'),(0xA03,'CloseApp'),(4,'Attach'),(0x57,'ViewClosed'),(0x49,'Exposed'),
  (0xC3,'StartSelect'),(0xC4,'EndSelect'),(0x79,'MouseButton'),(0xC9,'StartSelect'),(0xCA,'EndSelect'),(0x7A,'Pointer'),(0x7B,'KeyChar'),
@@ -141,6 +145,7 @@ for method,name,width,height in [(0xc40,'PageLetterPortrait',612,792),
  methods.append((method,name))
  text += f'\n{name} proc far\n mov ax,{width}\n mov bx,{height}\n jmp PageEvent\n{name} endp\n'
 methods.append((0xc3e,'RangeApply'))
+methods.append((0xc44,'PrintEvent'))
 # Let the assembler resolve exact operand offsets. Searching for marker byte
 # patterns in arbitrary machine code can mistake an instruction displacement
 # followed by MOV AX,FFFF for an actual far-call relocation.
@@ -203,11 +208,12 @@ icon_manifest=json.loads((icons/'icon-proposal.json').read_text())
 for icon in icon_manifest['resources']:
  records=b''.join(struct.pack('<BBH',r['info'],r.get('extra',0),r['offset']) for r in icon['relocations'])
  object_resources[icon['resource']]=((icons/icon['filename']).read_bytes(),records)
-result=pack(output,bytes(code),relocs,entries,data_size=0x600,stack_size=32768,globals_start=0x200,
+result=pack(output,bytes(code),relocs,entries,data_size=0x600,stack_size=32768,globals_start=0x300,
  object_resources=object_resources,long_name='GeoTabelle',permanent_name='geotabel',token=b'GTAB',extra_resources=extras,
  # C stores physical CS:offset callback pointers into R2. It must remain at
  # that segment for their complete lifetime, including while deactivated.
- code_flags=0x0a80,release=(1,3,0,0))
+ code_flags=0x0a80,release=(1,3,0,0),
+ extra_imports=[('spool',0x4000,(613,0))])
 result.update(scope='Native spreadsheet process with C16 engine, input, drawing, native document callbacks',
  bridge_code_bytes=len(code),c_code_bytes=sum(len(r['data']) for r in extras if r.get('role')=='C_CODE'),
  c_data_bytes=sum(len(r['data']) for r in extras if r.get('role')=='C_DATA'),

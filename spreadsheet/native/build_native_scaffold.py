@@ -114,7 +114,8 @@ def pack(output, code, code_relocations, methods, *, initialized=None,
          data_size=0x200, stack_size=8192, template=TEMPLATE,
          object_resources=None, long_name='Sheet1 Spreadsheet',
          permanent_name='sheet1', token=b'SHT1', extra_resources=None,
-         globals_start=VIEW_WINDOW, release=(0, 1, 0, 0), code_flags=None):
+         globals_start=VIEW_WINDOW, release=(0, 1, 0, 0), code_flags=None,
+         extra_imports=()):
     source = template.read_bytes()
     report = geodes.inspect(template)
     assert report['format'] == 'GEOS 1.x geode'
@@ -185,7 +186,21 @@ def pack(output, code, code_relocations, methods, *, initialized=None,
     tables = {'resource_sizes': table_start, 'resource_positions': table_start + count * 2,
               'resource_relocation_sizes': table_start + count * 6,
               'resource_flags': table_start + count * 8, 'end': table_start + count * 10}
-    result = bytearray(source[:table_start]) + bytearray(count * 10)
+    # Additional library imports (GeoTabelle: spool for the PrintControl, as
+    # in Notizblock) follow the ui import; 14 bytes each: name, attributes,
+    # protocol. Resource tables move behind them.
+    result = bytearray(source[:table_start])
+    for name, attributes, protocol in extra_imports:
+        result += name.encode('ascii').ljust(8, b' ') + struct.pack('<3H', attributes, *protocol)
+    if extra_imports:
+        imports = len(report['imports']) + len(extra_imports)
+        struct.pack_into('<H', result, 0xD2, imports)
+        struct.pack_into('<H', result, 0x114, imports)
+        table_start = len(result)
+        tables = {'resource_sizes': table_start, 'resource_positions': table_start + count * 2,
+                  'resource_relocation_sizes': table_start + count * 6,
+                  'resource_flags': table_start + count * 8, 'end': table_start + count * 10}
+    result += bytearray(count * 10)
     struct.pack_into('<H', result, 0xD0, count)
     struct.pack_into('<H', result, 0x118, count)
     assert len(token) == 4

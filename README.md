@@ -88,7 +88,8 @@ GeoWorks-1.2-Installation und werden nicht mitgeliefert. Dann
 
 ## Versionen
 
-- **1.3** (8.12.2026): Umlaute und ß beim Import/Export von Quattro-WQ1
+- **1.3** (8.12.2026): Drucken über Datei > Drucken (Tabelle, markierter
+  Bereich oder Diagramm, auch mehrseitig); Umlaute und ß beim Import/Export von Quattro-WQ1
   (DOS-Zeichensatz 437) und Lotus-WK1 werden richtig umgewandelt; der
   Öffnen- und Import-Dialog beginnt im Ordner GEOWORKS\DOCUMENT; Rückgängig
   belegt nur noch einen Speicherblock (vorher „Speicher voll“ beim Diagramm

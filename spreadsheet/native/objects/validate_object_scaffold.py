@@ -24,6 +24,12 @@ def validate(directory):
         reached.add(handle)
         payload = block.chunks[handle]
         assert block.flags[handle] & 1, f'Object flag missing at {handle:04X}'
+        if word(payload, 0) == 0x3001:
+            # GeoTabelle: PrintControl of the spool library (import 1); its
+            # generic links are 2 bytes later and it has no children.
+            assert word(payload, 2) == 1 and word(payload, 0x12) == 0, handle
+            classes['1001'] += 1
+            return
         assert word(payload, 0) == 0x3000, f'Non-native UI class at {handle:04X}'
         ui_class = word(payload, 2)
         assert ui_class in (44, 68, 75, 80, 84, 85, 86, 88), (handle, ui_class)  # 85: GenTextDisplay of the help windows
@@ -38,8 +44,9 @@ def validate(directory):
         while True:
             child_links += 1
             walk(child)
-            sibling = word(block.chunks[child], 0x0c)
-            assert word(block.chunks[child], 0x0e) == 0x4000
+            link = 0x0e if word(block.chunks[child], 0) == 0x3001 else 0x0c
+            sibling = word(block.chunks[child], link)
+            assert word(block.chunks[child], link + 2) == 0x4000
             if sibling & 1:
                 assert sibling == handle | 1, (child, sibling, handle)
                 break

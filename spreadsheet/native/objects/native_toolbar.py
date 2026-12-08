@@ -172,6 +172,29 @@ def add_info_dialog(block, native, filebox_chunk):
     return h['dlg']
 
 
+PRINT_HANDLES = {'pc': 0x2c0, 'pch': 0x2c2}
+
+
+def add_print_control(block, native, controller_chunk=0x22, controller_resource=13):
+    """PrintControl of the spool library (import 1) exactly as in Notizblock
+    (WORLD\\NOTEPAD.GEO resource 7 chunk 2Eh): attributes 2Ch, "Drucken..."
+    with dialog. It sends 0C44h with the print GString to the process and asks
+    the document controller for the document name. Hint 4047h places it in
+    the Datei menu. Its generic part starts 2 bytes later than that of UI
+    objects: the sibling link is at 0Eh/10h (set by the caller)."""
+    h = PRINT_HANDLES
+    for handle in h.values():
+        assert handle not in block.chunks, 'print chunk %04X in use' % handle
+    pc = struct.pack('<5H', 0x3001, 1, 0, 0x0a, 0x1f) + struct.pack(
+        '<10H', 0, 0, 0, 0, 0, 0, 0, 0, h['pch'], 0xc000) + bytes([2]) + struct.pack(
+        '<20H', 0, 0, 0x2c, 1, 1, 0, 0x7fff, 0, 0x240, 0x2d0, 0, 0, 0, 0, 0x0c44, 1, 0, 0x1000,
+        controller_chunk, 0x1000 | controller_resource)
+    assert len(pc) == 71
+    block.put(h['pc'], pc, 3)
+    block.put(h['pch'], struct.pack('<8H', 0x4005, 4, 0x4047, 4, 0x4006, 4, 0x4007, 4), 2)
+    return h['pc']
+
+
 def add_toolbar(block, native, target, source_root, filebox_chunk=0x2a):
     """Insert native controls before View38; return exact integration metadata.
 
@@ -532,10 +555,12 @@ def add_toolbar(block, native, target, source_root, filebox_chunk=0x2a):
         native.setword(block.chunks[dialog], 0x0e, 0x4000)
     help_menu['help_dialogs'] = help_dialogs
     # Primary: automatic File, Transfer, Edit, Format, Font, Graph, tools, view.
-    chain = [filebox_chunk, info_dialog, 0x88] + [menu['chunk'] for menu in menus] + [toolbar_handle, range_dialog, 0x38]
+    print_control = add_print_control(block, native)
+    chain = [filebox_chunk, print_control, info_dialog, 0x88] + [menu['chunk'] for menu in menus] + [toolbar_handle, range_dialog, 0x38]
     for current, sibling in zip(chain, chain[1:]):
-        native.setword(block.chunks[current], 0x0c, sibling)
-        native.setword(block.chunks[current], 0x0e, 0x4000)
+        link = 0x0e if current == print_control else 0x0c
+        native.setword(block.chunks[current], link, sibling)
+        native.setword(block.chunks[current], link + 2, 0x4000)
     font_info = []
     for family, filename, expected_id in [
             ('URW Roman', 'ROMAN.FNT', 0x1000),

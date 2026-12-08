@@ -79,11 +79,20 @@ B Übertragen > Als Quattro-WQ1 exportieren: einen Dateinamen mit der Endung .WQ
 C eingeben. Schriften und Diagramme bleiben nur in .GSS-Dateien erhalten.
 B Vor dem Öffnen einer anderen Datei die aktuelle Tabelle sichern.
 
+H DRUCKEN
+B Datei > Drucken druckt mit dem in GeoWorks eingestellten Drucker.
+B Ist ein Bereich markiert, wird nur dieser gedruckt, sonst alle belegten Zellen.
+C Lange Tabellen gehen auf mehrere Seiten: erst nach unten, dann nach rechts.
+B Wird gerade ein Diagramm angezeigt, wird das Diagramm gedruckt.
+
 H ZWISCHENABLAGE
 B Ausschneiden, Kopieren und Einfügen arbeiten mit Zellen samt Formeln.
 C Relative Bezüge werden beim Einfügen angepasst, $-Bezüge bleiben fest.
 B Kopieren legt zusätzlich eine Grafik in die GEOS-Zwischenablage, die sich in
-C GeoWrite oder GeoDraw einfügen lässt.
+C GeoWrite oder GeoDraw mit Bearbeiten > Einfügen einfügen lässt.
+B Tabelle als Grafik: Bereich markieren (oder Bearbeiten > Alles markieren),
+C dann Bearbeiten > Kopieren.
+B Diagramm als Grafik: Diagramm anzeigen, dann Bearbeiten > Kopieren.
 B Rückgängig nimmt die letzte Änderung zurück.
 
 H GRENZEN

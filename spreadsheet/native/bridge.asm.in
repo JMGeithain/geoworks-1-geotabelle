@@ -152,6 +152,140 @@ sdd_done:
  ret
 SetDocDir endp
 DocDirName db 5ch,'DOCUMENT',0
+; GeoTabelle 1.3: printing. The PrintControl (spool library, as in the
+; Notizblock) sends 0C44h after its dialog: CX:DX = PrintControl, BP = the
+; GString to draw into. Printable area = paper (6012h) minus margins (6016h);
+; the pages lie one below the other (document size 6009h), each moved down
+; by one paper height, as in the PDF-Betrachter. 025Ah ends the job.
+PrintEvent proc far
+ @SAVE
+ @ND
+ mov [PrintPC],cx
+ mov [PrintPCC],dx
+ mov [PrintGS],bp
+ mov word ptr [PrintN],0
+ cmp word ptr [DocHandle],0
+ je print_finish
+ mov ax,06016h
+ call PrintCall
+ mov [PrintML],ax
+ mov [PrintMT],cx
+ add dx,ax
+ add bp,cx
+ push dx
+ push bp
+ mov ax,06012h
+ call PrintCall
+ pop bp
+ pop bx
+ mov [PrintPPW],cx
+ mov [PrintPPH],dx
+ sub cx,bx
+ sub dx,bp
+ mov [PrintW],cx
+ mov [PrintH],dx
+ push dx
+ push cx
+ push ds
+ pop es
+ @STATE
+ @CD
+ @C(app_print_pages)
+ add sp,8
+ push ax
+ @ND
+ pop ax
+ mov [PrintN],ax
+ or ax,ax
+ jz print_finish
+ ; 16-bit document coordinates: at most 30 sheets per job
+ cmp ax,30
+ jbe print_count_ok
+ mov ax,30
+print_count_ok:
+ mov [PrintN],ax
+ mul word ptr [PrintPPH]
+ mov dx,ax
+ mov cx,[PrintPPW]
+ mov ax,06009h
+ call PrintCall
+ mov di,[PrintGS]
+ mov dx,[PrintML]
+ xor cx,cx
+ mov bx,[PrintMT]
+ xor ax,ax
+ @K(310)
+ @ND
+ mov ax,[GState]
+ mov [PrintOld],ax
+ mov ax,[PrintGS]
+ mov [GState],ax
+ mov word ptr [PrintK],0
+print_page:
+ push word ptr [PrintK]
+ push word ptr [PrintH]
+ push word ptr [PrintW]
+ push ds
+ pop es
+ push ds
+ mov ax,Painter
+ push ax
+ @STATE
+ @CD
+ @C(app_print_page)
+ add sp,14
+ @ND
+ inc word ptr [PrintK]
+ mov ax,[PrintK]
+ cmp ax,[PrintN]
+ jae print_pages_done
+ mov di,[PrintGS]
+ xor dx,dx
+ xor cx,cx
+ mov bx,[PrintPPH]
+ xor ax,ax
+ @K(310)
+ @ND
+ jmp print_page
+print_pages_done:
+ mov ax,[PrintOld]
+ mov [GState],ax
+print_finish:
+ @ND
+ mov ax,0025ah
+ call PrintCall
+ @ND
+ cmp word ptr [DocHandle],0
+ je print_no_status
+ push word ptr [PrintN]
+ push ds
+ pop es
+ @STATE
+ @CD
+ @C(app_print_done)
+ add sp,6
+ @ND
+ call Repaint
+print_no_status:
+ @RESTORE
+ retf
+PrintEvent endp
+; ObjMessage (call) to the PrintControl: AX = message, CX DX BP arguments.
+PrintCall proc near
+ push si
+ push di
+ ; Like Notizblock: always our own PrintControl (resource 3), not CX:DX.
+ push ax
+ mov bx,3
+ @K(150)
+ pop ax
+ mov si,PRINT_CONTROL
+ mov di,08080h
+ @K(169)
+ pop di
+ pop si
+ ret
+PrintCall endp
 CloseApp proc far
  ; Release locked application state before the native process exits.
  @SAVE
@@ -230,10 +364,52 @@ Repaint proc near
  mov di,[GState]
  @K(212)
  mov word ptr [GState],0
+ call PrintRangeUpdate
 repaint_done:
  @RESTORE
  ret
 Repaint endp
+; Keep the page range of the print dialog (6005h, CX..DX) at the number of
+; pages of the sheet on A4 with the PrintControl's standard margins (paper
+; 595 x 842 minus 36 points on each side). Sent only when it changes.
+PrintRangeUpdate proc near
+ cmp word ptr [StateSeg],0
+ je print_range_done
+ push 770
+ push 523
+ push ds
+ pop es
+ @STATE
+ @CD
+ @C(app_print_pages)
+ add sp,8
+ push ax
+ @ND
+ pop ax
+ or ax,ax
+ jnz print_range_some
+ inc ax
+print_range_some:
+ cmp ax,30
+ jbe print_range_max
+ mov ax,30
+print_range_max:
+ cmp ax,[PrintRange]
+ je print_range_done
+ mov [PrintRange],ax
+ push ax
+ mov bx,3
+ @K(150)
+ pop dx
+ mov si,PRINT_CONTROL
+ mov cx,1
+ mov ax,06005h
+ xor di,di
+ @K(169)
+ @ND
+print_range_done:
+ ret
+PrintRangeUpdate endp
 PaintBody proc near
  cmp word ptr [StateSeg],0
  je paint_empty
@@ -592,9 +768,9 @@ RangeApply proc far
  je range_no_document
  @SAVE
  @ND
- mov byte ptr [0400h],0
+ mov byte ptr [0500h],0
  mov cx,ds
- mov dx,0400h
+ mov dx,0500h
  mov bx,3
  @K(150)
  mov si,0212h
@@ -607,11 +783,11 @@ RangeApply proc far
  mov cx,31
 range_length_ok:
  mov si,cx
- mov byte ptr [si+0400h],0
+ mov byte ptr [si+0500h],0
  push ds
  pop es
  push ds
- mov ax,0400h
+ mov ax,0500h
  push ax
  @STATE
  @CD

@@ -665,8 +665,27 @@ static void test_german(void)
     CHECK(host.texts == 8);
 }
 
+
+static void test_printing(void)
+{
+    ChartPainter p;
+    unsigned short row;
+    initialize();
+    CHECK(app_print_pages(&app, 500, 700) == 1);
+    for (row = 0; row < 60; ++row) CHECK(sheet_set_number(&app.sheet, row, 0, row) == SHEET_OK);
+    CHECK(sheet_set_number(&app.sheet, 0, 19, 1.0) == SHEET_OK);
+    CHECK(app_print_pages(&app, 500, 700) > 2);
+    CHECK(app_print_pages(&app, 10, 700) == 0);
+    p = painter(); host.fills = host.texts = 0;
+    for (row = 0; row < app_print_pages(&app, 500, 700); ++row) app_print_page(&app, &p, 500, 700, row);
+    CHECK(host.fills > 60 && host.texts >= 61);
+    app_print_done(&app, 3);
+    app_dispose(&app);
+}
+
 int main(void)
 {
+    test_printing();
     test_german();
     test_editing();
     test_charts_and_native_save();

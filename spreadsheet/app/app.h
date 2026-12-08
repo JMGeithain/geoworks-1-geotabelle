@@ -91,6 +91,10 @@ void app_set_borders(AppState *app, unsigned short enabled);
 unsigned short app_copy_width(AppState *app);
 unsigned short app_copy_height(AppState *app);
 void app_paint_selection(AppState *app, const ChartPainter *painter);
+unsigned short app_print_pages(AppState *app, unsigned short width, unsigned short height);
+void app_print_page(AppState *app, const ChartPainter *painter, unsigned short width,
+                    unsigned short height, unsigned short page);
+void app_print_done(AppState *app, unsigned short pages);
 /* Shared editor helpers; exposed for the separate heap clipboard module. */
 SheetRange app_selection(const AppState *app);
 void app_status(AppState *app, const char *text);
