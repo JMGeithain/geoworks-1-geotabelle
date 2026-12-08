@@ -14,6 +14,11 @@ C Einfügemarke | innerhalb des Textes.
 B Entf löscht die markierten Zellen, beim Bearbeiten das Zeichen rechts der Marke.
 B Esc bricht eine Eingabe ab.
 
+H KNOPFLEISTE
+B Oben: Neu, Öffnen, Sichern, Zelle bearbeiten, Löschen, Ausschneiden, Kopieren,
+C Einfügen und Rückgängig – mit den Bildern aus GeoCalc unter FreeGEOS.
+B Unten: Säulen, Balken, Linien, Kreis, Fläche, Punkte (XY) und gestapelte Säulen.
+
 H MARKIEREN UND BEWEGEN
 B Mit gedrückter Maustaste ziehen oder Umschalt + Pfeiltasten markiert einen Bereich.
 B Pos1 springt nach A1, Ende zur letzten benutzten Zelle, Bild auf/ab blättert.
@@ -79,9 +84,10 @@ B Ausschneiden, Kopieren und Einfügen arbeiten mit Zellen samt Formeln.
 C Relative Bezüge werden beim Einfügen angepasst, $-Bezüge bleiben fest.
 B Kopieren legt zusätzlich eine Grafik in die GEOS-Zwischenablage, die sich in
 C GeoWrite oder GeoDraw einfügen lässt.
-B Zurück (Rückgängig) nimmt die letzte Änderung zurück.
+B Rückgängig nimmt die letzte Änderung zurück.
 
 H GRENZEN
 B 256 belegte Zellen zwischen A1 und IV8192, höchstens 127 Zeichen je Zelle.
 B Nach einem Klick auf einen Knopf der Knopfleiste einmal in die Tabelle klicken,
 C damit die Tasten wieder an die Tabelle gehen.
+B Datei > Info über GeoTabelle zeigt Version und Lizenz.

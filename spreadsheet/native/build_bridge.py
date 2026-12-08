@@ -30,12 +30,16 @@ NATIVE_GLOBALS = {
  'ClipFile':0x300, 'ClipBlock':0x302, 'ClipHeader':0x304, 'ClipLock':0x306,
  'ClipWidth':0x308, 'ClipHeight':0x30a, 'ClipOwner':0x30c, 'ClipOldState':0x30e,
  'ReadActive':0x310,
+ # GeoTabelle info dialog: open flag and width of its view while painting.
+ 'InfoActive':0x312, 'InfoW':0x314,
 }
 constants=''.join(f'{name} equ 0{offset:04x}h\n' for name,offset in NATIVE_GLOBALS.items())
+# GeoTabelle info dialog (objects/native_toolbar.py INFO_HANDLES) and logo.
+constants+='INFO_DIALOG equ 02a0h\nINFO_LOGO_Y equ 76\n'
 # All public method entries are recorded by an offset table at the start of R2.
 methods=[(0xA01,'OpenApp'),(0xA03,'CloseApp'),(4,'Attach'),(0x57,'ViewClosed'),(0x49,'Exposed'),
  (0xC3,'StartSelect'),(0xC4,'EndSelect'),(0x79,'MouseButton'),(0xC9,'StartSelect'),(0xCA,'EndSelect'),(0x7A,'Pointer'),(0x7B,'KeyChar'),
- (0xC00,'FileOpen'),(0xC01,'FileSave'),(0xC02,'FileSaveAs'),(0xC03,'FileOpen'),
+ (0xC00,'FileOpen'),(0xC01,'InfoOpen'),(0xC02,'InfoClose'),(0xC03,'FileOpen'),
  (0xC04,'FileExport'),(0xC05,'FileClose'),(0xC06,'BarChart'),(0xC07,'LineChart'),
  (0x123,'DocNew'),(0x124,'DocRead'),(0x125,'DocWrite'),(0x128,'DocNames'),
  (0x129,'DocSave'),(0x12A,'DocNoop'),(0x12B,'DocRead'),(0x12C,'DocClosed'),(0x12D,'DocClosed')]
@@ -162,6 +166,10 @@ text=text.replace('@STATE','push word ptr es:[StateSeg]\n xor ax,ax\n push ax')
 text=re.sub(r'(?m)^ push ([0-9]+)$', lambda m: ' db 068h\n dw '+m.group(1), text)
 metadata='\nNativeFixupTable label word\n'+''.join(' db %d,%d\n dw %s\n'%(info,extra,label) for info,extra,label in fixups)
 metadata+=' dw NativeFixupTable,%d,04753h,05846h\n'%len(fixups)
+# JME spiral logo 72 x 72, 4 bit with mask (from Zeichensatz Tabelle,
+# tools/make_logo.py <- gtsaboutlogo.goh of FreeGEOS Test), drawn by GrDrawBitmap.
+logo=(HERE/'jme_logo.bin').read_bytes()
+text+='\nInfoLogo label byte\n'+''.join(' db '+','.join('0%02xh'%b for b in logo[i:i+16])+'\n' for i in range(0,len(logo),16))
 text='BridgeCode segment resource\n'+constants+'dw '+','.join(name for msg,name in methods)+'\n'+text+metadata+'\nBridgeCode ends\nend\n'
 asm=build_dir/'bridge.asm';asm.write_text(text)
 runner=[str(ROOT/'pm-backport/toolchain-research/qemu-i386-static'),'-L',str(ROOT/'spreadsheet/toolchain/sysroot')]
@@ -199,7 +207,7 @@ result=pack(output,bytes(code),relocs,entries,data_size=0x600,stack_size=32768,g
  object_resources=object_resources,long_name='GeoTabelle',permanent_name='geotabel',token=b'GTAB',extra_resources=extras,
  # C stores physical CS:offset callback pointers into R2. It must remain at
  # that segment for their complete lifetime, including while deactivated.
- code_flags=0x0a80,release=(1,1,0,0))
+ code_flags=0x0a80,release=(1,2,0,0))
 result.update(scope='Native spreadsheet process with C16 engine, input, drawing, native document callbacks',
  bridge_code_bytes=len(code),c_code_bytes=sum(len(r['data']) for r in extras if r.get('role')=='C_CODE'),
  c_data_bytes=sum(len(r['data']) for r in extras if r.get('role')=='C_DATA'),

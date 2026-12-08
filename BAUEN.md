@@ -82,4 +82,9 @@ geändert: app.c, app.h, app_edit.c, paint_grid.inc, test_app.c
           native/objects/*.py (deutsche Menüs, Knöpfe, Dialoge, Hilfe-Menü,
                                Knopfleiste zweizeilig, Hilfe-Menü mit
                                Hilfe- und Info-Dialog, Ansicht 600 x 330
-                               Start-/Mindestgröße, bis 1600 x 1200)
+                               Start-/Mindestgröße, bis 1600 x 1200;
+                               ab 1.2 Bildknöpfe aus upstream/freegeos-art
+                               und Info-Fenster im Datei-Menü)
+neu in 1.2: spreadsheet/app/info_de.c/.h (Texte des Info-Fensters),
+            spreadsheet/native/jme_logo.bin (Logo 72 x 72, aus Zeichensatz
+            Tabelle, tools/make_logo.py), Info-Behandlung in bridge.asm.in

@@ -55,43 +55,43 @@
     "Zelle bearbeiten": {
       "name": "Zelle bearbeiten",
       "resource": 3,
-      "chunk": 274,
+      "chunk": 328,
       "message": 3080
     },
     "L\u00f6schen": {
       "name": "L\u00f6schen",
       "resource": 3,
-      "chunk": 278,
+      "chunk": 332,
       "message": 3081
     },
     "Ausschneiden": {
       "name": "Ausschneiden",
       "resource": 3,
-      "chunk": 282,
+      "chunk": 336,
       "message": 3083
     },
     "Kopieren": {
       "name": "Kopieren",
       "resource": 3,
-      "chunk": 286,
+      "chunk": 340,
       "message": 3082
     },
     "Einf\u00fcgen": {
       "name": "Einf\u00fcgen",
       "resource": 3,
-      "chunk": 290,
+      "chunk": 344,
       "message": 3084
     },
     "R\u00fcckg\u00e4ngig": {
       "name": "R\u00fcckg\u00e4ngig",
       "resource": 3,
-      "chunk": 294,
+      "chunk": 348,
       "message": 3085
     },
     "Alles markieren": {
       "name": "Alles markieren",
       "resource": 3,
-      "chunk": 298,
+      "chunk": 352,
       "message": 3086
     },
     "Bereich markieren...": {
@@ -105,103 +105,103 @@
     "Standard": {
       "name": "Standard",
       "resource": 3,
-      "chunk": 308,
+      "chunk": 362,
       "message": 3104
     },
     "Fest (2 Stellen)": {
       "name": "Fest (2 Stellen)",
       "resource": 3,
-      "chunk": 312,
+      "chunk": 366,
       "message": 3105
     },
     "Prozent (2 Stellen)": {
       "name": "Prozent (2 Stellen)",
       "resource": 3,
-      "chunk": 316,
+      "chunk": 370,
       "message": 3106
     },
     "W\u00e4hrung (2 Stellen)": {
       "name": "W\u00e4hrung (2 Stellen)",
       "resource": 3,
-      "chunk": 320,
+      "chunk": 374,
       "message": 3107
     },
     "Wissenschaftlich (2 Stellen)": {
       "name": "Wissenschaftlich (2 Stellen)",
       "resource": 3,
-      "chunk": 324,
+      "chunk": 378,
       "message": 3108
     },
     "Linksb\u00fcndig": {
       "name": "Linksb\u00fcndig",
       "resource": 3,
-      "chunk": 328,
+      "chunk": 382,
       "message": 3109
     },
     "Zentriert": {
       "name": "Zentriert",
       "resource": 3,
-      "chunk": 332,
+      "chunk": 386,
       "message": 3110
     },
     "Rechtsb\u00fcndig": {
       "name": "Rechtsb\u00fcndig",
       "resource": 3,
-      "chunk": 336,
+      "chunk": 390,
       "message": 3111
     },
     "Fett": {
       "name": "Fett",
       "resource": 3,
-      "chunk": 340,
+      "chunk": 394,
       "message": 3112
     },
     "Kursiv": {
       "name": "Kursiv",
       "resource": 3,
-      "chunk": 344,
+      "chunk": 398,
       "message": 3113
     },
     "Unterstrichen": {
       "name": "Unterstrichen",
       "resource": 3,
-      "chunk": 348,
+      "chunk": 402,
       "message": 3114
     },
     "Schmale Spalten (8)": {
       "name": "Schmale Spalten (8)",
       "resource": 3,
-      "chunk": 352,
+      "chunk": 406,
       "message": 3129
     },
     "Normale Spalten (12)": {
       "name": "Normale Spalten (12)",
       "resource": 3,
-      "chunk": 356,
+      "chunk": 410,
       "message": 3130
     },
     "Breite Spalten (20)": {
       "name": "Breite Spalten (20)",
       "resource": 3,
-      "chunk": 360,
+      "chunk": 414,
       "message": 3131
     },
     "Gitternetz zeigen": {
       "name": "Gitternetz zeigen",
       "resource": 3,
-      "chunk": 364,
+      "chunk": 418,
       "message": 3132
     },
     "Gitternetz ausblenden": {
       "name": "Gitternetz ausblenden",
       "resource": 3,
-      "chunk": 368,
+      "chunk": 422,
       "message": 3133
     },
     "A4 hoch": {
       "name": "A4 hoch",
       "resource": 3,
-      "chunk": 458,
+      "chunk": 512,
       "message": 3138,
       "width_points": 595,
       "height_points": 842,
@@ -210,7 +210,7 @@
     "A4 quer": {
       "name": "A4 quer",
       "resource": 3,
-      "chunk": 462,
+      "chunk": 516,
       "message": 3139,
       "width_points": 842,
       "height_points": 595,
@@ -219,7 +219,7 @@
     "US-Letter hoch": {
       "name": "US-Letter hoch",
       "resource": 3,
-      "chunk": 466,
+      "chunk": 520,
       "message": 3136,
       "width_points": 612,
       "height_points": 792,
@@ -228,7 +228,7 @@
     "US-Letter quer": {
       "name": "US-Letter quer",
       "resource": 3,
-      "chunk": 470,
+      "chunk": 524,
       "message": 3137,
       "width_points": 792,
       "height_points": 612,
@@ -237,97 +237,97 @@
     "URW Roman 10 Punkt": {
       "name": "URW Roman 10 Punkt",
       "resource": 3,
-      "chunk": 378,
+      "chunk": 432,
       "message": 3120
     },
     "URW Roman 12 Punkt": {
       "name": "URW Roman 12 Punkt",
       "resource": 3,
-      "chunk": 382,
+      "chunk": 436,
       "message": 3121
     },
     "URW Roman 14 Punkt": {
       "name": "URW Roman 14 Punkt",
       "resource": 3,
-      "chunk": 386,
+      "chunk": 440,
       "message": 3122
     },
     "URW Sans 10 Punkt": {
       "name": "URW Sans 10 Punkt",
       "resource": 3,
-      "chunk": 390,
+      "chunk": 444,
       "message": 3123
     },
     "URW Sans 12 Punkt": {
       "name": "URW Sans 12 Punkt",
       "resource": 3,
-      "chunk": 394,
+      "chunk": 448,
       "message": 3124
     },
     "URW Sans 14 Punkt": {
       "name": "URW Sans 14 Punkt",
       "resource": 3,
-      "chunk": 398,
+      "chunk": 452,
       "message": 3125
     },
     "URW Mono 10 Punkt": {
       "name": "URW Mono 10 Punkt",
       "resource": 3,
-      "chunk": 402,
+      "chunk": 456,
       "message": 3126
     },
     "URW Mono 12 Punkt": {
       "name": "URW Mono 12 Punkt",
       "resource": 3,
-      "chunk": 406,
+      "chunk": 460,
       "message": 3127
     },
     "URW Mono 14 Punkt": {
       "name": "URW Mono 14 Punkt",
       "resource": 3,
-      "chunk": 410,
+      "chunk": 464,
       "message": 3128
     },
     "S\u00e4ulendiagramm": {
       "name": "S\u00e4ulendiagramm",
       "resource": 3,
-      "chunk": 418,
+      "chunk": 472,
       "message": 3078
     },
     "Balkendiagramm (waagerecht)": {
       "name": "Balkendiagramm (waagerecht)",
       "resource": 3,
-      "chunk": 422,
+      "chunk": 476,
       "message": 3088
     },
     "Liniendiagramm": {
       "name": "Liniendiagramm",
       "resource": 3,
-      "chunk": 426,
+      "chunk": 480,
       "message": 3079
     },
     "Kreisdiagramm": {
       "name": "Kreisdiagramm",
       "resource": 3,
-      "chunk": 430,
+      "chunk": 484,
       "message": 3089
     },
     "Fl\u00e4chendiagramm": {
       "name": "Fl\u00e4chendiagramm",
       "resource": 3,
-      "chunk": 434,
+      "chunk": 488,
       "message": 3090
     },
     "Punktdiagramm (XY)": {
       "name": "Punktdiagramm (XY)",
       "resource": 3,
-      "chunk": 438,
+      "chunk": 492,
       "message": 3091
     },
     "Gestapelte S\u00e4ulen": {
       "name": "Gestapelte S\u00e4ulen",
       "resource": 3,
-      "chunk": 442,
+      "chunk": 496,
       "message": 3092
     }
   },
@@ -397,222 +397,222 @@
         "message": 16896,
         "output_chunk": 42,
         "output_handle": 16384,
-        "moniker_chunk": 154,
-        "original_bitmap_art": null,
-        "label": "New"
+        "moniker_chunk": 160,
+        "original_bitmap_art": "New",
+        "label": null
       },
       {
         "name": "Open",
         "resource": 3,
-        "chunk": 156,
+        "chunk": 162,
         "message": 16897,
         "output_chunk": 42,
         "output_handle": 16384,
-        "moniker_chunk": 158,
-        "original_bitmap_art": null,
-        "label": "Open"
+        "moniker_chunk": 170,
+        "original_bitmap_art": "Open",
+        "label": null
       },
       {
         "name": "Save",
         "resource": 3,
-        "chunk": 160,
+        "chunk": 172,
         "message": 16898,
         "output_chunk": 42,
         "output_handle": 16384,
-        "moniker_chunk": 162,
-        "original_bitmap_art": null,
-        "label": "Save"
+        "moniker_chunk": 180,
+        "original_bitmap_art": "Save",
+        "label": null
       },
       {
         "name": "Edit",
         "resource": 3,
-        "chunk": 164,
+        "chunk": 182,
         "message": 3080,
         "output_chunk": 0,
         "output_handle": 4096,
-        "moniker_chunk": 172,
+        "moniker_chunk": 190,
         "original_bitmap_art": "Edit",
         "label": null
       },
       {
         "name": "Clear",
         "resource": 3,
-        "chunk": 174,
+        "chunk": 192,
         "message": 3081,
         "output_chunk": 0,
         "output_handle": 4096,
-        "moniker_chunk": 176,
-        "original_bitmap_art": null,
-        "label": "Clear"
+        "moniker_chunk": 200,
+        "original_bitmap_art": "Clear",
+        "label": null
       },
       {
         "name": "Cut",
         "resource": 3,
-        "chunk": 178,
+        "chunk": 202,
         "message": 3083,
         "output_chunk": 0,
         "output_handle": 4096,
-        "moniker_chunk": 180,
-        "original_bitmap_art": null,
-        "label": "Cut"
+        "moniker_chunk": 210,
+        "original_bitmap_art": "Cut",
+        "label": null
       },
       {
         "name": "Copy",
         "resource": 3,
-        "chunk": 182,
+        "chunk": 212,
         "message": 3082,
         "output_chunk": 0,
         "output_handle": 4096,
-        "moniker_chunk": 184,
-        "original_bitmap_art": null,
-        "label": "Copy"
+        "moniker_chunk": 220,
+        "original_bitmap_art": "Copy",
+        "label": null
       },
       {
         "name": "Paste",
         "resource": 3,
-        "chunk": 186,
+        "chunk": 222,
         "message": 3084,
         "output_chunk": 0,
         "output_handle": 4096,
-        "moniker_chunk": 188,
-        "original_bitmap_art": null,
-        "label": "Paste"
+        "moniker_chunk": 230,
+        "original_bitmap_art": "Paste",
+        "label": null
       },
       {
         "name": "Undo",
         "resource": 3,
-        "chunk": 190,
+        "chunk": 232,
         "message": 3085,
         "output_chunk": 0,
         "output_handle": 4096,
-        "moniker_chunk": 192,
-        "original_bitmap_art": null,
-        "label": "Undo"
+        "moniker_chunk": 240,
+        "original_bitmap_art": "Undo",
+        "label": null
       },
       {
         "name": "Column",
         "resource": 3,
-        "chunk": 194,
+        "chunk": 242,
         "message": 3078,
         "output_chunk": 0,
         "output_handle": 4096,
-        "moniker_chunk": 202,
+        "moniker_chunk": 250,
         "original_bitmap_art": "Column",
         "label": null
       },
       {
         "name": "Bar",
         "resource": 3,
-        "chunk": 204,
+        "chunk": 252,
         "message": 3088,
         "output_chunk": 0,
         "output_handle": 4096,
-        "moniker_chunk": 212,
+        "moniker_chunk": 260,
         "original_bitmap_art": "Bar",
         "label": null
       },
       {
         "name": "Line",
         "resource": 3,
-        "chunk": 214,
+        "chunk": 262,
         "message": 3079,
         "output_chunk": 0,
         "output_handle": 4096,
-        "moniker_chunk": 222,
+        "moniker_chunk": 270,
         "original_bitmap_art": "Line",
         "label": null
       },
       {
         "name": "Pie",
         "resource": 3,
-        "chunk": 224,
+        "chunk": 272,
         "message": 3089,
         "output_chunk": 0,
         "output_handle": 4096,
-        "moniker_chunk": 232,
+        "moniker_chunk": 280,
         "original_bitmap_art": "Pie",
         "label": null
       },
       {
         "name": "Area",
         "resource": 3,
-        "chunk": 234,
+        "chunk": 282,
         "message": 3090,
         "output_chunk": 0,
         "output_handle": 4096,
-        "moniker_chunk": 242,
+        "moniker_chunk": 290,
         "original_bitmap_art": "Area",
         "label": null
       },
       {
         "name": "Scatter",
         "resource": 3,
-        "chunk": 244,
+        "chunk": 292,
         "message": 3091,
         "output_chunk": 0,
         "output_handle": 4096,
-        "moniker_chunk": 252,
+        "moniker_chunk": 300,
         "original_bitmap_art": "Scatter",
         "label": null
       },
       {
         "name": "Stack",
         "resource": 3,
-        "chunk": 254,
+        "chunk": 302,
         "message": 3092,
         "output_chunk": 0,
         "output_handle": 4096,
-        "moniker_chunk": 256,
-        "original_bitmap_art": null,
-        "label": "Stack"
+        "moniker_chunk": 310,
+        "original_bitmap_art": "Stack",
+        "label": null
       }
     ],
     "menus": [
       {
         "name": "Edit",
         "resource": 3,
-        "chunk": 268,
+        "chunk": 322,
         "commands": [
           {
             "name": "Zelle bearbeiten",
             "resource": 3,
-            "chunk": 274,
+            "chunk": 328,
             "message": 3080
           },
           {
             "name": "L\u00f6schen",
             "resource": 3,
-            "chunk": 278,
+            "chunk": 332,
             "message": 3081
           },
           {
             "name": "Ausschneiden",
             "resource": 3,
-            "chunk": 282,
+            "chunk": 336,
             "message": 3083
           },
           {
             "name": "Kopieren",
             "resource": 3,
-            "chunk": 286,
+            "chunk": 340,
             "message": 3082
           },
           {
             "name": "Einf\u00fcgen",
             "resource": 3,
-            "chunk": 290,
+            "chunk": 344,
             "message": 3084
           },
           {
             "name": "R\u00fcckg\u00e4ngig",
             "resource": 3,
-            "chunk": 294,
+            "chunk": 348,
             "message": 3085
           },
           {
             "name": "Alles markieren",
             "resource": 3,
-            "chunk": 298,
+            "chunk": 352,
             "message": 3086
           },
           {
@@ -628,102 +628,102 @@
       {
         "name": "Format",
         "resource": 3,
-        "chunk": 302,
+        "chunk": 356,
         "commands": [
           {
             "name": "Standard",
             "resource": 3,
-            "chunk": 308,
+            "chunk": 362,
             "message": 3104
           },
           {
             "name": "Fest (2 Stellen)",
             "resource": 3,
-            "chunk": 312,
+            "chunk": 366,
             "message": 3105
           },
           {
             "name": "Prozent (2 Stellen)",
             "resource": 3,
-            "chunk": 316,
+            "chunk": 370,
             "message": 3106
           },
           {
             "name": "W\u00e4hrung (2 Stellen)",
             "resource": 3,
-            "chunk": 320,
+            "chunk": 374,
             "message": 3107
           },
           {
             "name": "Wissenschaftlich (2 Stellen)",
             "resource": 3,
-            "chunk": 324,
+            "chunk": 378,
             "message": 3108
           },
           {
             "name": "Linksb\u00fcndig",
             "resource": 3,
-            "chunk": 328,
+            "chunk": 382,
             "message": 3109
           },
           {
             "name": "Zentriert",
             "resource": 3,
-            "chunk": 332,
+            "chunk": 386,
             "message": 3110
           },
           {
             "name": "Rechtsb\u00fcndig",
             "resource": 3,
-            "chunk": 336,
+            "chunk": 390,
             "message": 3111
           },
           {
             "name": "Fett",
             "resource": 3,
-            "chunk": 340,
+            "chunk": 394,
             "message": 3112
           },
           {
             "name": "Kursiv",
             "resource": 3,
-            "chunk": 344,
+            "chunk": 398,
             "message": 3113
           },
           {
             "name": "Unterstrichen",
             "resource": 3,
-            "chunk": 348,
+            "chunk": 402,
             "message": 3114
           },
           {
             "name": "Schmale Spalten (8)",
             "resource": 3,
-            "chunk": 352,
+            "chunk": 406,
             "message": 3129
           },
           {
             "name": "Normale Spalten (12)",
             "resource": 3,
-            "chunk": 356,
+            "chunk": 410,
             "message": 3130
           },
           {
             "name": "Breite Spalten (20)",
             "resource": 3,
-            "chunk": 360,
+            "chunk": 414,
             "message": 3131
           },
           {
             "name": "Gitternetz zeigen",
             "resource": 3,
-            "chunk": 364,
+            "chunk": 418,
             "message": 3132
           },
           {
             "name": "Gitternetz ausblenden",
             "resource": 3,
-            "chunk": 368,
+            "chunk": 422,
             "message": 3133
           }
         ],
@@ -731,12 +731,12 @@
           {
             "name": "Page",
             "resource": 3,
-            "chunk": 452,
+            "chunk": 506,
             "commands": [
               {
                 "name": "A4 hoch",
                 "resource": 3,
-                "chunk": 458,
+                "chunk": 512,
                 "message": 3138,
                 "width_points": 595,
                 "height_points": 842,
@@ -745,7 +745,7 @@
               {
                 "name": "A4 quer",
                 "resource": 3,
-                "chunk": 462,
+                "chunk": 516,
                 "message": 3139,
                 "width_points": 842,
                 "height_points": 595,
@@ -754,7 +754,7 @@
               {
                 "name": "US-Letter hoch",
                 "resource": 3,
-                "chunk": 466,
+                "chunk": 520,
                 "message": 3136,
                 "width_points": 612,
                 "height_points": 792,
@@ -763,7 +763,7 @@
               {
                 "name": "US-Letter quer",
                 "resource": 3,
-                "chunk": 470,
+                "chunk": 524,
                 "message": 3137,
                 "width_points": 792,
                 "height_points": 612,
@@ -776,60 +776,60 @@
       {
         "name": "Font",
         "resource": 3,
-        "chunk": 372,
+        "chunk": 426,
         "commands": [
           {
             "name": "URW Roman 10 Punkt",
             "resource": 3,
-            "chunk": 378,
+            "chunk": 432,
             "message": 3120
           },
           {
             "name": "URW Roman 12 Punkt",
             "resource": 3,
-            "chunk": 382,
+            "chunk": 436,
             "message": 3121
           },
           {
             "name": "URW Roman 14 Punkt",
             "resource": 3,
-            "chunk": 386,
+            "chunk": 440,
             "message": 3122
           },
           {
             "name": "URW Sans 10 Punkt",
             "resource": 3,
-            "chunk": 390,
+            "chunk": 444,
             "message": 3123
           },
           {
             "name": "URW Sans 12 Punkt",
             "resource": 3,
-            "chunk": 394,
+            "chunk": 448,
             "message": 3124
           },
           {
             "name": "URW Sans 14 Punkt",
             "resource": 3,
-            "chunk": 398,
+            "chunk": 452,
             "message": 3125
           },
           {
             "name": "URW Mono 10 Punkt",
             "resource": 3,
-            "chunk": 402,
+            "chunk": 456,
             "message": 3126
           },
           {
             "name": "URW Mono 12 Punkt",
             "resource": 3,
-            "chunk": 406,
+            "chunk": 460,
             "message": 3127
           },
           {
             "name": "URW Mono 14 Punkt",
             "resource": 3,
-            "chunk": 410,
+            "chunk": 464,
             "message": 3128
           }
         ]
@@ -842,43 +842,43 @@
           {
             "name": "S\u00e4ulendiagramm",
             "resource": 3,
-            "chunk": 418,
+            "chunk": 472,
             "message": 3078
           },
           {
             "name": "Balkendiagramm (waagerecht)",
             "resource": 3,
-            "chunk": 422,
+            "chunk": 476,
             "message": 3088
           },
           {
             "name": "Liniendiagramm",
             "resource": 3,
-            "chunk": 426,
+            "chunk": 480,
             "message": 3079
           },
           {
             "name": "Kreisdiagramm",
             "resource": 3,
-            "chunk": 430,
+            "chunk": 484,
             "message": 3089
           },
           {
             "name": "Fl\u00e4chendiagramm",
             "resource": 3,
-            "chunk": 434,
+            "chunk": 488,
             "message": 3090
           },
           {
             "name": "Punktdiagramm (XY)",
             "resource": 3,
-            "chunk": 438,
+            "chunk": 492,
             "message": 3091
           },
           {
             "name": "Gestapelte S\u00e4ulen",
             "resource": 3,
-            "chunk": 442,
+            "chunk": 496,
             "message": 3092
           }
         ]
@@ -886,32 +886,32 @@
       {
         "name": "Help",
         "resource": 3,
-        "chunk": 446,
+        "chunk": 500,
         "commands": [],
         "help_dialogs": [
-          576,
-          624
+          576
         ]
       }
     ],
     "primary_child_chain": [
       42,
+      672,
       136,
-      268,
-      302,
-      372,
+      322,
+      356,
+      426,
       58,
-      446,
+      500,
       140,
       528,
       56
     ],
     "document_menu_chunks": [
-      268,
-      302,
-      372,
+      322,
+      356,
+      426,
       58,
-      446
+      500
     ],
     "font_evidence": [
       {
@@ -956,7 +956,7 @@
       "dl": 1
     },
     "limits": [
-      "File/clipboard/stacked-chart toolbar controls use text monikers; no matching pinned glyphs were supplied.",
+      "All toolbar controls use bitmap monikers (GeoCalc/FreeGEOS art, stacked chart drawn).",
       "Native1.x tooltip behavior is not assumed; menu names remain available.",
       "Bridge should enable/disable document_tools_chunk with its document lifecycle."
     ]

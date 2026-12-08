@@ -11,7 +11,7 @@ SOURCES = [
     'spreadsheet/wq1/wq1_formula.c', 'spreadsheet/chart/chart.c',
     'spreadsheet/chart/chart_sheet.c', 'spreadsheet/app/native_file.c',
     'spreadsheet/app/app.c', 'spreadsheet/app/app_edit.c', 'spreadsheet/viewer/eps.c',
-    'spreadsheet/app/locale_de.c',
+    'spreadsheet/app/locale_de.c', 'spreadsheet/app/info_de.c',
 ]
 
 def main():

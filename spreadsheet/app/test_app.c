@@ -1,5 +1,6 @@
 #include "app.h"
 #include "locale_de.h"
+#include "info_de.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -658,6 +659,10 @@ static void test_german(void)
     /* Painting the edited sheet with German values works. */
     p = painter(); app_paint(&app, &p);
     CHECK(host.texts > 0);
+    /* Info dialog: eight centred lines inside the dialog view. */
+    host.texts = 0;
+    app_paint_info(&p, INFO_WIDTH, INFO_HEIGHT);
+    CHECK(host.texts == 8);
 }
 
 int main(void)

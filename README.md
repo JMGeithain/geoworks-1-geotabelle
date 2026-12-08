@@ -5,7 +5,8 @@ Deutsche und verbesserte Tabellenkalkulation für GeoWorks / Ensemble 1.2
 Rechenkern, Dateiformate und Diagramme stammen aus GeoSheet, die Oberfläche
 ist vollständig deutsch und um einige Funktionen erweitert.
 
-![Zweizeilige Knopfleiste bei 640 × 480](bilder/01-zweizeilige-knopfleiste-640x480.png)
+![Knopfleiste mit Bildern bei 640 × 480](bilder/01-zweizeilige-knopfleiste-640x480.png)
+![Info über GeoTabelle](bilder/03-infofenster.png)
 ![Hilfefenster](bilder/02-hilfefenster.png)
 
 ## Installation
@@ -24,7 +25,10 @@ läuft neben einem vorhandenen `GEOSHEET.GEO`.
   Diagramm und Hilfe, deutsche Knöpfe, Dialoge, Statusmeldungen und
   Fehlertexte (`#WERT!`, `#DIV/0!`, `#BEZUG!`, `#NAME?`, `#ZAHL!`, `#ZIRKEL!`,
   `#GRENZE!`). Das Datei-Menü stammt von GeoWorks selbst.
-- **Zweizeilige Knopfleiste:** Bearbeitungsknöpfe oben, Diagrammknöpfe darunter.
+- **Zweizeilige Knopfleiste mit Bildern:** oben Neu, Öffnen, Sichern, Zelle
+  bearbeiten, Löschen, Ausschneiden, Kopieren, Einfügen und Rückgängig mit den
+  Bildern aus GeoCalc unter FreeGEOS, darunter die Diagrammknöpfe einschließlich
+  eines neu gezeichneten Bildes für gestapelte Säulen.
   Das Fenster startet mit 600 × 330 Punkten Tabellenfläche und passt damit auch
   auf einen 640 × 480-Desktop; es lässt sich bis 1600 × 1200 vergrößern.
 - **Deutsche Zahlen:** Dezimalkomma, Tausenderpunkte bei Fest und Währung,
@@ -41,7 +45,10 @@ läuft neben einem vorhandenen `GEOSHEET.GEO`.
   benutzten Zelle.
 - **Echtes GeoWorks-1-Hilfefenster** wie in GeoZeit: GenTextDisplay mit
   Überschriften, Aufzählungen und Bildlaufleiste, Knöpfe *Seite hoch*,
-  *Seite runter*, *Schließen*. Dazu ein Info-Fenster im selben Stil.
+  *Seite runter*, *Schließen* (auch mit Esc).
+- **Info über GeoTabelle** im Datei-Menü, gestaltet wie in den anderen Apps
+  (BeispielApp, Zeichensatz Tabelle): zentrierter Text, JME-Logo, OK oder Esc
+  schließt.
 - **Diagramme:** Säulen, Balken, Linien, Kreis, Fläche, Punkte (XY), gestapelte
   Säulen – mit deutschem Titel und Dezimalkomma.
 - **Dateien:** GSS (kompatibel zu GeoSheet), Quattro Pro WQ1 (Öffnen und
@@ -63,11 +70,12 @@ läuft neben einem vorhandenen `GEOSHEET.GEO`.
 
 ## Geprüft
 
-- Hosttests: 11.172 Prüfungen der App und 38 des Dateiformats, auch mit
+- Hosttests: 11.182 Prüfungen der App und 38 des Dateiformats, auch mit
   Address/Undefined Sanitizer, alle bestanden.
 - Echter Lauf in GeoWorks Pro 1.2 unter DOSBox mit 800 × 600 und 640 × 480
   (64K-Farben): Eingabe, Formeln, Einfügemarke, Hilfe- und Info-Fenster,
-  Sichern/Öffnen, Diagramme, Einfügen in GeoWrite.
+  Sichern/Öffnen, Diagramme, Einfügen in GeoWrite, Bildknöpfe und
+  Info-Fenster (Version 1.2 bei 640 × 480).
 
 ## Bauen
 
@@ -77,10 +85,19 @@ Esp/Glue aus PC/GEOS, Python 3; die Vorlagen `BOUNCE.GEO`, `NOTEPAD.GEO`,
 GeoWorks-1.2-Installation und werden nicht mitgeliefert. Dann
 `./build_geotabelle.sh`.
 
+## Versionen
+
+- **1.2** (8.12.2026): Bildknöpfe wie in GeoCalc, Info-Fenster mit Logo im
+  Datei-Menü, Esc schließt das Hilfefenster.
+- **1.1** (30.11.2026): zweizeilige Knopfleiste, echtes Hilfefenster.
+- **1.0** (30.11.2026): deutsche Fassung von GeoSheet 0.2.
+
 ## Lizenz
 
 2026 (c) Johannes Möller, Syhra.
 Neu geschriebener Code: MIT-Lizenz ([LICENSE](LICENSE)). Aus GeoCalc
 (PC/GEOS, [bluewaysw/pcgeos](https://github.com/bluewaysw/pcgeos)) übernommene
 Teile: Apache-Lizenz 2.0, siehe `spreadsheet/upstream/geocalc`.
+Knopfbilder aus FreeGEOS (`spreadsheet/upstream/freegeos-art`): Apache-Lizenz 2.0.
+JME-Logo: Johannes Möller.
 Open-Watcom-Laufzeitteile: Open Watcom Public License.

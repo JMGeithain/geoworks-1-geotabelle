@@ -2,8 +2,68 @@
 """Native1.x toolbar and menus using supplied Viewer/Notepad objects."""
 import struct
 from pathlib import Path
-from native_bitmap_art import read_art, native_moniker
+from native_bitmap_art import read_art, native_moniker, scale_mono_vertical
 import helptext
+
+
+# GeoTabelle: stacked column chart tool, drawn in the style of GeoCalc's
+# mkrColumn.ui (15 x 15, 4 bit with mask; '.' = transparent, hex = colour):
+# three stacked columns blue / light red / green on the dithered background.
+STACK_ART = [
+    '.0f7f7f7f7f7f7f',
+    '.07f7f7f7f7f7f7',
+    '.0f7f7f7f7f22ff',
+    '.07f7f7f7ff22f7',
+    '.0f7f7f22ff22ff',
+    '.07f7ff22f7cc77',
+    '.0f22ff22ffccff',
+    '.0f22f7ccf7ccf7',
+    '.0fccffccffccff',
+    '.07cc7f99f799f7',
+    '.0fccff99ff99ff',
+    '.07997f99f799f7',
+    '.0f99ff99ff99ff',
+    '.00000000000000',
+    '...............']
+
+
+def stack_art():
+    mask_bytes, pixel_bytes = 2, 8
+    pixels = bytearray()
+    for row in STACK_ART:
+        mask = bytearray(mask_bytes)
+        color = bytearray(pixel_bytes)
+        for x, ch in enumerate(row):
+            if ch == '.':
+                continue
+            mask[x // 8] |= 0x80 >> (x % 8)
+            color[x // 2] |= int(ch, 16) << (4 if x % 2 == 0 else 0)
+        pixels += mask + color
+    tc = {'name': 'StackTCMoniker', 'width': 15, 'height': 15, 'color': True,
+          'mask_bytes': mask_bytes, 'pixel_bytes': pixel_bytes, 'pixels': bytes(pixels),
+          'source': 'native_toolbar.py STACK_ART'}
+    return {'StackTCMoniker': tc}
+
+
+def mono_from_color(art):
+    """Monochrome tool moniker from a 4-bit masked one: every visible pixel
+    that is not white or light grey becomes black."""
+    stride = art['mask_bytes'] + art['pixel_bytes']
+    out_stride = (art['width'] + 7) // 8
+    pixels = bytearray()
+    for y in range(art['height']):
+        row = art['pixels'][y * stride:(y + 1) * stride]
+        bits = bytearray(out_stride)
+        for x in range(art['width']):
+            visible = (row[x // 8] >> (7 - x % 8)) & 1
+            value = (row[art['mask_bytes'] + x // 2] >> (4 if x % 2 == 0 else 0)) & 15
+            if visible and value not in (7, 15):
+                bits[x // 8] |= 0x80 >> (x % 8)
+        pixels += bits
+    return {'name': art['name'].replace('TC', 'TM'), 'width': art['width'],
+            'height': art['height'], 'color': False, 'mask_bytes': 0,
+            'pixel_bytes': out_stride, 'pixels': bytes(pixels),
+            'source': art.get('source', ''), 'derivation': 'mono_from_color'}
 
 
 # GeoTabelle: visible German texts of the text-only toolbar buttons.
@@ -54,8 +114,61 @@ def add_help_dialog(block, native, base, menu_label, mnemonic, title, source, pa
         put(h['upm'], native.moniker('Seite hoch'), 2)
         put(h['dn'], _object(68, sibling=h['cl'], moniker=h['dnm']) + struct.pack('<3H', h['text'], 0x4000, 0x226c), 3)
         put(h['dnm'], native.moniker('Seite runter'), 2)
-    put(h['cl'], _object(68, sibling=h['bar'] | 1, moniker=h['clm'], states=0xc080) + struct.pack('<3H', 0, 0, 0), 3)
-    put(h['clm'], native.moniker('Schlie\u00dfen'), 2)
+    # ESC closes the help window too (as in Zeichensatz Tabelle): moniker byte
+    # FEh marks the cancel button, plus the ESC accelerator 0F1Bh.
+    close = bytearray(_object(68, sibling=h['bar'] | 1, moniker=h['clm'], states=0xc080) + struct.pack('<3H', 0, 0, 0))
+    native.setword(close, 0x16, 0x0f1b)
+    put(h['cl'], bytes(close), 3)
+    put(h['clm'], native.moniker('Schlie\u00dfen', 0xfe), 2)
+    return h['dlg']
+
+
+# GeoTabelle: "Info ueber GeoTabelle" in the Datei menu, styled like the info
+# dialog of BeispielApp / Zeichensatz Tabelle. Like "Page Setup" in GeoPlanner
+# 1.x, a GenSummons with hint 4047h directly under the primary appears in the
+# file menu of the UI44 file box and opens itself. Inside: a GenView of fixed
+# size (output = process; app/info_de.c paints the centred texts, the bridge
+# InfoExposed draws the JME logo) and the reply bar with OK (default 4003h,
+# state 80h closes, accelerator ESC, moniker byte FEh = cancel button;
+# message 0C02h: InfoClose in the bridge).
+# INFO_DIALOG in native/build_bridge.py must be INFO_HANDLES['dlg'].
+INFO_HANDLES = {name: 0x2a0 + 2 * i for i, name in enumerate(
+    ['dlg', 'dlgm', 'dlgh', 'iview', 'bar', 'barh', 'ok', 'okm', 'okh'])}
+INFO_SIZE = (360, 262)
+
+
+def add_info_dialog(block, native, filebox_chunk):
+    h = INFO_HANDLES
+    for handle in h.values():
+        assert handle not in block.chunks, 'info chunk %04X in use' % handle
+    put = block.put
+    # Into the Datei menu exactly like "Page Setup" in GeoPlanner 1.x: a
+    # GenSummons with hint 4047h directly under the primary is shown by the UI
+    # as an entry of the file menu built by the UI44 file box, and opens
+    # itself. (A trigger with 4047h or children of the file box are ignored.)
+    # The caller links it into the primary's child chain after the file box.
+    dialog = bytearray(_object(84, sibling=0x88, child=h['iview'], moniker=h['dlgm'],
+                               hints=h['dlgh']) + bytes([0x62] + [0] * 10 + [0x80]))
+    native.setword(dialog, 0x0e, 0x4000)
+    put(h['dlg'], bytes(dialog), 3)
+    put(h['dlgm'], native.moniker('Info \u00fcber GeoTabelle', 0), 2)
+    put(h['dlgh'], struct.pack('<6H', 0x4047, 4, 0x401d, 4, 0x402a, 4), 2)
+    view = bytearray(block.chunks[0x38])
+    assert native.word(view, 2) == 75
+    native.setword(view, 0x0c, h['bar'])
+    native.setword(view, 0x0e, 0x4000)
+    for offset, value in ((0x32, INFO_SIZE[0]), (0x34, INFO_SIZE[1]),
+                          (0x36, INFO_SIZE[0]), (0x38, INFO_SIZE[1])):
+        native.setword(view, offset, value)
+    put(h['iview'], bytes(view), 7)
+    put(h['bar'], _object(80, sibling=h['dlg'] | 1, child=h['ok'], hints=h['barh']) + bytes([2]), 3)
+    put(h['barh'], struct.pack('<2H', 0x4042, 4), 2)
+    ok = bytearray(_object(68, sibling=h['bar'] | 1, moniker=h['okm'], hints=h['okh'], states=0xc080) +
+                   struct.pack('<3H', 0, 0x1000, 0x0c02))
+    native.setword(ok, 0x16, 0x0f1b)
+    put(h['ok'], bytes(ok), 7)
+    put(h['okm'], native.moniker('OK', 0xfe), 2)
+    put(h['okh'], struct.pack('<2H', 0x4003, 4), 2)
     return h['dlg']
 
 
@@ -114,13 +227,28 @@ def add_toolbar(block, native, target, source_root, filebox_chunk=0x2a):
         'Pie': (library_art / 'mkrPie.ui', 'Pie'),
         'Area': (library_art / 'mkrArea.ui', 'Area'),
         'Scatter': (library_art / 'mkrScatter.ui', 'Scatter')}
+    # GeoTabelle: tool art as in GeoCalc under FreeGEOS (upstream/freegeos-art).
+    free_art = Path(__file__).resolve().parents[2] / 'upstream/freegeos-art/Library'
+    source_specs.update({
+        'New': (free_art / 'SpecUI/CommonUI/CArt/mkrNew.ui', 'New'),
+        'Open': (free_art / 'SpecUI/CommonUI/CArt/mkrOpen.ui', 'Open'),
+        'Save': (free_art / 'SpecUI/CommonUI/CArt/mkrSave.ui', 'Save'),
+        'Clear': (free_art / 'User/Art/mkrDelete.ui', 'Delete'),
+        'Cut': (free_art / 'User/Art/mkrCut.ui', 'Cut'),
+        'Copy': (free_art / 'User/Art/mkrCopy.ui', 'Copy'),
+        'Paste': (free_art / 'User/Art/mkrPaste.ui', 'Paste'),
+        'Undo': (free_art / 'User/Art/mkrUndo.ui', 'Undo'),
+        'Stack': (None, 'Stack')})
 
     def icon(name):
         path, prefix = source_specs[name]
-        images = read_art(path)
-        color = alloc(native_moniker(images[prefix + 'TCMoniker']))
-        mono = alloc(native_moniker(images[prefix + 'TMMoniker']))
-        cga = alloc(native_moniker(images[prefix + 'TCGAMoniker'], True))
+        images = stack_art() if path is None else read_art(path)
+        tc = images[prefix + 'TCMoniker']
+        tm = images.get(prefix + 'TMMoniker') or mono_from_color(tc)
+        tcga = images.get(prefix + 'TCGAMoniker') or scale_mono_vertical(tm, 10)
+        color = alloc(native_moniker(tc))
+        mono = alloc(native_moniker(tm))
+        cga = alloc(native_moniker(tcga, True))
         # Native Viewer uses six-byte moniker-list entries, with no2.x header.
         return alloc(struct.pack('<HHHHHHHHH',
             0x10c6, color, 0x4000, 0x10c1, mono, 0x4000,
@@ -128,22 +256,22 @@ def add_toolbar(block, native, target, source_root, filebox_chunk=0x2a):
 
     # Message IDs are those explicitly assigned by the native bridge owner.
     specs = [
-        ('New', 0x4200, filebox_chunk, 0x4000, None, file_group_handle),
-        ('Open', 0x4201, filebox_chunk, 0x4000, None, file_group_handle),
-        ('Save', 0x4202, filebox_chunk, 0x4000, None, doc_group_handle),
+        ('New', 0x4200, filebox_chunk, 0x4000, 'New', file_group_handle),
+        ('Open', 0x4201, filebox_chunk, 0x4000, 'Open', file_group_handle),
+        ('Save', 0x4202, filebox_chunk, 0x4000, 'Save', doc_group_handle),
         ('Edit', 0x0c08, 0, 0x1000, 'Edit', doc_group_handle),
-        ('Clear', 0x0c09, 0, 0x1000, None, doc_group_handle),
-        ('Cut', 0x0c0b, 0, 0x1000, None, doc_group_handle),
-        ('Copy', 0x0c0a, 0, 0x1000, None, doc_group_handle),
-        ('Paste', 0x0c0c, 0, 0x1000, None, doc_group_handle),
-        ('Undo', 0x0c0d, 0, 0x1000, None, doc_group_handle),
+        ('Clear', 0x0c09, 0, 0x1000, 'Clear', doc_group_handle),
+        ('Cut', 0x0c0b, 0, 0x1000, 'Cut', doc_group_handle),
+        ('Copy', 0x0c0a, 0, 0x1000, 'Copy', doc_group_handle),
+        ('Paste', 0x0c0c, 0, 0x1000, 'Paste', doc_group_handle),
+        ('Undo', 0x0c0d, 0, 0x1000, 'Undo', doc_group_handle),
         ('Column', 0x0c06, 0, 0x1000, 'Column', doc_group_handle),
         ('Bar', 0x0c10, 0, 0x1000, 'Bar', doc_group_handle),
         ('Line', 0x0c07, 0, 0x1000, 'Line', doc_group_handle),
         ('Pie', 0x0c11, 0, 0x1000, 'Pie', doc_group_handle),
         ('Area', 0x0c12, 0, 0x1000, 'Area', doc_group_handle),
         ('Scatter', 0x0c13, 0, 0x1000, 'Scatter', doc_group_handle),
-        ('Stack', 0x0c14, 0, 0x1000, None, doc_group_handle)]
+        ('Stack', 0x0c14, 0, 0x1000, 'Stack', doc_group_handle)]
     controls = []
     group_children = {}
     for group_handle, group in [(file_group_handle, file_group), (doc_group_handle, doc_group)]:
@@ -396,17 +524,15 @@ def add_toolbar(block, native, target, source_root, filebox_chunk=0x2a):
     help_menu = next(menu for menu in menus if menu['name'] == 'Help')
     help_dialogs = [
         add_help_dialog(block, native, 0x240, 'Hilfe zu GeoTabelle', 0,
-                        'GeoTabelle – Hilfe', HERE_HELP / 'help_de.txt', True),
-        add_help_dialog(block, native, 0x270, 'Info über GeoTabelle', 0,
-                        'GeoTabelle 1.1', HERE_HELP / 'info_de.txt', False)]
+                        'GeoTabelle – Hilfe', HERE_HELP / 'help_de.txt', True)]
     native.setword(block.chunks[help_menu['chunk']], 0x10, help_dialogs[0])
-    native.setword(block.chunks[help_dialogs[0]], 0x0c, help_dialogs[1])
-    native.setword(block.chunks[help_dialogs[1]], 0x0c, help_menu['chunk'] | 1)
+    native.setword(block.chunks[help_dialogs[0]], 0x0c, help_menu['chunk'] | 1)
+    info_dialog = add_info_dialog(block, native, filebox_chunk)
     for dialog in help_dialogs:
         native.setword(block.chunks[dialog], 0x0e, 0x4000)
     help_menu['help_dialogs'] = help_dialogs
     # Primary: automatic File, Transfer, Edit, Format, Font, Graph, tools, view.
-    chain = [filebox_chunk, 0x88] + [menu['chunk'] for menu in menus] + [toolbar_handle, range_dialog, 0x38]
+    chain = [filebox_chunk, info_dialog, 0x88] + [menu['chunk'] for menu in menus] + [toolbar_handle, range_dialog, 0x38]
     for current, sibling in zip(chain, chain[1:]):
         native.setword(block.chunks[current], 0x0c, sibling)
         native.setword(block.chunks[current], 0x0e, 0x4000)
@@ -437,6 +563,6 @@ def add_toolbar(block, native, target, source_root, filebox_chunk=0x2a):
             'apply_message': 0x0c3e, 'get_text_message': 0x2204,
             'get_text_buffer': 'CX:DX', 'get_text_length': 'CX'},
         'enabled_messages': {'enable': 0x41bc, 'disable': 0x41bd, 'dl': 1},
-        'limits': ['File/clipboard/stacked-chart toolbar controls use text monikers; no matching pinned glyphs were supplied.',
+        'limits': ['All toolbar controls use bitmap monikers (GeoCalc/FreeGEOS art, stacked chart drawn).',
                    'Native1.x tooltip behavior is not assumed; menu names remain available.',
                    'Bridge should enable/disable document_tools_chunk with its document lifecycle.']}

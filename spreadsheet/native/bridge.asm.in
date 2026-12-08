@@ -116,6 +116,14 @@ view_closed_super:
  retf
 ViewClosed endp
 Exposed proc far
+ ; GeoTabelle: once the sheet view has its window, an expose of another
+ ; window comes from the GenView of the info dialog (Datei menu).
+ cmp word ptr [Window],0
+ je exposed_sheet
+ cmp cx,[Window]
+ je exposed_sheet
+ jmp InfoExposed
+exposed_sheet:
  ; Match native Bouncer: retain the client-view window until its matching
  ; ViewClosed callback, rather than replacing it on every expose event.
  cmp word ptr [Window],0
@@ -226,6 +234,8 @@ Pointer endp
 PointerEvent proc near
  cmp word ptr [DocHandle],0
  je pointer_no_document
+ cmp word ptr [InfoActive],0
+ jne pointer_no_document
  @SAVE
  push ax
  @ND
@@ -253,6 +263,8 @@ PointerEvent endp
 KeyChar proc far
  cmp word ptr [DocHandle],0
  je key_ignore
+ cmp word ptr [InfoActive],0
+ jne key_ignore
  ; Native KbdFlags has release bit0; character is CX, modifiers in DH.
  test dl,1
  jnz key_ignore
@@ -1012,6 +1024,78 @@ doc_close_clear:
 doc_close_error:
  retf
 DocClosed endp
+; GeoTabelle: the GenSummons INFO_DIALOG sits in the Datei menu and opens
+; itself. InfoOpen (0C01h) can open it from code with
+; MSG_GEN_INTERACTION_INITIATE, as in BeispielApp; its OK button (also ESC)
+; sends 0C02h.
+InfoOpen proc far
+ @SAVE
+ @ND
+ mov word ptr [InfoActive],1
+ mov bx,3
+ @K(150)
+ mov si,INFO_DIALOG
+ mov ax,04197h
+ mov di,080c0h
+ @K(169)
+ @RESTORE
+ retf
+InfoOpen endp
+InfoClose proc far
+ push ds
+ @ND
+ mov word ptr [InfoActive],0
+ pop ds
+ retf
+InfoClose endp
+; Paint the info view: centred texts by the C controller, then the logo.
+InfoExposed proc far
+ @SAVE
+ @ND
+ ; The dialog is open: ignore sheet input until its OK button (0C02h).
+ mov word ptr [InfoActive],1
+ mov di,cx
+ @K(211)
+ mov [GState],di
+ @K(446)
+ mov di,[GState]
+ @K(440)
+ sub cx,ax
+ inc cx
+ sub dx,bx
+ inc dx
+ mov [InfoW],cx
+ push ds
+ pop es
+ push dx
+ push cx
+ push ds
+ mov ax,Painter
+ push ax
+ @CD
+ @C(app_paint_info)
+ add sp,8
+ @ND
+ mov ax,[InfoW]
+ sub ax,72
+ sar ax,1
+ mov bx,INFO_LOGO_Y
+ mov di,[GState]
+ push ds
+ push cs
+ pop ds
+ mov si,offset InfoLogo
+ xor cx,cx
+ xor dx,dx
+ @K(326)
+ pop ds
+ mov di,[GState]
+ @K(447)
+ @K(212)
+ mov word ptr [GState],0
+ @RESTORE
+ retf
+InfoExposed endp
 ViewEnabled proc near
  push ax
  mov bx,3
