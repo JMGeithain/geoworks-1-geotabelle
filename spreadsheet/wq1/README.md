@@ -10,7 +10,7 @@ It does not rename CSV or Lotus WK1 files to WQ1.
 | Feature | Behavior |
 | --- | --- |
 | Workbook size | One sheet, columns A through IV, rows 1 through 8192; at most 256 nonempty cells in this application. Larger files fail rather than silently importing a partial workbook. |
-| Text | Literal cell labels up to 127 bytes, with natural/left/center/right label alignment. Numeric-looking labels and labels beginning with `=` remain text. Raw 8-bit label bytes are retained; ASCII was tested. No Unicode or automatic code-page conversion is implemented. |
+| Text | Literal cell labels up to 127 bytes, with natural/left/center/right label alignment. Numeric-looking labels and labels beginning with `=` remain text. Quattro Pro labels are converted from DOS code page 437 to the GEOS character set on import and back on export (German umlauts, ß); Lotus WK1 labels are read as LICS/Latin-1. Characters without a match are replaced by the nearest equivalent. |
 | Numbers | Eight-byte IEEE doubles; integer records also import. Nonfinite values fail. General, fixed, scientific, currency, and percentage formats are supported, with up to ten decimal places. |
 | Formulas | Numeric formulas, A1 references and rectangular ranges, absolute/relative `$` flags, arithmetic, comparisons, unary signs, and the functions listed below. Supported imported formulas become editable expressions and recalculate in this application's engine. |
 | Other formulas | An imported unsupported numeric formula becomes an explicitly marked, unevaluated external formula with its original cached numeric result. Its complete original formula token section is retained for re-export. It is not represented as a newly evaluated result. |

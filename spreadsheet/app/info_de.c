@@ -64,13 +64,13 @@ typedef struct InfoLine { unsigned char points; int y; const char *text; } InfoL
  * copyright lines. */
 static const InfoLine lines[] = {
     {18, 8, "GeoTabelle"},
-    {12, 34, "Version 1.2"},
+    {12, 34, "Version 1.3"},
     {12, 52, "Tabellenkalkulation f\237r GeoWorks 1.*"},
     {12, 158, "2026 \251 by M\232llerjaner"},
     {12, 176, "Johannes M\232ller, Syhra"},
     {12, 200, "MIT-Lizenz, GeoCalc-Teile Apache-Lizenz 2.0"},
     {12, 218, "Deutsche Fassung von GeoSheet 0.2"},
-    {10, 242, "Build: 20261208-INFO1"},
+    {10, 242, "Build: 20261208-WQ1DE"},
     {0, 0, 0}
 };
 

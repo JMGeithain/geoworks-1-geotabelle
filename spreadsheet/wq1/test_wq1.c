@@ -122,9 +122,24 @@ static void malformed_tests(void)
     }
     checks+=1500;
 }
+/* GeoTabelle: labels are DOS code page 437 in the file, GEOS set in memory. */
+static void charset_tests(void)
+{
+    FILE *f;unsigned char buf[4096];size_t n,i;int found=0;
+    sheet_init(&a);memset(&xa,0,sizeof(xa));
+    sheet_set_text(&a,1,2,"f\237r das Jahr \212\232\237\247");
+    check(save("/tmp/umlaut.wq1",&a,&xa)==WQ1_OK,"umlaut export");
+    f=fopen("/tmp/umlaut.wq1","rb");n=fread(buf,1,sizeof(buf),f);fclose(f);
+    for(i=0;i+3<n;i++) if(buf[i]=='f' && buf[i+1]==0x81 && buf[i+2]=='r') found=1;
+    check(found,"umlaut stored as code page 437");
+    check(load("/tmp/umlaut.wq1",&b,&xb)==WQ1_OK,"umlaut import");
+    check(!strcmp(sheet_get(&b,1,2)->text,"f\237r das Jahr \212\232\237\247"),"umlaut roundtrip");
+}
+
 int main(int argc,char **argv)
 {
     int i,e;char path[512];unsigned short unsupported;
+    charset_tests();
     formula_tests();generated_tests();malformed_tests();
     for(i=1;i<argc;i++) {
         e=load(argv[i],&a,&xa);

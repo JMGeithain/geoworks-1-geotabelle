@@ -75,7 +75,8 @@ läuft neben einem vorhandenen `GEOSHEET.GEO`.
 - Echter Lauf in GeoWorks Pro 1.2 unter DOSBox mit 800 × 600 und 640 × 480
   (64K-Farben): Eingabe, Formeln, Einfügemarke, Hilfe- und Info-Fenster,
   Sichern/Öffnen, Diagramme, Einfügen in GeoWrite, Bildknöpfe und
-  Info-Fenster (Version 1.2 bei 640 × 480).
+  Info-Fenster (Version 1.3 bei 640 × 480); Umlaute beim Import von
+  `HAUSHALT.WQ1` aus Quattro Pro.
 
 ## Bauen
 
@@ -87,6 +88,8 @@ GeoWorks-1.2-Installation und werden nicht mitgeliefert. Dann
 
 ## Versionen
 
+- **1.3** (8.12.2026): Umlaute und ß beim Import/Export von Quattro-WQ1
+  (DOS-Zeichensatz 437) und Lotus-WK1 werden richtig umgewandelt.
 - **1.2** (8.12.2026): Bildknöpfe wie in GeoCalc, Info-Fenster mit Logo im
   Datei-Menü, Esc schließt das Hilfefenster.
 - **1.1** (30.11.2026): zweizeilige Knopfleiste, echtes Hilfefenster.

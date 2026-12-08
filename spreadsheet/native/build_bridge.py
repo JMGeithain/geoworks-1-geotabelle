@@ -207,7 +207,7 @@ result=pack(output,bytes(code),relocs,entries,data_size=0x600,stack_size=32768,g
  object_resources=object_resources,long_name='GeoTabelle',permanent_name='geotabel',token=b'GTAB',extra_resources=extras,
  # C stores physical CS:offset callback pointers into R2. It must remain at
  # that segment for their complete lifetime, including while deactivated.
- code_flags=0x0a80,release=(1,2,0,0))
+ code_flags=0x0a80,release=(1,3,0,0))
 result.update(scope='Native spreadsheet process with C16 engine, input, drawing, native document callbacks',
  bridge_code_bytes=len(code),c_code_bytes=sum(len(r['data']) for r in extras if r.get('role')=='C_CODE'),
  c_data_bytes=sum(len(r['data']) for r in extras if r.get('role')=='C_DATA'),
