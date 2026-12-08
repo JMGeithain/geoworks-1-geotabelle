@@ -89,7 +89,8 @@ GeoWorks-1.2-Installation und werden nicht mitgeliefert. Dann
 ## Versionen
 
 - **1.3** (8.12.2026): Umlaute und ß beim Import/Export von Quattro-WQ1
-  (DOS-Zeichensatz 437) und Lotus-WK1 werden richtig umgewandelt.
+  (DOS-Zeichensatz 437) und Lotus-WK1 werden richtig umgewandelt; der
+  Öffnen- und Import-Dialog beginnt im Ordner GEOWORKS\DOCUMENT.
 - **1.2** (8.12.2026): Bildknöpfe wie in GeoCalc, Info-Fenster mit Logo im
   Datei-Menü, Esc schließt das Hilfefenster.
 - **1.1** (30.11.2026): zweizeilige Knopfleiste, echtes Hilfefenster.

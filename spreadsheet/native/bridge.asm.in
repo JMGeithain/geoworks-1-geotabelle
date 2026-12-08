@@ -65,6 +65,7 @@ open_failed:
  @RESTORE
  mov di,0040h
  @K(489)
+ call SetDocDir
  ; Start with a real native Untitled document, so Save and Save As work
  ; immediately. Queue it after the native primary/view have been built.
  @SAVE
@@ -77,6 +78,80 @@ open_failed:
  @RESTORE
  retf
 OpenApp endp
+; GeoTabelle 1.3: the open dialog starts in GEOWORKS\DOCUMENT. The UI44 file
+; box has the GenFileSelector instance layout (generic part: disk handle at
+; 44h, path of 68h bytes at 46h, as the MOTIF OLFileSelector "set path"
+; handler 31:0247 writes them). Before the first dialog is built we put the
+; GEOS main folder (FileSetStandardPath 0 = SP_TOP) plus "\DOCUMENT" there,
+; like the PDF-Betrachter does with message 4203h on its own selector.
+SetDocDir proc near
+ @SAVE
+ sub sp,72h
+ mov bp,sp
+ @K(73)
+ xor ax,ax
+ @K(76)
+ push ss
+ pop ds
+ mov si,bp
+ mov byte ptr [si],0
+ mov cx,5ch
+ @K(75)
+ pushf
+ push bx
+ @K(74)
+ pop dx
+ popf
+ jc sdd_done
+ push ss
+ pop es
+ mov di,bp
+sdd_end:
+ cmp byte ptr es:[di],0
+ je sdd_found
+ inc di
+ jmp sdd_end
+sdd_found:
+ cmp di,bp
+ je sdd_copy
+ cmp byte ptr es:[di-1],5ch
+ jne sdd_copy
+ dec di
+sdd_copy:
+ mov si,offset DocDirName
+sdd_c1:
+ mov al,cs:[si]
+ stosb
+ inc si
+ or al,al
+ jnz sdd_c1
+ push dx
+ mov bx,3
+ @K(150)
+ @K(5)
+ pop dx
+ mov es,ax
+ mov di,es:[02ah]
+ mov ax,es:[di+6]
+ or ax,ax
+ jz sdd_unlock
+ add di,ax
+ mov es:[di+44h],dx
+ add di,46h
+ push ss
+ pop ds
+ mov si,bp
+ mov cx,68h
+ cld
+ rep movsb
+sdd_unlock:
+ @K(6)
+sdd_done:
+ add sp,72h
+ @RESTORE
+ ret
+SetDocDir endp
+DocDirName db 5ch,'DOCUMENT',0
 CloseApp proc far
  ; Release locked application state before the native process exits.
  @SAVE
