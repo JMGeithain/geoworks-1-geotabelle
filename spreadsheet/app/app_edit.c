@@ -43,6 +43,8 @@ static void release(AppState *app, void *block)
     if (block && app->host.release) app->host.release(app->host.context, block);
 }
 
+static void fill_snapshot(AppState *app, AppUndo *snapshot);
+
 static AppUndo *new_snapshot(AppState *app)
 {
     AppUndo *snapshot;
@@ -50,18 +52,29 @@ static AppUndo *new_snapshot(AppState *app)
     snapshot = (AppUndo *)app->host.allocate(app->host.context,
                                              (unsigned short)sizeof(AppUndo));
     if (!snapshot) return 0;
+    fill_snapshot(app, snapshot);
+    return snapshot;
+}
+
+/* GeoTabelle 1.3: the previous Undo block is reused for the next snapshot.
+ * Allocating a second sheet-sized block before releasing the first needed
+ * about 90 KB of locked heap at once and could exhaust GeoWorks memory
+ * (seen as "Speicher voll" when showing a chart after a WQ1 import). */
+static void fill_snapshot(AppState *app, AppUndo *snapshot)
+{
     memcpy(&snapshot->sheet, &app->sheet, sizeof(Sheet));
     memcpy(&snapshot->extras, &app->extras, sizeof(Wq1Extras));
     memcpy(&snapshot->layout, &app->layout, sizeof(Wq1Layout));
     snapshot->graph = app->graph;
     snapshot->font_id = app->font_id; snapshot->point_size = app->point_size;
     snapshot->borders = app->borders; snapshot->fit_graph = app->fit_graph;
-    return snapshot;
 }
 
 int app_snapshot(AppState *app)
 {
-    AppUndo *snapshot = new_snapshot(app);
+    AppUndo *snapshot;
+    if (app->undo) { fill_snapshot(app, app->undo); return SHEET_OK; }
+    snapshot = new_snapshot(app);
     if (!snapshot) {
         app_status(app, "Zu wenig Speicher f\237r R\237ckg\212ngig; nichts wurde ge\212ndert.");
         return SHEET_FULL;
